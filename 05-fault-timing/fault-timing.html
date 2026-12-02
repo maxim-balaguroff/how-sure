@@ -200,10 +200,10 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.4</p>
+  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.7</p>
   <h1>When did the fault move?</h1>
   <p class="lead">One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.</p>
-  <p class="why">Maxim Balagurov, petroleum geologist. In my own work I interpret 3D seismic, build fault framework models and co-sign the exploration reports that rest on them. This page works through one check on a fault before it goes into the framework, from the depths of the same horizons on the two sides of a normal fault. The example below is made up.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. In my own work I interpret 3D seismic, build fault framework models and co-sign the exploration reports that rest on them. This page works through one check on a fault before it goes into the framework, from the depths of the same horizons on the two sides of a normal fault. The example below is made up.</p>
   <p class="why">Published work on building a geological model of a structurally complex area: Balagurov et al., 2026, <a href="https://doi.org/10.1007/978-981-95-9869-4_83">Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)</a>, Proceedings of IFEDC 2025, Springer. The example on this page is not taken from that paper.</p>
 
   <div id="errs" class="errs" hidden></div>
@@ -236,7 +236,7 @@
       <p class="rule" id="fb-rule"></p>
     </article>
     <article class="find wide" id="find-c">
-      <h2><span class="fl">C</span>Does the reservoir face its seal across the fault?</h2>
+      <h2><span class="fl">C</span>How much of the reservoir faces its seal across the fault?</h2>
       <p class="ft" id="fc-text"></p>
       <div class="cgrid">
         <figure>
@@ -263,7 +263,7 @@
     <div class="inrow">
       <section class="card" aria-labelledby="lg-in">
         <span class="legend" id="lg-in">Horizons, youngest first</span>
-        <div class="hhead"><span>Horizon</span><span class="r">Footwall, m</span><span class="r">Hanging wall, m</span><span class="r">Pick ±, m</span><span>Interval below it</span><span>Its role</span><span></span></div>
+        <div class="hhead"><span>Horizon</span><span class="r">Footwall, m</span><span class="r">Hanging wall, m</span><span class="r">Pick ±, m (max, not 1σ)</span><span>Interval below it</span><span>Its role</span><span></span></div>
         <div id="rows"></div>
         <div class="btns" style="margin-top:8px"><button type="button" id="add">Add a horizon</button><button type="button" id="reset">Back to the example</button></div>
         <p class="hint">Depths are the cutoffs: where each horizon meets the fault on the upthrown side (footwall) and on the downthrown side (hanging wall). Pick ± is the most the true depth can differ from your pick on one side, not the typical miss. A constant shift of both sides cancels in the throw; anything that differs across the fault, a velocity difference included, belongs in ±.</p>
@@ -339,7 +339,7 @@
 
   <footer>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, petroleum geologist</span>
+    <span>Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
     <span>CC BY 4.0</span>
   </footer>
@@ -440,7 +440,7 @@ function rowHtml(x) {
     '<label class="c-name"><span class="cl">Horizon</span><input type="text" class="nm" value="' + esc(x.name) + '" aria-label="Horizon name"></label>' +
     '<label class="c-zf"><span class="cl">Footwall, m</span><input type="number" step="any" class="zf" value="' + x.zf + '" aria-label="Depth on the footwall"></label>' +
     '<label class="c-zh"><span class="cl">Hanging wall, m</span><input type="number" step="any" class="zh" value="' + x.zh + '" aria-label="Depth on the hanging wall"></label>' +
-    '<label class="c-e"><span class="cl">Pick ±, m</span><input type="number" step="any" min="0" class="e" value="' + x.e + '" aria-label="Pick uncertainty"></label>' +
+    '<label class="c-e"><span class="cl">Pick ±, m (max, not 1σ)</span><input type="number" step="any" min="0" class="e" value="' + x.e + '" aria-label="Pick uncertainty: the most the true depth can differ, not one standard deviation"></label>' +
     '<label class="c-in"><span class="cl">Interval below it</span><input type="text" class="in" value="' + esc(x.iname) + '" aria-label="Name of the interval below this horizon"></label>' +
     '<label class="c-role"><span class="cl">Its role</span><select class="role" aria-label="Role of the interval below this horizon">' + role("", "none") + role("seal", "seal") + role("reservoir", "reservoir") + "</select></label>" +
     '<button type="button" class="del" aria-label="Remove this horizon">×</button></div>';
@@ -578,7 +578,7 @@ function drawFacing(m, R) {
 // ---------- the page ----------
 function render() {
   const got = read(), m = got.m, box = $("errs");
-  if (got.errs.length) { box.hidden = false; box.innerHTML = "<b>The findings below still show the last valid inputs.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"; return; }
+  if (got.errs.length) { box.hidden = false; box.innerHTML = "<b>These are not your numbers: the findings below still show the last valid inputs, not what is in the form now.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"; return; }
   box.hidden = true;
   const R = solve(m), h = R.hor, n = h.length, deep = h[n - 1], topH = h[0], nI = R.iv.length;
   drawSection(m, R); drawGrowth(m, R); drawFacing(m, R);
@@ -769,6 +769,26 @@ $("reset").addEventListener("click", function () { fill(EXAMPLE); render(); });
 let lastW = vw();
 window.addEventListener("resize", function () { if (vw() !== lastW) { lastW = vw(); render(); } });
 render(); runChecks();
+</script>
+<script>
+/* inputs in the link: "Copy a link to these inputs" reopens the page with the same inputs (#in=...) */
+(function () {
+  var f = document.querySelector("form"); if (!f) return;
+  function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
+  function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
+  var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
+  var h = /^#in=(.*)$/.exec(location.hash);
+  if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+  var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
+  b.addEventListener("click", function () {
+    var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
+    try { history.replaceState(null, "", u); } catch (x) {}
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+  });
+  var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+})();
 </script>
 </body>
 </html>
