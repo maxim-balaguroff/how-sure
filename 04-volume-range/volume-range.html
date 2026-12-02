@@ -159,10 +159,10 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.3</p>
+  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.7</p>
   <h1>How much, and how sure?</h1>
   <p class="lead">A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.</p>
-  <p class="why">Maxim Balagurov, petroleum geologist. In my own work I ran probabilistic volumetrics (P90/P50/P10) using a Monte Carlo spreadsheet; this page shows the reasoning. Oil in place here is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance, and P10 the high case. The example below is made up.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. In my own work I ran probabilistic volumetrics (P90/P50/P10) using a Monte Carlo spreadsheet; this page shows the reasoning. Oil in place here is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance, and P10 the high case. The example below is made up.</p>
 
   <div id="errs" class="errs" hidden></div>
 
@@ -222,7 +222,7 @@
       <section class="card" aria-labelledby="lg-dec">
         <span class="legend" id="lg-dec">The decision</span>
         <div class="field"><label for="unit">Volume in</label><select id="unit"><option value="bbl">million barrels</option><option value="m3">million m³</option></select></div>
-        <div class="field"><label for="thr">Minimum volume to justify a well</label><input type="number" id="thr" step="any" min="0"></div>
+        <div class="field"><label for="thr">Minimum volume to justify a well, in the unit above (oil in place; in practice often set on recoverable)</label><input type="number" id="thr" step="any" min="0"></div>
         <div class="field"><label for="need">Required chance of exceeding it, %</label><input type="number" id="need" step="1" min="1" max="99"></div>
         <span class="legend" style="margin-top:14px">Correlated inputs</span>
         <div class="field"><label for="lps">Porosity and Sw</label><select id="lps"><option value="0">independent</option><option value="-0.5">moderate (−0.5)</option><option value="-0.8">strong (−0.8)</option></select></div>
@@ -296,7 +296,7 @@
 
   <footer>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, petroleum geologist</span>
+    <span>Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
     <span>CC BY 4.0</span>
   </footer>
@@ -652,7 +652,7 @@ function render() {
   const vd = $("verdict");
   vd.className = "verdict " + (R.go ? (mv.length ? "marginal" : "clear") : "below");
   vd.innerHTML = '<div class="v">If the prospect works: ' + fp(B.chance) + " chance of at least " + fv(m.thr) + " " + u + "; " + Math.round(m.need) + " % required. " + (R.go ? "Clears the bar." : "Below the bar.") + "</div>" +
-    '<div class="s">' + (mv.length ? "A " + (R.go ? "low" : "high") + " outcome in " + orList(mv) + " would move it across the line." : "No single input at its low or high value moves it across the line.") + "</div>";
+    '<div class="s">' + "P90, the low case, is " + fv(B.p90) + " " + u + (B.p90 >= m.thr ? ", above the minimum" : ", below the minimum") + ". This is the volume if the prospect works: the chance that it works at all is not in here, so this is not a go to drill. " + (B.p90 >= m.thr ? "With the minimum below the P90 no single input can change the answer: raise the minimum to see which data could change the decision. " : "") + (mv.length ? "A " + (R.go ? "low" : "high") + " outcome in " + orList(mv) + " would move it across the line." : "No single input at its low or high value moves it across the line.") + "</div>";
   const tile = function (n, l) { return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + "</div></div>"; };
   $("stats").innerHTML = tile(fv(B.p90), "P90, low case, " + u) + tile(fv(B.p50), "P50") + tile(fv(B.p10), "P10, high case") + tile(fv(B.mean), "mean (P10/P90 = " + (B.p10 / B.p90).toFixed(1) + ")");
   let t = "<thead><tr><th>Input</th><th>Low</th><th>High</th><th>Volume, input low</th><th>Volume, input high</th><th>Share of variance</th><th>Chance, input known low</th><th>Chance, input known high</th><th>Chance equals required at</th></tr></thead><tbody>";
@@ -670,7 +670,7 @@ function render() {
   an += m.lps === -0.5 ? "Porosity and Sw are already taken as moderately correlated." : "With porosity and Sw moderately correlated: " + fv(ps.p90) + " and " + fv(ps.p10) + ".";
   an += '</p><p class="rule">A correlation matters as much as the inputs it joins. Joining the two that drive the range widens it; joining two small ones barely shows.</p></div>';
   an += '<div class="answer"><h3>If the ranges run narrow</h3><p>With every range 1.5 times as wide' + (m.widen !== 1 ? " as it is taken now" : "") + ", P90 would be " + fv(wd.p90) + " and P10 " + fv(wd.p10) + "; the chance of " + fv(m.thr) + " would be " + fp(wd.chance) + ". Each input keeps its P50, so the middle of the volume barely moves (" + fv(wd.p50) + ") while the mean rises to " + fv(wd.mean) + '.</p><p class="rule">Ranges that are too narrow are the usual way a P90 ends up too high. If a look-back also shows volumes coming in under prediction, the middle has to move as well as the width.</p></div>';
-  an += '<div class="answer"><h3>The mean without the draws</h3><p>Swanson\'s rule, 0.3 × P90 + 0.4 × P50 + 0.3 × P10, gives ' + fv(B.swanson) + "; the draws give " + fv(B.mean) + '.</p><p class="rule">Close when the range is moderately skewed; it falls short as the range gets very wide.</p></div>';
+  an += '<div class="answer"><h3>The mean without the draws</h3><p>Swanson\'s rule (a quick estimate of the mean from three quantiles), 0.3 × P90 + 0.4 × P50 + 0.3 × P10, taken on the unrounded quantiles, gives ' + fv(B.swanson) + " (the rounded figures shown may add up one higher); the draws give " + fv(B.mean) + '.</p><p class="rule">Close when the range is moderately skewed; it falls short as the range gets very wide.</p></div>';
   an += '<div class="answer"><h3>The deterministic estimate</h3><p>Every input at its P50 gives ' + fv(R.allMid) + ", against a P50 of " + fv(B.p50) + " and a mean of " + fv(B.mean) + '.</p><p class="rule">A one-line estimate from middle values lands near the P50 and below the mean. It says nothing about the low case.</p></div>';
   $("answers").innerHTML = an;
   if (PROBE) probe();
@@ -794,6 +794,26 @@ $("reset").addEventListener("click", function () { fill(EXAMPLE); lastUnit = EXA
 let lastW = vw();
 window.addEventListener("resize", function () { if (vw() !== lastW) { lastW = vw(); render(); } });
 render(); runChecks();
+</script>
+<script>
+/* inputs in the link: "Copy a link to these inputs" reopens the page with the same inputs (#in=...) */
+(function () {
+  var f = document.querySelector("form"); if (!f) return;
+  function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
+  function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
+  var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
+  var h = /^#in=(.*)$/.exec(location.hash);
+  if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+  var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
+  b.addEventListener("click", function () {
+    var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
+    try { history.replaceState(null, "", u); } catch (x) {}
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+  });
+  var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+})();
 </script>
 </body>
 </html>

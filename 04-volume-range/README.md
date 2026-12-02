@@ -14,7 +14,7 @@ The page works on made-up numbers. It opens on three findings; the form to try y
 
 ## Three findings
 
-**A. The low case is not every input at its low end.** In the example P90 is 133, P50 317 and P10 750 million barrels in place. With every input at its unfavourable end the product is 62, less than half of the P90: a volume that low turns up about once in 116 draws. With every input at its favourable end it is 1,557, twice the P10. The mean, 396, sits above the P50 because the range leans towards large volumes.
+**A. The low case is not every input at its low end.** In the example P90 is 133, P50 317 and P10 750 million barrels in place. With every input at its unfavourable end the product is 62, less than half of the P90: a volume that low turns up about once in 116 draws. With every input at its favourable end it is 1,557, twice the P10. The mean, 396, sits above the P50 because the range leans towards large volumes. These figures come from the page's own sample of 50,000 draws, rounded; a run of 4 million draws gives a P50 of about 316, a P10 of about 748 and about once in 119 draws, so the last digit can move with the sample.
 
 **B. A few inputs drive the range.** Area and net pay account for 89 % of the variance. Varied alone from low to high, area moves the volume from 176 to 588 million barrels; the oil formation volume factor only from 299 to 349. With area pinned at its P50, P10 would be 3.5 times P90 instead of 5.6. Sharpening an input that accounts for a few per cent leaves the range almost as wide.
 
@@ -23,7 +23,7 @@ The page works on made-up numbers. It opens on three findings; the form to try y
 ## How it fits with the other tools
 
 - **Tool 01** looks back at past predictions and shows whether their ranges held. If they were too narrow, "Widen all input ranges" on this page applies the correction: in the example, ranges 1.5 times as wide take P90 from 133 down to 83.
-- **Tools 02 and 03** ask finding C's question of a survey and of a drilling campaign: what must the data resolve to be worth getting.
+- If the next step is new data, **tools 02 and 03** ask the same question of a survey and of a drilling campaign: what must the data resolve to be worth getting.
 
 ## Using it
 
@@ -46,4 +46,4 @@ The three limits that matter most: the numbers are made up; the range is only as
 
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, petroleum geologist · v1.3 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
