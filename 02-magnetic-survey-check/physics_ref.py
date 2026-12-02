@@ -94,7 +94,7 @@ def half_width(f, peak, lo, hi):
 out = {}
 k, F = 0.02, 55000.0
 
-# Example: dyke 20 m wide, top 300 m below ground, sensor 60 m above ground
+# Check case (not the on-screen example, which has the sensor at 80 m): dyke 20 m wide, top 300 m below ground, sensor 60 m above ground (h = 360 m)
 out["dyke_example_peak"] = dyke_2d(0.0, k, F, 20.0, 360.0)
 out["dyke_example_x200"] = dyke_2d(200.0, k, F, 20.0, 360.0)
 # thin dyke half-width at half maximum, h = 100 -> expect 100

@@ -19,6 +19,8 @@ Why it matters in petroleum work: where igneous intrusions cut a sedimentary bas
 - **Line spacing.** For a short body such as a plug: how much of its peak the nearest line still sees when the body falls midway between lines, and the widest spacing that keeps 70 %. For a dyke or a sill edge: lines within about 45° of perpendicular to strike cross it on every line, so the spacing decides how well the map follows it, not whether it is seen.
 - **The same body at other heights.** A table for typical ground, low-clearance UAV, helicopter and fixed-wing heights, so the trade-off is on one screen.
 
+The geological brief for the survey operator, filled in on this same made-up dyke, is [brief 09](../09-uav-survey-brief/).
+
 ## The example (made up)
 
 A dolerite dyke 20 m wide, its top 300 m below ground, susceptibility contrast 0.02 SI, Earth's field 55,000 nT, noise 0.5 nT, sensor 80 m above ground. A second dyke runs 300 m away.
@@ -68,4 +70,4 @@ References: Blakely, R. J. (1995). *Potential Theory in Gravity and Magnetic App
 
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, petroleum geologist · v1.1 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

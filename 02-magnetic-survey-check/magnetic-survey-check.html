@@ -158,7 +158,7 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 02 · magnetic survey check · v1.1</p>
+  <p class="kicker">how-sure · tool 02 · magnetic survey check · v1.7</p>
   <h1>What must the survey resolve?</h1>
   <p class="lead">A magnetic survey should be specified by the geological question, not by habit. Describe the body you need to see and the survey you have in mind. The page tells you whether the body will stand above the noise, whether two bodies will show as two, and how far apart the lines can be.</p>
   <p class="why">Why it matters in petroleum work: where igneous intrusions cut a sedimentary basin, dolerite sills and dykes blur the seismic image, can break up reservoirs and seals, and cause trouble while drilling. Magnetic data map them cheaply, before the wells are placed.</p>
@@ -173,12 +173,12 @@
           <input type="radio" name="type" id="t-plug" value="plug"><label for="t-plug">Plug</label>
         </div>
         <div class="field"><label for="depth">Depth to top below ground, m</label><input type="number" id="depth" min="0" step="10" value="300"></div>
-        <div class="field"><label for="size" id="size-label">Width, m</label><input type="number" id="size" min="0" step="1" value="20"></div>
+        <div class="field"><label for="size" id="size-label">Width, m</label><input type="number" id="size" min="0" step="1" value="20"><div class="hint">Width of a dyke, thickness of a sill, diameter of a plug: the label follows the type.</div></div>
         <div class="field"><label for="k">Susceptibility contrast, SI</label><input type="number" id="k" min="0" step="0.001" value="0.02">
           <div class="hint">Dolerite in a sedimentary section is often 0.01 to 0.05 SI; altered dolerite can be ten times weaker. Core or outcrop measurements beat any table.</div></div>
         <div class="field"><label for="F">Earth's field at the site, nT</label><input type="number" id="F" min="20000" max="70000" step="500" value="55000">
           <div class="hint">Take the site value from the IGRF model: roughly 25,000 to 65,000 nT around the world.</div></div>
-        <div class="field" id="sep-row"><label for="sep">Second body at, m (0 = none)</label><input type="number" id="sep" min="0" step="10" value="300"></div>
+        <div class="field" id="sep-row"><label for="sep">Second body at, m, centre to centre, horizontal (0 = none)</label><input type="number" id="sep" min="0" step="10" value="300"></div>
       </fieldset>
       <fieldset>
         <legend>The survey</legend>
@@ -262,7 +262,7 @@
     <span class="ai">Built with AI assistance; the geology and the checks are mine.</span>
     <span>The example is made up; no survey data.</span>
     <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Reid (1980), Aeromagnetic survey design, Geophysics 45, 973–976; Saltus (2026), Evaluation of aliasing in aeromagnetic surveys, Earth and Space Science, doi:10.1029/2025EA004336.</span>
-    <span>CC BY 4.0 · Maxim Balagurov, petroleum geologist</span>
+    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -546,7 +546,7 @@ function render() {
   else if (mh === Infinity) sub = `It stays clear at any practical height.`;
   else if (mh >= m.height) sub = `It stays clear up to about ${about(mh)} m above ground.`;
   else sub = `To make it clear, bring the sensor down to about ${about(mh)} m above ground, or lower the noise.`;
-  $("v-sub").textContent = sub + fixNote;
+  $("v-sub").textContent = sub + " Vertical field assumed: at lower magnetic latitudes the raw anomaly is smaller (see Limits); remanence is not included." + fixNote;
   $("s-peak").textContent = nT(pk);
   $("s-peak-l").textContent = two ? `peak of one ${name}, nT` : "peak anomaly, nT";
   $("s-ratio").textContent = times(ratio) + " ×";
@@ -573,11 +573,13 @@ function render() {
     else if (ms === Infinity) fix = `They stay apart at any practical height.`;
     else if (ms >= m.height) fix = `They stay apart up to about ${about(ms)} m above ground.`;
     else fix = `They come apart with the sensor below about ${about(ms)} m above ground.`;
-    a2.innerHTML = `<p><b>Two bodies.</b> ${t} ${fix}</p><p class="rule">${ruleTxt}</p>${overlap}`;
+    a2.innerHTML = `<p><b>Resolved as two: ${tb.split && tb.dip >= 2 * m.noise ? "yes" : "no"}.</b> ${t} ${fix}</p><p class="rule">${ruleTxt}</p>${overlap}`;
   }
   // lines
   const al = $("a-lines");
-  if (m.type === "plug") {
+  if (v === "below") {
+    al.innerHTML = `<p><b>Lines.</b> Not applicable: the body is lost in the noise at this height, so no line spacing will show it. Lower the noise or the sensor first.</p>`;
+  } else if (m.type === "plug") {
     const share = lineShare(m, m.lines), Lmax = maxLineSpacing(m, 0.7);
     al.innerHTML = `<p><b>Lines.</b> A plug midway between lines ${metres(m.lines)} m apart keeps <b>${Math.round(share * 100)} %</b> of its peak on the nearest line (${nT(pk * share)} nT, ${times(pk * share / m.noise)} × noise).</p><p class="rule">To keep at least 70 % in the worst case, space lines no more than about ${about(Lmax)} m apart.</p>`;
   } else {
@@ -609,11 +611,11 @@ function runChecks() {
   const rows = [];
   const add = (name, expected, got, tol, src, rel = true) => {
     const ok = typeof expected === "string" ? expected === got : (rel ? Math.abs(got - expected) <= tol * Math.abs(expected) : Math.abs(got - expected) <= tol);
-    rows.push({ name, expected, got, tol: typeof expected === "string" ? "exact" : rel ? (tol * 100).toPrecision(2).replace(/\.?0+$/, "") + " %" : tol.toExponential(0), src, ok });
+    rows.push({ name, expected, got, tol: typeof expected === "string" ? "exact" : rel ? (v => /e/.test(v) ? v : v.replace(/\.?0+$/, ""))((tol * 100).toPrecision(2)) + " %" : tol.toExponential(0), src, ok });
   };
   const NUM = "independent dipole sum", HAND = "by hand";
-  add("Example dyke: peak, nT", 9.72363, peakOne(ex), 1e-3, NUM);
-  add("Example dyke: 200 m off the centre, nT", 7.43215, profile(200, { ...ex, sep: 0 }), 1e-3, NUM);
+  add("Check case, sensor 60 m (h = 360 m), not the on-screen example (80 m): peak, nT", 9.72363, peakOne(ex), 1e-3, NUM);
+  add("Check case, sensor 60 m: 200 m off the centre, nT", 7.43215, profile(200, { ...ex, sep: 0 }), 1e-3, NUM);
   add("Thin dyke: half-width at half peak = h, m", 100, halfWidth(x => dyke(x, k, F, 1, 100), dyke(0, k, F, 1, 100)), 5e-3, HAND);
   add("Wide dyke (20 km), h = 100 m, infinite-depth model: peak, nT", 546.499, dyke(0, k, F, 2e4, 100), 1e-3, NUM);
   add("Very wide body, infinite-depth model: peak tends to k F / 2, nT", k * F / 2, dyke(0, k, F, 1e9, 100), 1e-3, HAND);
@@ -669,6 +671,26 @@ render();
 runChecks();
 // for the build check: page width against the window (no sideways scroll on a phone)
 try { if (new URLSearchParams(location.search).has("probe")) document.documentElement.dataset.width = document.documentElement.scrollWidth + "/" + window.innerWidth; } catch (e) {}
+</script>
+<script>
+/* inputs in the link: "Copy a link to these inputs" reopens the page with the same inputs (#in=...) */
+(function () {
+  var f = document.querySelector("form"); if (!f) return;
+  function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
+  function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
+  var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
+  var h = /^#in=(.*)$/.exec(location.hash);
+  if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+  var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
+  b.addEventListener("click", function () {
+    var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
+    try { history.replaceState(null, "", u); } catch (x) {}
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+  });
+  var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+})();
 </script>
 </body>
 </html>
