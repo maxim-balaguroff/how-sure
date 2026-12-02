@@ -23,7 +23,7 @@ DZ = 0.01                       # m, grid step of the velocity log
 OVER = (800.0, 2200.0)          # overburden: 0-800 m at 2200 m/s, only in this file
 
 EX = dict(top=1500.0, t=150.0, vs=5200.0, vh=3000.0, target=2500.0, high=80.0, vlo=4500.0, vhi=6000.0, wellv=300.0)
-HOSTS = {"clastic": 3000.0, "salt": 4750.0, "dolomite": 5500.0}
+HOSTS = {"clastic": 3000.0, "salt": 4750.0, "dolomite": 5500.0, "anhydrite": 6000.0}
 
 
 def overlap(z0, a, b):
@@ -107,6 +107,7 @@ def reference():
     out["dZ_no_overburden"] = pullup(m["top"], m["t"], m["vs"], m["vh"], m["target"], over=None)[1]
     out["dZ_salt"] = pullup(m["top"], m["t"], m["vs"], HOSTS["salt"], m["target"])[1]
     out["dZ_dolomite"] = pullup(m["top"], m["t"], m["vs"], HOSTS["dolomite"], m["target"])[1]
+    out["dZ_anhydrite"] = pullup(m["top"], m["t"], m["vs"], HOSTS["anhydrite"], m["target"])[1]
     out["dT_salt"] = pullup(m["top"], m["t"], m["vs"], HOSTS["salt"], m["target"])[0]
     tau = sill_time(m["top"], m["t"], m["vs"], m["vh"])
     out["tau_ms"] = tau
@@ -134,7 +135,7 @@ def reference():
 # Values the page expects (copied from its Checks panel after the last build), with the tolerance it uses.
 PAGE = {
     "dT_ms": (42.3077, 1e-4), "dZ_m": (63.4615, 1e-4), "share_pct": (79.3269, 1e-4),
-    "dZ_no_overburden": (63.4615, 1e-4), "dZ_salt": (12.9808, 1e-4), "dZ_dolomite": (-8.65385, 1e-4),
+    "dZ_no_overburden": (63.4615, 1e-4), "dZ_salt": (12.9808, 1e-4), "dZ_dolomite": (-8.65385, 1e-4), "dZ_anhydrite": (-23.0769, 1e-4),
     "dT_salt": (5.46559, 1e-4), "tau_ms": (57.6923, 1e-4), "t_lo": (129.808, 1e-4), "t_hi": (173.077, 1e-4),
     "dZ_lo": (43.2692, 1e-4), "dZ_hi": (86.5385, 1e-4), "well_resid_m": (-8.65385, 1e-4), "T0_s": (1.66667, 1e-4),
 }

@@ -134,7 +134,7 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 12 · before drilling a high under a sill · proposed check · v1.6</p>
+  <p class="kicker">how-sure · tool 12 · before drilling a high under a sill · proposed check · v1.7</p>
   <h1>Is the high real?</h1>
   <p class="lead">A dolerite sill lies above a high on the depth map. Seismic waves cross the sill faster than the rock around it, so everything below arrives early and looks higher than it is. The page tells you how much of the high the sill alone can make, how that changes with the host rock, and how sure the sill velocity has to be.</p>
   <p class="why">Why it matters in petroleum work: a high under a sill can be a trap, or it can be the sill seen through a velocity model that does not know it is there. Drilling a high that is half velocity costs a well. Sills in trap provinces are common and can be hundreds of metres thick.</p>
@@ -154,7 +154,8 @@
         <div class="seg" role="radiogroup" aria-label="Host rock">
           <input type="radio" name="host" id="h-clastic" value="clastic" checked><label for="h-clastic">Clastic</label>
           <input type="radio" name="host" id="h-salt" value="salt"><label for="h-salt">Rock salt</label>
-          <input type="radio" name="host" id="h-dolomite" value="dolomite"><label for="h-dolomite">Dolomite</label>
+          <input type="radio" name="host" id="h-dolomite" value="dolomite"><label for="h-dolomite">Dolomite (5,500 m/s; dolomites span 2.5 to 6.5 km/s)</label>
+          <input type="radio" name="host" id="h-anhydrite" value="anhydrite"><label for="h-anhydrite">Anhydrite</label>
         </div>
         <div class="field"><label for="vh">Host velocity, m/s</label><input type="number" id="vh" min="100" step="100" value="3000">
           <div class="hint" id="host-hint"></div></div>
@@ -234,7 +235,7 @@
       <ul>
         <li><b>Share of the high:</b> the pull-up at the target ÷ the height of the high.</li>
         <li><b>Verdict:</b> at least 50 % of the high could be the sill: red; 20 to 50 %: amber; under 20 %: green. A sill slower than its host pushes the horizon below it down and makes no pull-up: green. The flanks beside it can then look relatively high; the page does not judge them.</li>
-        <li><b>Host presets:</b> clastic 3,000 m/s, the strata above one logged sill (Magee et al., 2019); rock salt 4,750 m/s, the middle of 4.5 to 5.0 km/s; dolomite 5,500 m/s, an estimate chosen close to the sill velocity, since dolerite and dolostone look alike on seismic (Svensen et al., 2018), inside 2.5 to 6.5 km/s (UBC EOSC 350 table).</li>
+        <li><b>Host presets:</b> clastic 3,000 m/s, the strata above one logged sill (Magee et al., 2019); rock salt 4,750 m/s, the middle of 4.5 to 5.0 km/s; dolomite 5,500 m/s, an estimate chosen close to the sill velocity, since dolerite and dolostone look alike on seismic (Svensen et al., 2018), inside 2.5 to 6.5 km/s (UBC EOSC 350 table); anhydrite 6,000 m/s, rounded from about 6.1 km/s on average (US EPA table) and about 5.7 km/s in the Kial anhydrite of the Midyan Peninsula (Mougenot and Al-Shakhis, 1999).</li>
         <li>The 50 % and 20 % thresholds are my conventions.</li>
       </ul>
     </section>
@@ -251,7 +252,7 @@
     </section>
   </div>
 
-  <p class="role">Stage: proposed check. The example is made up and reports no project. The check builds on the author's work reducing geological uncertainty in structurally complex systems by integrating seismic, well, gravity–magnetic, core, laboratory and field data into consistent geological models. The pull-up as a share of the high is an estimate, not a figure from a source.</p>
+  <p class="role">Stage: proposed check. The example is made up and reports no project. The check is based on my experience reducing geological uncertainty in structurally complex systems by integrating seismic, well, gravity–magnetic, core, laboratory and field data into consistent geological models. The pull-up as a share of the high is an estimate, not a figure from a source.</p>
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
@@ -261,9 +262,9 @@
 
   <footer>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>The example is made up; no project data.</span>
+    <span>The example is made up; no project data. Its sill is not the one in tool 11.</span>
     <span>References: Svensen et al. (2018), <i>Phil. Trans. R. Soc. A</i> 376, 20170080, doi:10.1098/rsta.2017.0080; Magee et al. (2019), <i>Frontiers in Earth Science</i> 7:37, doi:10.3389/feart.2019.00037; Smallwood and Maresh (2002), as cited by Magee et al.; UBC EOSC 350, Seismic velocities and materials, eoas.ubc.ca.</span>
-    <span>CC BY 4.0 · Maxim Balagurov, petroleum geologist</span>
+    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -276,7 +277,8 @@ const RED = 50, AMBER = 20;
 const HOSTS = {
   clastic: { name: "Clastic", v: 3000, src: "Strata above one logged sill: about 3.0 km/s; sedimentary section there 2.2 to 3.2 km/s (Magee et al., 2019)." },
   salt: { name: "Rock salt", v: 4750, src: "Salt 4.5 to 5.0 km/s; the preset is the middle (UBC EOSC 350 table)." },
-  dolomite: { name: "Dolomite", v: 5500, src: "Estimate, chosen close to the sill velocity: in the Tunguska Basin dolerite and dolostone look alike on seismic (Svensen et al., 2018); dolomites span 2.5 to 6.5 km/s (UBC EOSC 350 table)." }
+  dolomite: { name: "Dolomite", v: 5500, src: "Estimate, chosen close to the sill velocity: in the Tunguska Basin dolerite and dolostone look alike on seismic (Svensen et al., 2018); dolomites span 2.5 to 6.5 km/s (UBC EOSC 350 table)." },
+  anhydrite: { name: "Anhydrite", v: 6000, src: "About 6.1 km/s on average in a table of sonic velocities in common rocks (US EPA); about 5.7 km/s in the Kial anhydrite, Midyan Peninsula (Mougenot and Al-Shakhis, 1999); the preset rounds to 6,000." }
 };
 const EXAMPLE = { top: 1500, t: 150, vs: 5200, vh: 3000, host: "clastic", target: 2500, high: 80, vlo: 4500, vhi: 6000, wellv: 300 };
 
@@ -289,7 +291,7 @@ function pullupFromTime(tau, v, vh) { return pullupDepth(thicknessAt(tau, v), v,
 function modelError(tau, dv) { return tau * dv / 2; }                              // m, target moves by this much
 function share(dz, high) { return 100 * dz / high; }
 function classOf(dz, s) { return dz <= 0 ? "clear" : s >= RED ? "below" : s >= AMBER ? "marginal" : "clear"; }
-const CWORD = { clear: "the high stands", marginal: "part could be the sill", below: "mostly the sill" };
+const CWORD = { clear: "the high stands", marginal: "part could be the sill", below: "most of the high could be this sill (author's 50 % cut)" };
 
 /* ---------- reading the form ---------- */
 const NUM_IDS = ["top", "t", "vs", "vh", "target", "high", "vlo", "vhi", "wellv"];
@@ -374,7 +376,7 @@ function render() {
   const after = m.high - dz;
   $("settle").innerHTML = dz <= 0
     ? `This sill is slower than its host: it pushes the horizon below it down by ${fmt(-dz, 1)} m and makes no pull-up. The flanks beside it can look relatively high; check other causes of a false high.`
-    : `Put the sill into the velocity model. If the high is ${fmt(m.high, 0)} m and the sill can make ${fmt(dz, 1)} m,${after > 0 ? `about ${fmt(after, 0)} m would be left` : "nothing would be left"}. That rests on the sill velocity and on where its base is. A well through the sill gives both at one point: the sonic log gives the velocity, here worth ±${fmt(me, 1)} m at the target. Away from the well, the thickness of the sill is the open question; that is what tool 11 asks of gravity and magnetics.`;
+    : `Put the sill into the velocity model. If the high is ${fmt(m.high, 0)} m and the sill can make ${fmt(dz, 1)} m, ${after > 0 ? `about ${fmt(after, 0)} m would be left` : "nothing would be left"}. That rests on the sill velocity and on where its base is. A well through the sill gives both at one point: the sonic log gives the velocity, here worth ±${fmt(me, 1)} m at the target. Away from the well, the thickness of the sill is the open question; that is what tool 11 asks of gravity and magnetics.`;
 
   const V = $("verdict"); V.className = "verdict " + cls;
   $("v-main").textContent = dz <= 0 ? `The sill does not make this high: it pushes the horizon down by ${fmt(-dz, 1)} m.`
@@ -392,7 +394,7 @@ function runChecks() {
   const rows = [], HAND = "by hand", NUM = "independent sum";
   const add = (name, expected, got, tol, src, rel = true) => {
     const ok = typeof expected === "string" ? expected === got : (rel ? Math.abs(got - expected) <= tol * Math.abs(expected) : Math.abs(got - expected) <= tol);
-    rows.push({ name, expected, got, tol: typeof expected === "string" ? "exact" : rel ? (tol * 100).toPrecision(2).replace(/\.?0+$/, "") + " %" : tol.toExponential(0), src, ok });
+    rows.push({ name, expected, got, tol: typeof expected === "string" ? "exact" : rel ? (v => /e/.test(v) ? v : v.replace(/\.?0+$/, ""))((tol * 100).toPrecision(2)) + " %" : tol.toExponential(0), src, ok });
   };
   const m = EXAMPLE, tau = sillTime(m.t, m.vs), dz = pullupDepth(m.t, m.vs, m.vh);
   // hand answers
@@ -416,6 +418,7 @@ function runChecks() {
   add("Rock salt host 4,750 m/s: pull-up, ms", 5.46559, pullupTime(m.t, m.vs, 4750) * 1000, 1e-4, NUM);
   add("Rock salt host: pull-up at the target, m", 12.9808, pullupDepth(m.t, m.vs, 4750), 1e-4, NUM);
   add("Dolomite host 5,500 m/s: horizon goes down, m", -8.65385, pullupDepth(m.t, m.vs, 5500), 1e-4, NUM);
+  add("Anhydrite host 6,000 m/s: horizon goes down, m", -23.0769, pullupDepth(m.t, m.vs, 6000), 1e-4, NUM);
   add("Sill in time, ms", 57.6923, tau * 1000, 1e-4, NUM);
   add("Thickness at 4,500 m/s, m", 129.808, thicknessAt(tau, 4500), 1e-4, NUM);
   add("Thickness at 6,000 m/s, m", 173.077, thicknessAt(tau, 6000), 1e-4, NUM);
@@ -451,6 +454,26 @@ setModel(EXAMPLE);
 render();
 runChecks();
 try { if (new URLSearchParams(location.search).has("probe")) document.documentElement.dataset.width = document.documentElement.scrollWidth + "/" + window.innerWidth; } catch (e) {}
+</script>
+<script>
+/* inputs in the link: "Copy a link to these inputs" reopens the page with the same inputs (#in=...) */
+(function () {
+  var f = document.querySelector("form"); if (!f) return;
+  function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
+  function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
+  var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
+  var h = /^#in=(.*)$/.exec(location.hash);
+  if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+  var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
+  b.addEventListener("click", function () {
+    var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
+    try { history.replaceState(null, "", u); } catch (x) {}
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+  });
+  var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+})();
 </script>
 </body>
 </html>
