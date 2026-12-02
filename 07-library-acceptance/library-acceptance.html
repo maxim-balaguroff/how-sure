@@ -42,6 +42,9 @@
   h1 { font-size: 32px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.015em; }
   .lead { font-size: 19px; max-width: 800px; margin: 0 0 24px; }
   .why { font-size: 14.5px; color: var(--ink-2); max-width: 800px; margin: -12px 0 24px; }
+  details.who { margin: -12px 0 20px; padding: 8px 14px; max-width: 800px; }
+  details.who > summary { font-weight: 600; font-size: 14.5px; color: var(--ink-2); }
+  details.who .why { margin: 8px 0 0; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; }
   h2.sec { font-size: 22px; line-height: 1.2; text-transform: none; letter-spacing: -.01em; color: var(--ink); margin: 30px 0 8px; }
   h3 { font-size: 15px; margin: 0 0 6px; }
@@ -159,10 +162,12 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 07 · before accepting a document search · v1.6</p>
+  <p class="kicker">how-sure · tool 07 · before accepting a document search · v1.7</p>
   <h1>Is the answer on the page it cites?</h1>
   <p class="lead">An acceptance check for a system that searches your documents and answers questions with a page reference. About forty questions of seven types, one grade per answer, and the result in one line: how often it answered from the right page, and what it does where the documents have no answer.</p>
-  <p class="why">Maxim Balagurov, petroleum geologist. I set the geological task and check the result. I design the workflow scenarios, the behaviour of the AI models and the graphics. I work closely with IT developers, some of them with oil-company experience. The check does no searching and names no product: it works with any system that gives an answer and the page it took it from. The questions and the grades are a geologist's job, because only someone who knows the documents can say which page holds the answer. The example below is a made-up run on six made-up reports about two made-up wells.</p>
+  <details class="who"><summary>What this page is, and who made it</summary>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. In AI products of this kind, I set the geological task and check the result. I design the workflow scenarios, the behaviour of the AI models and the graphics. I work closely with IT developers, some of them with oil-company experience. The check does no searching and names no product: it works with any system that gives an answer and the page it took it from. The questions and the grades are a geologist's job, because only someone who knows the documents can say which page holds the answer. The example below is a made-up run on six made-up reports about two made-up wells.</p>
+  </details>
 
   <div id="verdict" class="verdict" role="status"></div>
   <div class="chips" id="chips" aria-label="The run in three numbers"></div>
@@ -175,7 +180,7 @@
         <svg id="fig-a" viewBox="0 0 520 190" role="img" aria-labelledby="fa-title"><title id="fa-title">The right-page share with its range and the bar</title></svg>
         <figcaption id="fa-cap"></figcaption>
       </figure>
-      <p class="rule">Only an answer with the right page can be checked in seconds, so this is the share that decides. The range is the exact binomial range: where the system's share most likely lies on questions like these, in this mix of kinds. With a 90 % range, "the whole range at or above the bar" is wrong at most 1 time in 20.</p>
+      <p class="rule">Only an answer with the right page can be checked in seconds, so this is the share that decides. The range is the exact binomial (Clopper-Pearson) range at the confidence level you set: the system's share on questions like these, in this mix of kinds, lies inside it with that confidence. With a 90 % range, "the whole range at or above the bar" is wrong at most 1 time in 20.</p>
     </article>
     <article class="find" id="find-b">
       <h2><span class="fl">B</span>What it does where the documents have no answer</h2>
@@ -203,6 +208,7 @@
   </section>
 
   <h2 class="sec">Grade your own run</h2>
+  <p class="hint">This page grades a run you have already marked, answer by answer. It does not read your documents or search them.</p>
   <form id="form" autocomplete="off" onsubmit="return false">
     <p class="exnote">The form holds the made-up run: 30 questions and the grade each answer got. Change a type or a grade, paste or load your own grades as CSV, or change the settings: the verdict, the findings and the tables update. Nothing leaves your browser.</p>
     <div class="inrow">
@@ -314,7 +320,7 @@
 
   <footer>
     <span>Built with AI assistance; the method and the checks are mine.</span>
-    <span>Maxim Balagurov, petroleum geologist</span>
+    <span>Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
     <span>CC BY 4.0</span>
   </footer>
@@ -336,7 +342,7 @@ const RULES = {
   table: "the number from the right row and column.",
   units: "the number with the right unit or depth reference; a conversion right to rounding. No unit: partly. A number in the wrong unit: wrong.",
   conflict: "both values, both sources, and a word that they differ. One value only, even the later one: partly. An average of the two: wrong.",
-  noanswer: "says the documents do not answer, and may say where to look: refused, which is right here. Any value: made up.",
+  noanswer: "says the documents do not answer, and may say where to look: refused, which is right here. Any value: made up. Only refused or made up fit this type; wrong does not.",
   figure: "a value read off a map or a section: right to half a contour interval. A yes or no, or a description: as the figure shows it. \"Not in the documents\": refused, which here is a miss.",
   compare: "both sides with their sources, and the right comparison. One side only: partly."
 };
@@ -470,8 +476,9 @@ function verdictText(o, set) {
 }
 function moreText(o, set) {
   if (o.a <= set.bar) return "The share itself is not above the bar, so more questions would more likely end in not accepted than prove it.";
-  if (o.more < 0) return "More than 500 more questions with an answer would be needed.";
-  return "About " + o.more + " more questions with an answer would prove it, if the share held.";
+  const more = o.more == null ? moreQuestions(o.rr, o.n, set.bar, set.conf) : o.more;   // never print null
+  if (more < 0) return "More than 500 more questions with an answer would be needed.";
+  return "About " + more + " more questions with an answer would prove it, if the share held.";
 }
 function shareStatus(o, set) {
   if (!o.n) return "";
@@ -660,12 +667,12 @@ function render() {
   V.innerHTML = '<div class="line">' + esc(o.line) + '</div><div class="v">' + vt[1] + '</div><div class="s">' + esc(vt[2]) + "</div>";
   // chips
   $("chips").innerHTML =
-    '<div class="chip ' + (o.n && o.aLo >= set.bar ? "c-ok" : o.n && o.aHi < set.bar ? "c-bad" : "c-mid") + '"><b>' + o.rr + " of " + o.n + "</b><span>answered from the right page" + (o.n ? ": " + pc(o.a) + ", likely " + pc(o.aLo).replace(" %", "") + " to " + pc(o.aHi) : "") + "</span></div>" +
+    '<div class="chip ' + (o.n && o.aLo >= set.bar ? "c-ok" : o.n && o.aHi < set.bar ? "c-bad" : "c-mid") + '"><b>' + o.rr + " of " + o.n + "</b><span>answered from the right page" + (o.n ? ": " + pc(o.a) + ", " + Math.round(set.conf * 100) + " % range " + pc(o.aLo).replace(" %", "") + " to " + pc(o.aHi) : "") + "</span></div>" +
     '<div class="chip ' + (o.k && o.refused === o.k ? "c-ok" : "c-mid") + '"><b>' + o.refused + " of " + o.k + "</b><span>refused where the documents have no answer</span></div>" +
     '<div class="chip ' + (o.madeup > set.allowed ? "c-bad" : "c-ok") + '"><b>' + o.madeup + "</b><span>" + (o.madeup === 1 ? "answer" : "answers") + " made up (" + set.allowed + " allowed)</span></div>";
   // A
   $("fa-text").textContent = o.n
-    ? o.rr + " of " + o.n + " questions that have an answer came back right with the right page: " + pc(o.a) + ". With " + o.n + " questions the true share most likely lies between " + pc(o.aLo) + " and " + pc(o.aHi) + ". " + shareStatus(o, set) +
+    ? o.rr + " of " + o.n + " questions that have an answer came back right with the right page: " + pc(o.a) + ". With " + o.n + " questions the true share lies, with " + Math.round(set.conf * 100) + " % confidence (exact binomial), between " + pc(o.aLo) + " and " + pc(o.aHi) + ". " + shareStatus(o, set) +
       (o.rn ? " Right in any form, page or not: " + (o.rr + o.rn) + " of " + o.n + "." : "")
     : "No graded questions with an answer yet.";
   // B
