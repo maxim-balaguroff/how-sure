@@ -2,13 +2,13 @@
 
 English · [Русский](README.ru.md)
 
-**A post-drill look-back template for well predictions, in Excel.**
+**A post-drill look-back template for well predictions, in Excel and as a page in the browser.**
 
 A well recommendation is a prediction. After drilling, I go back and check it against what the bit found. A hit can be right for the wrong reason, and misses often share a cause. This workbook keeps that check in one place: one row per target, filled in before drilling and again after.
 
 For geologists who recommend wells and the managers who sign them off.
 
-**[Download the workbook (.xlsx)](https://github.com/maxim-balaguroff/how-sure/raw/main/01-prediction-vs-result/prediction-vs-result.xlsx)** · [One page, PDF](prediction-vs-result-one-page.pdf) · [Одна страница по-русски, PDF](prediction-vs-result-one-page.ru.pdf)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html)** · [download the page](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/prediction-vs-result.html) (one HTML file, works offline) · **[Download the workbook (.xlsx)](https://github.com/maxim-balaguroff/how-sure/raw/main/01-prediction-vs-result/prediction-vs-result.xlsx)** · [One page, PDF](prediction-vs-result-one-page.pdf) · [Одна страница по-русски, PDF](prediction-vs-result-one-page.ru.pdf)
 
 ![Summary sheet of the made-up example: mean depth error +8.5 m; 7 of 10 tops inside the stated range, where chance allows 6 to 10; carbonate tops +20 m deep on average, clastic tops -3 m](screenshot-summary.png)
 
@@ -21,7 +21,7 @@ For geologists who recommend wells and the managers who sign them off.
 
 ## How it works
 
-1. **Before drilling**, fill the blue *What we predicted* columns on Look-back: the date, the top with the ± range you are ready to sign, the net reservoir, the fluid, and what the prediction rests on. Leave them as they are once the well is spudded.
+1. **Before drilling**, fill the blue prediction columns on Look-back: the date, the top with the ± range you are ready to sign, the net reservoir, the fluid, and what the prediction rests on. Leave them as they are once the well is spudded.
 2. **After drilling**, fill *What the bit found*. The grey columns work out the depth error, the error in units of your range, the net reservoir error, whether the fluid matched, and the outcome.
 3. **For every target, hits included**, record whether the reasoning was right, the main cause of the difference, and what changes in the next recommendation.
 
@@ -41,7 +41,7 @@ For geologists who recommend wells and the managers who sign them off.
 
 ## Checked against a known answer
 
-The example is ten targets in six made-up wells, carbonate and clastic. I worked the answers out by hand and typed them into the Test sheet, which compares them with the workbook line by line. With the example in place, Test reads **ALL 32 PASS**.
+The example is ten targets in six made-up wells, carbonate and clastic. I worked the answers out by hand and typed them into the Test sheet, which compares them with the workbook line by line. With the example in place, Test reads **ALL 32 PASS**. The page does the same sums in the browser and shows its own checks at the bottom: **ALL 32 PASS**.
 
 The same 32 numbers were recomputed by separate code and by an independent spreadsheet-formula engine, and the workbook was recalculated in Google Sheets. All of them agree. Flip the sign of the depth error in one row (Look-back M8) and four lines turn to FAIL. Change or clear the example and Test reads *checks off: example changed or cleared*. Typing units into a number cell or leaving a range at zero gives a blank, not an error.
 
@@ -67,10 +67,11 @@ The same 32 numbers were recomputed by separate code and by an independent sprea
 | File | What it is |
 |---|---|
 | `prediction-vs-result.xlsx` | The template, with the made-up example in place. |
+| [`prediction-vs-result.html`](prediction-vs-result.html) | The same look-back as a page: one file, no internet needed, nothing you type leaves the browser. In English. |
 | `prediction-vs-result-one-page.pdf` | The idea on one page, with the example chart. Also as `.png`. |
 | `prediction-vs-result-one-page.ru.pdf` | The same page in Russian. Also as `.png`. |
 | `screenshot-*.png` | The screenshots on this page. |
 
 All numbers are made up; no company data. Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, petroleum geologist · v1.0, November 2026 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7, December 2026 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

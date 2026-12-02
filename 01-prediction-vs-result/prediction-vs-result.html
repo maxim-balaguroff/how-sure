@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction vs. result</title>
+<meta name="description" content="A post-drill look-back for well predictions: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #ffffff; --surface: #fafaf8; --card: #ffffff; --ink: #111110; --ink-2: #52514e; --muted: #6b6963;
+    --rule: #e2e1db; --grid: #ecebe6; --axis: #b9b8ae; --accent: #2a78d6; --accent-soft: #e6f0fb;
+    --ok: #1f8a4c; --ok-soft: #e5f4ea; --warn: #965a00; --warn-soft: #fbf0dc; --bad: #b3261e; --bad-soft: #fbe7e5; --focus: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page: #151514; --surface: #1c1c1a; --card: #1f1f1d; --ink: #f1f0ea; --ink-2: #c4c2b8; --muted: #9a988f;
+      --rule: #34332f; --grid: #2a2a27; --axis: #6a6961; --accent: #6aa7ee; --accent-soft: #1d2b3c;
+      --ok: #5cc68a; --ok-soft: #17301f; --warn: #e3a94a; --warn-soft: #33270f; --bad: #f08a80; --bad-soft: #3a1c19;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #151514; --surface: #1c1c1a; --card: #1f1f1d; --ink: #f1f0ea; --ink-2: #c4c2b8; --muted: #9a988f;
+    --rule: #34332f; --grid: #2a2a27; --axis: #6a6961; --accent: #6aa7ee; --accent-soft: #1d2b3c;
+    --ok: #5cc68a; --ok-soft: #17301f; --warn: #e3a94a; --warn-soft: #33270f; --bad: #f08a80; --bad-soft: #3a1c19;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 40px; }
+  .kicker { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.015em; }
+  .lead { font-size: 19px; max-width: 780px; margin: 0 0 24px; }
+  .why { font-size: 14.5px; color: var(--ink-2); max-width: 780px; margin: -12px 0 24px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; }
+  h2.sec { font-size: 22px; line-height: 1.2; text-transform: none; letter-spacing: -.01em; color: var(--ink); margin: 30px 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .finds { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 8px; }
+  .find { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .find.wide { grid-column: 1 / -1; }
+  .find h2 { font-size: 19px; line-height: 1.25; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0 0 8px; }
+  .find .fl { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 6px; background: var(--accent); color: var(--page); font-size: 15px; margin-right: 9px; vertical-align: 1px; }
+  .find .ft { margin: 0 0 10px; }
+  .find .rule { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 0; }
+  .cgrid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+  .cgrid > * { min-width: 0; }
+  .cgrid p { margin: 0 0 8px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--ink-2); margin: 4px 0 0; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-size: 12px; fill: var(--ink-2); }
+  svg .b { fill: var(--ink); font-weight: 700; }
+  svg .ax { stroke: var(--axis); stroke-width: 1; fill: none; }
+  svg .gr { stroke: var(--grid); stroke-width: 1; }
+  svg .ln { stroke: var(--accent); stroke-width: 2; fill: none; }
+  svg .dash { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+  svg .need { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; }
+  svg .bar { fill: var(--accent); }
+  svg .barm { fill: var(--axis); }
+  svg .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+  svg .dotm { fill: var(--axis); stroke: var(--card); stroke-width: 2; }
+  svg .seg { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  svg .segm { stroke: var(--axis); stroke-width: 4; stroke-linecap: round; }
+  svg .tri { fill: var(--ink); }
+  svg .halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .inrow { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; margin-bottom: 16px; }
+  .inrow > * { min-width: 0; }
+  .legend { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 8px; display: block; }
+  .exnote { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+  .rhead, .row { display: grid; grid-template-columns: minmax(130px, 1fr) 96px 96px 132px; gap: 6px; align-items: center; }
+  .rhead { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; align-items: end; }
+  .rhead .r { text-align: right; }
+  .row { margin-bottom: 6px; }
+  .row .nm { font-size: 14px; }
+  .row .cl { display: none; font-size: 12px; color: var(--muted); }
+  .field { display: grid; grid-template-columns: 1fr 150px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .field label { font-size: 14px; }
+  .field.full { grid-template-columns: 1fr; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+  input[type=number], select { width: 100%; font: inherit; font-size: 14px; padding: 5px 7px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); color: var(--ink); min-width: 0; }
+  input[type=number] { font-variant-numeric: tabular-nums; text-align: right; }
+  input:focus, select:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+  input[aria-invalid="true"] { border-color: var(--bad); background: var(--bad-soft); }
+  button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--axis); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .errs { border: 1px solid var(--bad); background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; }
+  .errs ul { margin: 0; padding-left: 18px; }
+  .verdict { border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; border: 1px solid transparent; }
+  .verdict .v { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .verdict .s { color: var(--ink-2); margin-top: 4px; }
+  .verdict.clear { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+  .verdict.clear .v { color: var(--ok); }
+  .verdict.marginal { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .verdict.marginal .v { color: var(--warn); }
+  .verdict.below { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+  .verdict.below .v { color: var(--bad); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+  .stat .n { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
+  .stat .l { font-size: 12.5px; color: var(--ink-2); }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 14px 0; }
+  .answers > * { min-width: 0; }
+  .answer { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
+  .answer p { margin: 0; }
+  .answer h3 { font-size: 15px; margin: 0 0 4px; }
+  .answer .rule { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); font-size: 14px; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  #tbl td { white-space: nowrap; } #tbl td:first-child { white-space: normal; }
+  th { font-size: 12.5px; color: var(--ink-2); font-weight: 600; vertical-align: bottom; }
+  .tablenote { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .tag.yes { background: var(--accent-soft); color: var(--accent); }
+  .tag.no { background: var(--surface); color: var(--ink-2); border: 1px solid var(--rule); }
+  details { margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; background: var(--surface); }
+  details > summary + * { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; }
+  summary .pass { color: var(--ok); }
+  summary .fail { color: var(--bad); }
+  .plain ul, .plain ol { margin: 0; padding-left: 18px; }
+  .plain li { margin-bottom: 6px; }
+  .lim { margin: 28px 0 14px; }
+  #checks td.st { font-weight: 700; }
+  #checks td.st.ok { color: var(--ok); }
+  #checks td.st.no { color: var(--bad); }
+  #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  a { color: var(--accent); }
+  .nw { white-space: nowrap; }
+  @media (max-width: 1100px) { .inrow { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .finds, .cgrid, .answers { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    h1 { font-size: 26px; }
+    .lead { font-size: 17px; }
+    input[type=number], select { font-size: 16px; min-height: 44px; }
+    button { min-height: 44px; }
+    .rhead { display: none; }
+    .row { grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 8px; padding: 8px; margin-bottom: 8px; align-items: end; }
+    .row .nm { grid-column: 1 / -1; font-weight: 600; }
+    .row .c-shape { grid-column: 1 / -1; }
+    .row .cl { display: block; margin-bottom: 2px; }
+  }
+  @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } }
+  @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .stat .n { font-size: 19px; } }
+</style>
+
+<style>
+  .flag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); vertical-align: 3px; }
+  .lbwrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+  #lb { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+  #lb th, #lb td { padding: 4px 5px; border-bottom: 1px solid var(--rule); text-align: left; font-size: 13px; vertical-align: middle; }
+  #lb thead th { position: sticky; top: 0; background: var(--surface); white-space: normal; line-height: 1.2; }
+  #lb .grp th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 0; }
+  #lb td.f { background: var(--surface); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+  #lb td.f.t { text-align: left; }
+  #lb td:first-child, #lb th:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
+  #lb thead th:first-child { background: var(--surface); z-index: 2; }
+  #lb input, #lb select { font: inherit; font-size: 13px; padding: 4px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--page); color: var(--accent); min-width: 0; }
+  #lb input[type=number] { width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
+  #lb input.w { width: 68px; } #lb input.t { width: 82px; } #lb input.g { width: 86px; } #lb input.b { width: 220px; } #lb input.l { width: 260px; } #lb input[type=date] { width: 132px; }
+  #lb select { max-width: 190px; }
+  #lb button.del { min-height: 0; padding: 2px 7px; font-size: 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .settings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 16px; }
+  .settings > * { min-width: 0; }
+  .gin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gin input { width: 100%; font: inherit; font-size: 14px; padding: 5px 7px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); color: var(--accent); }
+  #sumtbl td:nth-child(2) { white-space: nowrap; }
+  #sumtbl td.note { text-align: left; color: var(--muted); font-size: 13px; }
+  svg .g1 { fill: var(--accent); } svg .g2 { fill: #b07d1a; } svg .g3 { fill: var(--ink-2); } svg .g4 { fill: var(--axis); }
+  svg .band { fill: var(--grid); }
+  .lgd { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .lgd i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+  @media (max-width: 760px) { .settings { grid-template-columns: 1fr; } #lb input, #lb select { font-size: 16px; min-height: 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">how-sure · tool 01 · post-drill look-back · v1.7</p>
+  <h1>Prediction vs. result</h1>
+  <p class="lead">A well recommendation is a prediction. After drilling, I go back and check it against what the bit found. A hit can be right for the wrong reason, and misses often share a cause.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. This page does the same check as the workbook, with the same formulas: one row per target, filled in before drilling and again after. For geologists who recommend wells and the managers who sign them off. <span class="flag">MADE-UP EXAMPLE</span> Ten targets in six made-up wells, carbonate and clastic; no company data.</p>
+
+  <div id="errs" class="errs" hidden></div>
+
+  <section class="finds" aria-label="Three findings on the made-up example">
+    <article class="find wide" id="find-a">
+      <h2><span class="fl">A</span>Bias by group</h2>
+      <p class="ft" id="fa-text"></p>
+      <figure>
+        <div class="lgd" id="bias-lgd"></div>
+        <svg id="bias" viewBox="0 0 900 360" role="img" aria-labelledby="bias-title bias-desc">
+          <title id="bias-title">Depth error divided by the stated range, one bar per target</title>
+          <desc id="bias-desc">One bar per target, grouped, on a scale from minus 2 to plus 2 stated ranges. A bar inside the grey band means the top landed inside the range; bars to the right mean the top came in deeper than predicted.</desc>
+        </svg>
+        <figcaption>Depth error ÷ stated range. Inside the grey band: the top landed inside the range. Right of zero: deeper than predicted.</figcaption>
+      </figure>
+      <p class="rule">Nearly every top of a group on one side is a bias, whatever the share inside says. Fix the bias before widening any range.</p>
+    </article>
+    <article class="find" id="find-b">
+      <h2><span class="fl">B</span>Ranges against chance</h2>
+      <p class="ft" id="fb-text"></p>
+      <figure>
+        <svg id="chance" viewBox="0 0 440 150" role="img" aria-labelledby="ch-title ch-desc">
+          <title id="ch-title">Tops inside the stated range against the band chance allows</title>
+          <desc id="ch-desc">A scale from zero to the number of targets. A grey band shows the counts that honest ranges give at least nine times in ten; a dot marks the count that landed inside.</desc>
+        </svg>
+        <figcaption id="ch-cap"></figcaption>
+      </figure>
+      <p class="rule">A range signed at P10-P90 should hold about eight times in ten. With few targets the band is wide, and the overall share says little.</p>
+    </article>
+    <article class="find" id="find-c">
+      <h2><span class="fl">C</span>Hits for the wrong reason, causes that repeat</h2>
+      <p class="ft" id="fc-text"></p>
+      <figure>
+        <svg id="causes" viewBox="0 0 440 200" role="img" aria-labelledby="ca-title ca-desc">
+          <title id="ca-title">Main cause of the difference, number of targets</title>
+          <desc id="ca-desc">One bar per main cause that occurs, with the number of targets.</desc>
+        </svg>
+        <figcaption>Main cause of the difference, number of targets. One main cause per target.</figcaption>
+      </figure>
+      <p class="rule">Right depth, wrong geology: a plain hit rate never shows it. Fix the cause that repeats rather than widening every range.</p>
+    </article>
+  </section>
+
+  <h2 class="sec">Look-back: one row per target</h2>
+  <p class="exnote">Blue text: your inputs. Grey cells: the workbook's formulas, worked out as you type. Depths in metres TVDSS, positive down; a positive depth error means the top came in deeper than predicted. Net reservoir in metres true vertical thickness, with the same cut-offs before and after drilling. The ± range is half of the range you were ready to sign. Up to 50 rows, as in the workbook. Nothing you type leaves this device, and nothing is stored: download a CSV to keep it.</p>
+  <div class="settings">
+    <section class="card" aria-labelledby="lg-set">
+      <span class="legend" id="lg-set">Setting</span>
+      <div class="field"><label for="conf">Confidence that the stated ± range stands for, %</label><input type="number" id="conf" step="any" min="1" max="99"></div>
+      <p class="hint">80 % if the ± is half of your P10-P90 range; 68 % if it is one standard deviation.</p>
+    </section>
+    <section class="card" aria-labelledby="lg-grp">
+      <span class="legend" id="lg-grp">Groups (up to four)</span>
+      <div class="gin" id="groups"></div>
+      <p class="hint">Type group names as in the Group column. Case does not matter.</p>
+    </section>
+  </div>
+  <div class="lbwrap"><table id="lb"></table></div>
+  <div class="btns" style="margin:10px 0 0">
+    <button type="button" id="add">Add a row</button>
+    <button type="button" id="reset">Back to the example</button>
+    <button type="button" id="clear">Clear all rows</button>
+    <button type="button" id="csv-out">Download CSV</button>
+    <label class="nw" style="font-size:13px"><button type="button" id="csv-in-btn">Open CSV</button> <input type="file" id="csv-in" accept=".csv,text/csv" hidden></label>
+  </div>
+  <p class="hint">A prediction written down after spud is not a prediction. The date column is there to keep that honest. For every target, hits included, record whether the reasoning was right, the main cause of the difference, and what changes in the next recommendation.</p>
+
+  <main id="out">
+    <h2 class="sec">Summary</h2>
+    <div id="verdict" class="verdict"></div>
+    <div class="stats" id="stats"></div>
+    <div class="tablewrap"><table id="sumtbl"></table></div>
+    <h3 style="font-size:15px;margin:18px 0 6px">Depth by group</h3>
+    <div class="tablewrap"><table id="grptbl"></table></div>
+    <div class="answers" id="answers"></div>
+  </main>
+
+  <section class="card lim plain" aria-labelledby="lim-h">
+    <h2 id="lim-h">Limits</h2>
+    <ul>
+      <li>It counts and compares. The cause and the lesson stay a geologist's call, and it does not replace a post-well report or a velocity study.</li>
+      <li>A small sample says little. The chance band shows how little: with 10 targets at 80%, anything from 6 to 10 inside is ordinary.</li>
+      <li>A prediction written down after spud is not a prediction. The date column is there to keep that honest.</li>
+    </ul>
+    <details>
+      <summary>More limits</summary>
+      <ul>
+        <li>The ± range is treated as symmetric. If your P10 and P90 sit unevenly around the P50, use the wider half.</li>
+        <li>The range multiplier pools all groups. If one group is biased, fix the bias before widening anything.</li>
+        <li>One main cause per target. If two mattered, pick the one that moved the number most and name the other in the lesson.</li>
+        <li>The outcome looks at the top and the fluid. Net reservoir error is shown but does not change the outcome.</li>
+      </ul>
+    </details>
+  </section>
+
+  <details class="plain">
+    <summary>How it works</summary>
+    <ol>
+      <li>Depth error = actual top − predicted top. Error ÷ stated range = depth error ÷ the ± range; inside the range when its size is 1 or less.</li>
+      <li>Net reservoir error = actual ÷ predicted − 1. The fluid matches when the two words are the same, case and spaces aside.</li>
+      <li>Outcome: <b>Hit</b> when the top is inside the range and the fluid is as predicted; <b>Top outside range</b>, <b>Wrong fluid</b>, or <b>Both</b>.</li>
+      <li>The chance band is the binomial count of tops inside that honest ranges give, from the 5th to the 95th percentile (Excel CRITBINOM): with n tops judged and confidence p, the smallest counts whose cumulative chance reaches 0.05 and 0.95.</li>
+      <li>The range multiplier is the p-th percentile of |error ÷ range| over all targets (Excel PERCENTILE, linear between ranked values). Above 1: past ranges were too narrow by this factor.</li>
+      <li>By group: targets with a depth result, mean and mean absolute error, share inside, tops deeper and shallower.</li>
+    </ol>
+  </details>
+
+  <details id="checks-box">
+    <summary>Checks: <span id="checks-sum"></span></summary>
+    <p class="hint">The 32 lines of the workbook's Test sheet, with the same hand-worked answers and the same rule (numbers within 0.0005, text must match). They run in your browser each time the page opens, on the made-up example, whatever is in the form. The <a href="prediction-vs-result.xlsx">workbook</a> reads ALL 32 PASS on the same example.</p>
+    <div class="tablewrap"><table id="checks"></table></div>
+  </details>
+
+  <p class="hint" style="margin-top:18px"><a href="prediction-vs-result.xlsx">Download the workbook (.xlsx)</a> · <a href="prediction-vs-result-one-page.pdf">One page, PDF</a> · <a href="prediction-vs-result-one-page.ru.pdf">Одна страница по-русски, PDF</a></p>
+
+  <footer>
+    <span>All numbers are made up; no company data.</span>
+    <span>Built with AI assistance; the geology and the checks are mine.</span>
+    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
+    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const DATA = {"rows": [{"well": "EX-01", "target": "Sand A", "group": "clastic", "basis": "3D seismic depth map tied to two offset wells", "date": "2025-02-10", "ptop": 2140, "rng": 20, "pnet": 10, "pfluid": "oil", "atop": 2146, "anet": 9, "afluid": "oil", "right": "yes", "cause": "None (on target)", "lesson": "Sand A depth model holds. Keep it."}, {"well": "EX-01", "target": "Lime B", "group": "carbonate", "basis": "Same depth map; Sand A to Lime B interval velocity taken from sand-prone wells", "date": "2025-02-10", "ptop": 2385, "rng": 20, "pnet": 25, "pfluid": "oil", "atop": 2403, "anet": 30, "afluid": "oil", "right": "not sure", "cause": "Velocity model / depth conversion", "lesson": "18 m deep, still inside the range. Sand A in this well came in 6 m deep, so 12 m sit in the interval below it. Same sign as the other carbonate tops: watch it."}, {"well": "EX-02", "target": "Sand A", "group": "clastic", "basis": "Depth map tied to three offset wells", "date": "2025-04-22", "ptop": 2210, "rng": 20, "pnet": 12, "pfluid": "oil", "atop": 2206, "anet": 12, "afluid": "oil", "right": "yes", "cause": "None (on target)", "lesson": "No change."}, {"well": "EX-02", "target": "Lime B", "group": "carbonate", "basis": "Depth map; Sand A to Lime B interval velocity taken from sand-prone wells", "date": "2025-04-22", "ptop": 2460, "rng": 20, "pnet": 20, "pfluid": "oil", "atop": 2490, "anet": 15, "afluid": "oil", "right": "no", "cause": "Velocity model / depth conversion", "lesson": "30 m deep, outside the range. Sand A in this well came in 4 m shallow, so the error sits in the Sand A to Lime B interval: the velocity from sand-prone wells is too low for it."}, {"well": "EX-03", "target": "Sand A", "group": "clastic", "basis": "Depth map; gas cap expected from the offset well", "date": "2025-06-03", "ptop": 2075, "rng": 25, "pnet": 8, "pfluid": "gas", "atop": 2065, "anet": 10, "afluid": "gas", "right": "yes", "cause": "None (on target)", "lesson": "No change."}, {"well": "EX-04", "target": "Lime B", "group": "carbonate", "basis": "Depth map; Sand A to Lime B interval velocity taken from sand-prone wells", "date": "2025-07-15", "ptop": 2520, "rng": 15, "pnet": 30, "pfluid": "oil", "atop": 2544, "anet": 24, "afluid": "oil", "right": "no", "cause": "Velocity model / depth conversion", "lesson": "24 m deep, outside. The narrow ±15 m range rested on the same low interval velocity."}, {"well": "EX-05", "target": "Sand A", "group": "clastic", "basis": "Depth map tied to two offset wells", "date": "2025-09-09", "ptop": 2190, "rng": 25, "pnet": 10, "pfluid": "oil", "atop": 2195, "anet": 11, "afluid": "oil", "right": "yes", "cause": "None (on target)", "lesson": "No change."}, {"well": "EX-05", "target": "Lime B", "group": "carbonate", "basis": "Depth map; porosity expected from the mapped shoal facies", "date": "2025-09-09", "ptop": 2440, "rng": 10, "pnet": 20, "pfluid": "oil", "atop": 2446, "anet": 22, "afluid": "oil", "right": "no", "cause": "Diagenesis", "lesson": "Top and net reservoir as predicted, but the porosity comes from dolomitisation, not from the mapped shoal. Right answer, wrong reason. The top is also 6 m deep, the same sign as the other carbonate tops. Next carbonate well: map the dolomite as well as the facies."}, {"well": "EX-06", "target": "Sand C", "group": "clastic", "basis": "Fault-bounded closure; fault assumed to seal", "date": "2025-10-28", "ptop": 2600, "rng": 30, "pnet": 15, "pfluid": "oil", "atop": 2588, "anet": 15, "afluid": "water", "right": "no", "cause": "Seal / fault seal", "lesson": "Sand on depth and as thick as predicted, but water-bearing. Most likely the fault did not seal; poor charge is not ruled out. Check juxtaposition and fault-rock clay content before the next fault-bounded target."}, {"well": "EX-06", "target": "Lime D", "group": "carbonate", "basis": "Depth map; interval velocity down to Lime D taken from sand-prone wells", "date": "2025-10-28", "ptop": 2830, "rng": 20, "pnet": 25, "pfluid": "oil", "atop": 2852, "anet": 20, "afluid": "oil", "right": "no", "cause": "Velocity model / depth conversion", "lesson": "22 m deep, outside. Rebuild the interval velocity from wells that drilled the carbonate section first, then judge whether the ranges are too narrow."}], "causes": ["None (on target)", "Velocity model / depth conversion", "Seismic pick or well tie", "Structure / faults", "Facies / depositional model", "Diagenesis", "Fluid contact / charge", "Seal / fault seal", "Data quality", "Other"], "fluids": ["oil", "gas", "oil and gas", "condensate", "water", "no reservoir"], "answers": ["yes", "no", "not sure"], "tests": [{"row": 7, "what": "Targets with a depth result", "exp": 10, "ref": "Summary!B8", "how": "Ten example rows, all with predicted and actual tops."}, {"row": 8, "what": "Mean depth error, m", "exp": 8.5, "ref": "Summary!B9", "how": "Errors: +6, +18, -4, +30, -10, +24, +5, +6, -12, +22. Sum 85. 85 / 10 = 8.5"}, {"row": 9, "what": "Mean absolute depth error, m", "exp": 13.7, "ref": "Summary!B10", "how": "6 + 18 + 4 + 30 + 10 + 24 + 5 + 6 + 12 + 22 = 137. 137 / 10 = 13.7"}, {"row": 10, "what": "Tops inside the stated range", "exp": 7, "ref": "Summary!B12", "how": "Error / range: 0.3, 0.9, -0.2, 1.5, -0.4, 1.6, 0.2, 0.6, -0.4, 1.1. Outside: 1.5, 1.6, 1.1. Inside 7."}, {"row": 11, "what": "Share inside the stated range", "exp": 0.7, "ref": "Summary!B13", "how": "7 of 10."}, {"row": 12, "what": "Chance band at 80%, low end", "exp": 6, "ref": "Summary!B14", "how": "Binomial, n = 10, p = 0.8: P(X <= 5) = 0.033, below 0.05; P(X <= 6) = 0.121. Low end 6."}, {"row": 13, "what": "Chance band at 80%, high end", "exp": 10, "ref": "Summary!C14", "how": "P(X <= 9) = 0.893, below 0.95; P(X <= 10) = 1. High end 10."}, {"row": 14, "what": "Reading of the share inside", "exp": "Within what chance allows. Check the groups below for bias.", "ref": "Summary!B15", "how": "7 lies between 6 and 10."}, {"row": 15, "what": "Range multiplier at 80%", "exp": 1.18, "ref": "Summary!B16", "how": "|error / range| sorted: 0.2 0.2 0.3 0.4 0.4 0.6 0.9 1.1 1.5 1.6. Position 0.8 x 9 = 7.2: 1.1 + 0.2 x (1.5 - 1.1) = 1.18"}, {"row": 16, "what": "Carbonate: targets", "exp": 5, "ref": "Summary!B19", "how": "Lime B x4 and Lime D."}, {"row": 17, "what": "Carbonate: mean depth error, m", "exp": 20, "ref": "Summary!C19", "how": "18 + 30 + 24 + 6 + 22 = 100. 100 / 5 = 20.0"}, {"row": 18, "what": "Carbonate: share inside the range", "exp": 0.4, "ref": "Summary!E19", "how": "Inside: 0.9 and 0.6. Two of five."}, {"row": 19, "what": "Carbonate: tops deeper than predicted", "exp": 5, "ref": "Summary!F19", "how": "+18, +30, +24, +6, +22: all five."}, {"row": 20, "what": "Clastic: mean depth error, m", "exp": -3, "ref": "Summary!C20", "how": "6 - 4 - 10 + 5 - 12 = -15. -15 / 5 = -3.0"}, {"row": 21, "what": "Clastic: mean absolute depth error, m", "exp": 7.4, "ref": "Summary!D20", "how": "6 + 4 + 10 + 5 + 12 = 37. 37 / 5 = 7.4"}, {"row": 22, "what": "Clastic: share inside the range", "exp": 1, "ref": "Summary!E20", "how": "All five inside."}, {"row": 23, "what": "Clastic: tops shallower than predicted", "exp": 3, "ref": "Summary!G20", "how": "-4, -10, -12."}, {"row": 24, "what": "Mean net reservoir error", "exp": -0.01, "ref": "Summary!B26", "how": "-10%, +20%, 0%, -25%, +25%, -20%, +10%, +10%, 0%, -20%. Sum -10%. -10% / 10 = -1.0%"}, {"row": 25, "what": "Total predicted net reservoir, m", "exp": 175, "ref": "Summary!B27", "how": "10 + 25 + 12 + 20 + 8 + 30 + 10 + 20 + 15 + 25 = 175"}, {"row": 26, "what": "Total actual net reservoir, m", "exp": 168, "ref": "Summary!B28", "how": "9 + 30 + 12 + 15 + 10 + 24 + 11 + 22 + 15 + 20 = 168"}, {"row": 27, "what": "Total net reservoir error", "exp": -0.04, "ref": "Summary!B29", "how": "168 / 175 - 1 = -0.04"}, {"row": 28, "what": "Share with the fluid as predicted", "exp": 0.9, "ref": "Summary!B30", "how": "Only EX-06 Sand C differs (oil predicted, water found)."}, {"row": 29, "what": "Outcome: Hit", "exp": 6, "ref": "Summary!B33", "how": "EX-01 Sand A, EX-01 Lime B, EX-02 Sand A, EX-03 Sand A, EX-05 Sand A, EX-05 Lime B."}, {"row": 30, "what": "Outcome: Top outside range", "exp": 3, "ref": "Summary!B34", "how": "EX-02 Lime B, EX-04 Lime B, EX-06 Lime D."}, {"row": 31, "what": "Outcome: Wrong fluid", "exp": 1, "ref": "Summary!B35", "how": "EX-06 Sand C."}, {"row": 32, "what": "Outcome: Both", "exp": 0, "ref": "Summary!B36", "how": "No target failed on both depth and fluid."}, {"row": 33, "what": "Hits with wrong reasoning", "exp": 1, "ref": "Summary!B37", "how": "EX-05 Lime B: porosity from dolomitisation, not from the mapped shoal."}, {"row": 34, "what": "Cause: none (on target)", "exp": 4, "ref": "Summary!B40", "how": "The four Sand A tops."}, {"row": 35, "what": "Cause: velocity model / depth conversion", "exp": 4, "ref": "Summary!B41", "how": "EX-01, EX-02, EX-04 Lime B and EX-06 Lime D."}, {"row": 36, "what": "Row check: EX-02 Lime B, error / range", "exp": 1.5, "ref": "'Look-back'!N8", "how": "(2490 - 2460) / 20 = 1.5"}, {"row": 37, "what": "Row check: EX-05 Lime B outcome", "exp": "Hit", "ref": "'Look-back'!R12", "how": "Error 6 m within ±10 m; oil as predicted."}, {"row": 38, "what": "Row check: EX-06 Sand C outcome", "exp": "Wrong fluid", "ref": "'Look-back'!R13", "how": "Error -12 m within ±30 m; water instead of oil."}], "groups": ["carbonate", "clastic", "", ""], "conf": 0.8};
+// ---------- core: the workbook's formulas, one for one (Look-back M:W, Summary B8:B54) ----------
+// Pure functions, no page access: the test script runs this same text in Node.
+const isNum = v => typeof v === "number" && isFinite(v);
+const xtrim = s => String(s).trim().replace(/ +/g, " ");               // Excel TRIM
+const ieq = (a, b) => String(a).toLowerCase() === String(b).toLowerCase(); // criteria match is case-blind in Excel
+function lookRow(r) {
+  const o = {};
+  o.M = (isNum(r.ptop) && isNum(r.atop)) ? r.atop - r.ptop : "";
+  o.N = isNum(o.M) ? (isNum(r.rng) ? (r.rng > 0 ? o.M / r.rng : "") : "") : "";
+  o.O = o.N === "" ? "" : (Math.abs(o.N) <= 1 ? "yes" : "no");
+  o.P = isNum(r.pnet) ? (isNum(r.anet) ? (r.pnet > 0 ? r.anet / r.pnet - 1 : "") : "") : "";
+  const pf = r.pfluid == null ? "" : r.pfluid, af = r.afluid == null ? "" : r.afluid;
+  o.Q = (pf === "" || af === "") ? "" : (xtrim(pf).toLowerCase() === xtrim(af).toLowerCase() ? "yes" : "no");
+  const O = o.O, Q = o.Q;
+  o.R = (O === "" && Q === "") ? "" : (O === "" ? (Q === "no" ? "Wrong fluid" : "") : (Q === "" ? (O === "no" ? "Top outside range" : "") :
+        ((O === "yes" && Q === "yes") ? "Hit" : (O === "yes" ? "Wrong fluid" : (Q === "yes" ? "Top outside range" : "Both")))));
+  o.V = o.M === "" ? "" : Math.abs(o.M);
+  o.W = o.N === "" ? "" : Math.abs(o.N);
+  return o;
+}
+function binomCdf(k, n, p) { let s = 0; for (let i = 0; i <= k; i++) s += choose(n, i) * Math.pow(p, i) * Math.pow(1 - p, n - i); return s; }
+function choose(n, k) { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; }
+function critbinom(n, p, a) { for (let k = 0; k <= n; k++) if (binomCdf(k, n, p) >= a - 1e-12) return k; return n; } // Excel CRITBINOM
+function percentileInc(xs, p) { const s = xs.slice().sort((a, b) => a - b); const h = (s.length - 1) * p, lo = Math.floor(h); return lo + 1 < s.length ? s[lo] + (h - lo) * (s[lo + 1] - s[lo]) : s[lo]; } // Excel PERCENTILE
+const avg = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+const READ_LOW = "Fewer inside than chance allows: ranges too narrow, or biased",
+      READ_HIGH = "More inside than chance allows: ranges wider than needed",
+      READ_OK = "Within what chance allows. Check the groups below for bias.";
+function compute(rows, conf, groups, causes) {
+  const L = rows.map(lookRow);
+  const S = {};
+  const M = L.map(o => o.M).filter(isNum), V = L.map(o => o.V).filter(isNum), W = L.map(o => o.W).filter(isNum), P = L.map(o => o.P).filter(isNum);
+  const cnt = (col, val) => L.filter(o => o[col] !== "" && ieq(o[col], val)).length;
+  S.B5 = conf;
+  S.B8 = M.length;
+  S.B9 = S.B8 === 0 ? "" : avg(M);
+  S.B10 = S.B8 === 0 ? "" : avg(V);
+  S.B11 = cnt("O", "yes") + cnt("O", "no");
+  S.B12 = cnt("O", "yes");
+  S.B13 = S.B11 === 0 ? "" : S.B12 / S.B11;
+  S.B14 = (S.B11 === 0 || !(conf > 0) || conf >= 1) ? "" : critbinom(S.B11, conf, 0.05);
+  S.C14 = S.B14 === "" ? "" : critbinom(S.B11, conf, 0.95);
+  S.B15 = S.B14 === "" ? "" : (S.B12 < S.B14 ? READ_LOW : (S.B12 > S.C14 ? READ_HIGH : READ_OK));
+  S.B16 = (W.length === 0 || !(conf > 0) || conf >= 1) ? "" : percentileInc(W, conf);
+  S.groups = [];
+  groups.forEach((g, i) => {
+    const r = 19 + i, row = { name: g };
+    if (g === "" || g == null) { ["B", "C", "D", "E", "F", "G"].forEach(c => S[c + r] = ""); S.groups.push(row); return; }
+    const inG = rows.map((x, j) => (x.group != null && x.group !== "" && ieq(x.group, g)) ? j : -1).filter(j => j >= 0);
+    const b = inG.filter(j => isNum(L[j].V)).length;
+    const sumM = inG.reduce((a, j) => a + (isNum(L[j].M) ? L[j].M : 0), 0), sumV = inG.reduce((a, j) => a + (isNum(L[j].V) ? L[j].V : 0), 0);
+    const y = inG.filter(j => L[j].O === "yes").length, n = inG.filter(j => L[j].O === "no").length;
+    S["B" + r] = b;
+    S["C" + r] = b === 0 ? "" : sumM / b;
+    S["D" + r] = b === 0 ? "" : sumV / b;
+    S["E" + r] = (y + n) === 0 ? "" : y / (y + n);
+    S["F" + r] = inG.filter(j => isNum(L[j].M) && L[j].M > 0).length;
+    S["G" + r] = inG.filter(j => isNum(L[j].M) && L[j].M < 0).length;
+    Object.assign(row, { n: S["B" + r], mean: S["C" + r], mabs: S["D" + r], inside: S["E" + r], deeper: S["F" + r], shallower: S["G" + r] });
+    S.groups.push(row);
+  });
+  S.B25 = P.length;
+  S.B26 = S.B25 === 0 ? "" : avg(P);
+  const okNet = rows.filter(x => isNum(x.anet) && x.anet >= 0 && isNum(x.pnet) && x.pnet > 0);
+  S.B27 = okNet.reduce((a, x) => a + x.pnet, 0);
+  S.B28 = okNet.reduce((a, x) => a + x.anet, 0);
+  S.B29 = S.B27 === 0 ? "" : S.B28 / S.B27 - 1;
+  const fy = cnt("Q", "yes"), fn = cnt("Q", "no");
+  S.B30 = (fy + fn) === 0 ? "" : fy / (fy + fn);
+  S.B33 = cnt("R", "Hit"); S.B34 = cnt("R", "Top outside range"); S.B35 = cnt("R", "Wrong fluid"); S.B36 = cnt("R", "Both");
+  S.B37 = L.filter((o, j) => ieq(o.R, "Hit") && o.R !== "" && rows[j].right != null && rows[j].right !== "" && ieq(rows[j].right, "no")).length;
+  S.causes = [];
+  for (let i = 0; i < 15; i++) {
+    const c = causes[i] || "", r = 40 + i;
+    S["A" + r] = c;
+    S["B" + r] = c === "" ? "" : rows.filter(x => x.cause != null && x.cause !== "" && ieq(xstr(x.cause), c)).length;
+    if (c !== "") S.causes.push({ name: c, n: S["B" + r] });
+  }
+  return { L, S };
+}
+const xstr = v => v == null ? "" : String(v);
+// value of a workbook reference ("Summary!B9" or "'Look-back'!N8") on the computed result
+function refValue(res, ref) {
+  const m = ref.match(/^(?:'?Look-back'?|Summary)!\$?([A-Z]+)\$?(\d+)$/);
+  if (!m) throw new Error("bad ref " + ref);
+  if (ref.indexOf("Look-back") >= 0) return res.L[+m[2] - 5][m[1]];
+  return res.S[m[1] + m[2]];
+}
+// the 32 lines of the Test sheet: same hand-worked answers, same rule (|a - b| <= 0.0005, text must match)
+function runChecks(data) {
+  const res = compute(data.rows, data.conf, data.groups, data.causes);
+  return data.tests.map(t => {
+    const got = refValue(res, t.ref);
+    const ok = isNum(t.exp) ? (isNum(got) && Math.abs(got - t.exp) <= 0.0005) : got === t.exp;
+    return { what: t.what, exp: t.exp, got, ok, how: t.how, ref: t.ref, row: t.row };
+  });
+}
+if (typeof module !== "undefined") module.exports = { lookRow, compute, runChecks, refValue, critbinom, percentileInc };
+
+// ---------- page ----------
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+const MINUS = "\u2212";
+function sgn(v, d) { if (!isNum(v)) return ""; const x = Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v; const s = Math.abs(x).toFixed(d); return x > 0 ? "+" + s : (x < 0 ? MINUS + s : s); }
+function fix(v, d) { return isNum(v) ? v.toFixed(d) : ""; }
+function pct(v, d, signed) { if (!isNum(v)) return ""; return signed ? sgn(v * 100, d) + "%" : (v * 100).toFixed(d) + "%"; }
+const COLS = [ // key, header, kind, css
+  ["well", "Well", "text", "w"], ["target", "Target", "text", "t"], ["group", "Group (lithology, area...)", "text", "g"], ["basis", "Basis of the prediction", "text", "b"],
+  ["date", "Prediction date", "date", ""], ["ptop", "Predicted top, m TVDSS", "num", ""], ["rng", "Stated range, ± m", "num", ""], ["pnet", "Predicted net reservoir, m", "num", ""], ["pfluid", "Predicted fluid", "fluid", ""],
+  ["atop", "Actual top, m TVDSS", "num", ""], ["anet", "Actual net reservoir, m", "num", ""], ["afluid", "Actual fluid", "fluid", ""]
+];
+const FCOLS = [["M", "Depth error, m (+ = deeper)"], ["N", "Error ÷ stated range"], ["O", "Inside stated range?"], ["P", "Net reservoir error"], ["Q", "Fluid as predicted?"], ["R", "Outcome"]];
+const TCOLS = [["right", "Reasoning right?", "answer"], ["cause", "Main cause of the difference", "cause"], ["lesson", "What changes in the next recommendation", "text"]];
+const MAXROWS = 50;
+let rows = [];
+const clone = o => JSON.parse(JSON.stringify(o));
+const blankRow = () => { const r = {}; COLS.concat(TCOLS).forEach(c => r[c[0]] = c[2] === "num" ? "" : ""); return r; };
+function selectHtml(list, val, key, i) {
+  let h = "<select data-k=\"" + key + "\" data-i=\"" + i + "\" aria-label=\"" + key + " row " + (i + 1) + "\"><option value=\"\"></option>";
+  let found = false;
+  list.forEach(o => { const sel = val != null && String(val) === o; if (sel) found = true; h += "<option" + (sel ? " selected" : "") + ">" + esc(o) + "</option>"; });
+  if (!found && val != null && val !== "") h += "<option selected>" + esc(val) + "</option>";
+  return h + "</select>";
+}
+function inputHtml(c, r, i) {
+  const k = c[0], v = r[k], lab = " aria-label=\"" + esc(c[1]) + ", row " + (i + 1) + "\"";
+  if (c[2] === "num") return "<input type=\"number\" step=\"any\" data-k=\"" + k + "\" data-i=\"" + i + "\" value=\"" + (isNum(v) ? v : "") + "\"" + lab + ">";
+  if (c[2] === "date") return "<input type=\"date\" data-k=\"" + k + "\" data-i=\"" + i + "\" value=\"" + esc(v || "") + "\"" + lab + ">";
+  if (c[2] === "fluid") return selectHtml(DATA.fluids, v, k, i);
+  if (c[2] === "answer") return selectHtml(DATA.answers, v, k, i);
+  if (c[2] === "cause") return selectHtml(DATA.causes, v, k, i);
+  return "<input type=\"text\" class=\"" + (c[3] || "l") + "\" data-k=\"" + k + "\" data-i=\"" + i + "\" value=\"" + esc(v || "") + "\"" + lab + ">";
+}
+function drawTable() {
+  let h = "<thead><tr class=\"grp\"><th colspan=\"4\">The target</th><th colspan=\"5\">Predicted (before drilling)</th><th colspan=\"3\">What the bit found</th><th colspan=\"6\">The difference (formulas)</th><th colspan=\"3\">Why, and what changes next time</th><th></th></tr><tr>";
+  COLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
+  FCOLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
+  TCOLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
+  h += "<th></th></tr></thead><tbody>";
+  rows.forEach((r, i) => {
+    h += "<tr>";
+    COLS.forEach(c => h += "<td>" + inputHtml(c, r, i) + "</td>");
+    FCOLS.forEach(c => h += "<td class=\"f" + ("OQR".indexOf(c[0]) >= 0 ? " t" : "") + "\" data-f=\"" + c[0] + "\" data-i=\"" + i + "\"></td>");
+    TCOLS.forEach(c => h += "<td>" + inputHtml(c, r, i) + "</td>");
+    h += "<td><button type=\"button\" class=\"del\" data-del=\"" + i + "\" aria-label=\"Remove row " + (i + 1) + "\">×</button></td></tr>";
+  });
+  $("lb").innerHTML = h + "</tbody>";
+}
+function readInput(el) {
+  const i = +el.dataset.i, k = el.dataset.k;
+  if (el.type === "number") { const s = el.value.trim(); const v = s === "" ? "" : Number(s); rows[i][k] = (s !== "" && isFinite(v)) ? v : ""; }
+  else rows[i][k] = el.value;
+}
+function groups() { return [...document.querySelectorAll("#groups input")].map(e => e.value.trim()); }
+function conf() { const v = Number($("conf").value); return $("conf").value.trim() === "" || !isFinite(v) ? "" : v / 100; }
+function svg(el, kids) { el.innerHTML = kids; }
+function t(x, y, s, cls, anchor) { return "<text x=\"" + x + "\" y=\"" + y + "\"" + (cls ? " class=\"" + cls + "\"" : "") + (anchor ? " text-anchor=\"" + anchor + "\"" : "") + ">" + esc(s) + "</text>"; }
+const GCLS = ["g1", "g2", "g3", "g4"];
+// charts are drawn at the width of their box, so the 12 px labels stay 12 px on a phone
+const cw = el => Math.max(300, Math.min(1100, Math.round(el.parentNode.getBoundingClientRect().width || 900)));
+function drawBias(res, gs) {
+  const W = cw($("bias")), x0 = W < 600 ? 118 : 210, x1 = W - 20, sc = v => x0 + (Math.max(-2, Math.min(2, v)) + 2) / 4 * (x1 - x0);
+  // order: by group as typed, then the rest, as on the one-page
+  const order = [];
+  gs.forEach((g, gi) => { if (!g) return; rows.forEach((r, j) => { if (r.group && ieq(r.group, g) && isNum(res.L[j].N)) order.push([j, gi, g]); }); });
+  rows.forEach((r, j) => { if (isNum(res.L[j].N) && !order.some(o => o[0] === j)) order.push([j, 3, r.group || "other"]); });
+  const bh = 17, gap = 6, ghead = 24; let y = 34, k = "", last = null;
+  const extra = W < 600 ? order.filter(([j]) => res.L[j].R === "Wrong fluid" || (res.L[j].R === "Hit" && ieq(rows[j].right || "", "no"))).length * (bh + 6) : 0;
+  const H = 40 + order.length * (bh + gap) + new Set(order.map(o => o[2].toLowerCase())).size * ghead + 34 + extra;
+  $("bias").setAttribute("viewBox", "0 0 " + W + " " + H);
+  k += "<rect class=\"band\" x=\"" + sc(-1) + "\" y=\"20\" width=\"" + (sc(1) - sc(-1)) + "\" height=\"" + (H - 54) + "\"/>";
+  [-2, -1, 0, 1, 2].forEach(v => { k += "<line class=\"" + (v === 0 ? "ax" : "gr") + "\" x1=\"" + sc(v) + "\" x2=\"" + sc(v) + "\" y1=\"20\" y2=\"" + (H - 34) + "\"/>" + t(sc(v), H - 18, v === 0 ? "0" : (v > 0 ? "+" + v : MINUS + (-v)), "", "middle"); });
+  k += t(sc(0), 14, "inside the stated range", "", "middle");
+  order.forEach(([j, gi, g]) => {
+    if (last === null || last.toLowerCase() !== g.toLowerCase()) { y += 6; k += t(8, y + 10, g.charAt(0).toUpperCase() + g.slice(1), "b"); y += ghead - 6; last = g; }
+    const r = rows[j], n = res.L[j].N, xa = sc(0), xb = sc(n);
+    k += t(x0 - 10, y + 13, (r.well || "") + " " + (r.target || ""), "", "end");
+    k += "<rect class=\"" + GCLS[gi] + "\" x=\"" + Math.min(xa, xb) + "\" y=\"" + y + "\" width=\"" + Math.max(1, Math.abs(xb - xa)) + "\" height=\"" + bh + "\" rx=\"2\"/>";
+    let note = Math.abs(n) > 1 ? sgn(n, 1) : "";
+    if (res.L[j].R === "Hit" && ieq(r.right || "", "no")) note = "right depth, wrong reason";
+    if (res.L[j].R === "Wrong fluid") note = "on depth, but " + (r.afluid || "other fluid") + ", not " + (r.pfluid || "");
+    const big = Math.abs(n) > 1 ? sgn(n, 1) : "";
+    if (W < 600) { // phone: the number at the bar end, the reason on a line of its own under the bar
+      if (big) k += t(Math.min(Math.max(xa, xb) + 5, W - 4), y + 13, big, "halo", Math.max(xa, xb) + 30 > W ? "end" : "");
+      if (note && note !== big) { y += bh + 2; k += t(x0, y + 11, note, "halo"); y += 4; }
+    } else if (note) k += t(n >= 0 ? Math.max(xa, xb) + 6 : xa + 6, y + 13, note, "halo");
+    y += bh + gap;
+  });
+  if (W < 600) k += t(x0, H - 3, "← shallower", "", "start") + t(x1, H - 3, "deeper →", "", "end");
+  else k += t(sc(0), H - 3, "shallower than predicted ← depth error ÷ stated range → deeper than predicted", "", "middle");
+  svg($("bias"), k);
+  $("bias-lgd").innerHTML = gs.map((g, gi) => g ? "<span><i class=\"\" style=\"background:" + ["var(--accent)", "#b07d1a", "var(--ink-2)", "var(--axis)"][gi] + "\"></i>" + esc(g) + "</span>" : "").join("");
+}
+function drawChance(S) {
+  const CW = cw($("chance")); $("chance").setAttribute("viewBox", "0 0 " + CW + " 150");
+  const n = S.B11, x0 = 30, x1 = CW - 30, sc = v => x0 + (n ? v / n : 0) * (x1 - x0);
+  let k = "";
+  if (!n || S.B14 === "") { svg($("chance"), t(CW / 2, 75, "No tops judged against a range yet.", "", "middle")); $("ch-cap").textContent = ""; return; }
+  k += "<rect class=\"band\" x=\"" + (sc(S.B14) - 6) + "\" y=\"40\" width=\"" + (sc(S.C14) - sc(S.B14) + 12) + "\" height=\"40\" rx=\"6\"/>";
+  k += "<line class=\"ax\" x1=\"" + x0 + "\" x2=\"" + x1 + "\" y1=\"60\" y2=\"60\"/>";
+  const step = n <= 12 ? 1 : Math.ceil(n / 10);
+  for (let v = 0; v <= n; v += step) k += "<line class=\"ax\" x1=\"" + sc(v) + "\" x2=\"" + sc(v) + "\" y1=\"56\" y2=\"64\"/>" + t(sc(v), 100, String(v), "", "middle");
+  k += t(sc((S.B14 + S.C14) / 2), 30, "chance allows " + S.B14 + " to " + S.C14, "", "middle");
+  k += "<circle class=\"dot\" cx=\"" + sc(S.B12) + "\" cy=\"60\" r=\"8\"/>" + t(sc(S.B12), 130, S.B12 + " inside", "b", "middle");
+  svg($("chance"), k);
+  $("ch-cap").textContent = "Tops inside the stated range, of " + n + " judged, at " + Math.round(S.B5 * 100) + "% confidence. Grey: what honest ranges give at least nine times in ten.";
+}
+function drawCauses(S) {
+  const cs = S.causes.filter(c => c.n > 0).sort((a, b) => b.n - a.n).slice(0, 7);
+  const CW = cw($("causes")), H = 20 + cs.length * 26 + 10, x0 = Math.min(200, Math.round(CW * 0.5)), x1 = CW - 30, mx = Math.max(1, ...cs.map(c => c.n));
+  $("causes").setAttribute("viewBox", "0 0 " + CW + " " + Math.max(60, H));
+  let k = ""; if (!cs.length) k = t(CW / 2, 35, "No causes recorded yet.", "", "middle");
+  const narrow = CW < 600, rowH = narrow ? 40 : 26, bx0 = narrow ? 8 : x0;
+  if (narrow) $("causes").setAttribute("viewBox", "0 0 " + CW + " " + Math.max(60, 20 + cs.length * rowH + 10));
+  cs.forEach((c, i) => { const y = 14 + i * rowH, by = narrow ? y + 16 : y;
+    k += narrow ? t(bx0, y + 11, c.name, "") : t(x0 - 8, y + 13, c.name, "", "end");
+    k += "<rect class=\"" + (c.name === DATA.causes[0] ? "barm" : "bar") + "\" x=\"" + bx0 + "\" y=\"" + by + "\" width=\"" + ((x1 - bx0) * c.n / mx) + "\" height=\"18\" rx=\"2\"/>" + t(bx0 + (x1 - bx0) * c.n / mx + 6, by + 13, String(c.n), "b"); });
+  svg($("causes"), k);
+}
+function render() {
+  const gs = groups(), cf = conf();
+  const errs = [];
+  if (cf === "" || !(cf > 0 && cf < 1)) errs.push("Confidence must be above 0 % and below 100 %; the chance band and the multiplier stay blank until it is.");
+  rows.forEach((r, i) => { if (isNum(r.rng) && r.rng <= 0) errs.push("Row " + (i + 1) + ": a stated range of zero or less gives a blank, as in the workbook."); });
+  $("errs").hidden = !errs.length; $("errs").innerHTML = errs.length ? "<ul>" + errs.map(e => "<li>" + esc(e) + "</li>").join("") + "</ul>" : "";
+  const res = compute(rows, cf, gs, DATA.causes), S = res.S;
+  document.querySelectorAll("#lb td.f").forEach(td => {
+    const o = res.L[+td.dataset.i], f = td.dataset.f, v = o[f];
+    td.textContent = f === "M" ? sgn(v, 0) : f === "N" ? sgn(v, 2) : f === "P" ? pct(v, 0, true) : v;
+  });
+  // findings text
+  const gl = S.groups.filter(g => g.name && g.n);
+  let fa = "";
+  if (gl.length) {
+    fa = gl.map(g => g.name.charAt(0).toUpperCase() + g.name.slice(1) + ": " + g.n + " tops, mean error " + sgn(g.mean, 1) + " m, " + g.deeper + " deeper and " + g.shallower + " shallower, " + pct(g.inside, 0) + " inside the range.").join(" ");
+    const one = gl.filter(g => g.n >= 3 && (g.deeper === g.n || g.shallower === g.n));
+    if (one.length) fa += " All " + one[0].n + " " + one[0].name + " tops came in " + (one[0].deeper === one[0].n ? "deep" : "shallow") + ": that is a bias, not scatter.";
+  } else fa = "Type group names to see the bias by group.";
+  $("fa-text").textContent = fa;
+  $("fb-text").textContent = S.B14 === "" ? "Fill in tops, ranges and a confidence to compare the ranges with chance." :
+    S.B12 + " of " + S.B11 + " tops landed inside ranges signed at " + Math.round(S.B5 * 100) + "%. Chance alone allows anything from " + S.B14 + " to " + S.C14 + ". " + S.B15 + (isNum(S.B16) ? " Range multiplier that would have held the stated confidence: " + fix(S.B16, 2) + "." : "");
+  const wrong = rows.map((r, j) => [r, res.L[j]]).filter(([r, o]) => o.R === "Hit" && ieq(r.right || "", "no"));
+  const top = S.causes.filter(c => c.n > 0 && c.name !== DATA.causes[0]).sort((a, b) => b.n - a.n)[0];
+  $("fc-text").textContent = (S.B37 + " hit" + (S.B37 === 1 ? "" : "s") + " with the reasoning wrong" + (wrong.length ? ": " + wrong.map(([r]) => (r.well || "") + " " + (r.target || "")).join(", ") : "") + ". ") +
+    (top ? "The cause that repeats most: " + top.name.toLowerCase() + ", " + top.n + " of " + S.B8 + " targets." : "");
+  drawBias(res, gs); drawChance(S); drawCauses(S);
+  // verdict
+  const v = $("verdict");
+  v.className = "verdict " + (S.B15 === READ_OK ? "clear" : "marginal");
+  v.innerHTML = S.B15 === "" ? "<div class=\"v\">No reading yet</div>" : "<div class=\"v\">" + esc(S.B15) + "</div><div class=\"s\">" + S.B12 + " of " + S.B11 + " inside; chance allows " + S.B14 + " to " + S.C14 + ".</div>";
+  $("stats").innerHTML = [[sgn(S.B9, 1) + " m", "mean depth error (bias)"], [fix(S.B10, 1) + " m", "mean absolute depth error"], [S.B12 + " of " + S.B11, "tops inside the stated range"], [fix(S.B16, 2), "range multiplier at the stated confidence"]]
+    .map(s => "<div class=\"stat\"><div class=\"n\">" + esc(s[0]) + "</div><div class=\"l\">" + esc(s[1]) + "</div></div>").join("");
+  const sumRows = [
+    ["Targets with a depth result", S.B8], ["Mean depth error, m (bias; + = deeper than predicted)", sgn(S.B9, 1), "Close to zero means no systematic shift overall. Check it by group below."],
+    ["Mean absolute depth error, m", fix(S.B10, 1)], ["Tops judged against a stated range", S.B11], ["Tops inside the stated range", S.B12], ["Share inside the stated range", pct(S.B13, 0)],
+    ["Tops inside that chance alone allows (90% band)", S.B14 === "" ? "" : "from " + S.B14 + " to " + S.C14, "With honest ranges, the count inside lands in this band at least nine times in ten. Few targets, wide band."],
+    ["Range multiplier that would have held the stated confidence", fix(S.B16, 2), "Above 1: past ranges were too narrow by this factor. It mixes all groups: remove group bias first."],
+    ["Targets with a net reservoir result", S.B25], ["Mean net reservoir error", pct(S.B26, 1, true)], ["Total predicted net reservoir, m (targets with a result)", S.B27], ["Total actual net reservoir, m", S.B28], ["Total net reservoir error", pct(S.B29, 1, true)],
+    ["Share of targets with the fluid as predicted", pct(S.B30, 0)],
+    ["Hit: top inside the range and fluid as predicted", S.B33, "Net reservoir is not part of the outcome; read it above."], ["Top outside the stated range", S.B34], ["Wrong fluid", S.B35], ["Both: top outside the range and wrong fluid", S.B36],
+    ["Hits where the reasoning was wrong (right answer, wrong reason)", S.B37, "The number that a plain hit rate hides. Read these rows first."]
+  ];
+  $("sumtbl").innerHTML = "<tr><th>Result</th><th>Value</th><th class=\"note\">Note</th></tr>" + sumRows.map(r => "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td class=\"note\">" + esc(r[2] || "") + "</td></tr>").join("") +
+    S.causes.map(c => "<tr><td>Cause: " + esc(c.name) + "</td><td>" + c.n + "</td><td class=\"note\"></td></tr>").join("");
+  $("grptbl").innerHTML = "<tr><th>Group</th><th>Targets</th><th>Mean error, m</th><th>Mean |error|, m</th><th>Inside range</th><th>Deeper</th><th>Shallower</th></tr>" +
+    S.groups.filter(g => g.name).map(g => "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + sgn(g.mean, 1) + "</td><td>" + fix(g.mabs, 1) + "</td><td>" + pct(g.inside, 0) + "</td><td>" + g.deeper + "</td><td>" + g.shallower + "</td></tr>").join("");
+  $("answers").innerHTML = "";
+}
+function renderChecks() {
+  const out = runChecks(DATA), okN = out.filter(r => r.ok).length, all = okN === out.length;
+  const show = v => isNum(v) ? String(+v.toFixed(6)) : esc(v);
+  $("checks").innerHTML = "<tr><th>Check</th><th>Hand-worked answer</th><th>Page result</th><th class=\"src\">How the answer was worked out</th><th>Status</th></tr>" +
+    out.map(r => "<tr><td>" + esc(r.what) + "</td><td>" + show(r.exp) + "</td><td>" + show(r.got) + "</td><td class=\"src\">" + esc(r.how) + "</td><td class=\"st " + (r.ok ? "ok" : "no") + "\">" + (r.ok ? "PASS" : "FAIL") + "</td></tr>").join("");
+  $("checks-sum").textContent = all ? "ALL " + out.length + " PASS" : okN + " of " + out.length + " pass";
+  $("checks-sum").className = all ? "pass" : "fail";
+  return out;
+}
+// CSV, on the device only
+const CSVCOLS = COLS.map(c => c[0]).concat(TCOLS.map(c => c[0]));
+function toCsv() {
+  const q = v => { const s = v == null ? "" : String(v); return /[",\n;]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s; };
+  return [CSVCOLS.join(",")].concat(rows.map(r => CSVCOLS.map(k => q(r[k])).join(","))).join("\n") + "\n";
+}
+function parseCsv(txt) {
+  const out = []; let row = [], f = "", inq = false;
+  for (let i = 0; i < txt.length; i++) { const ch = txt[i];
+    if (inq) { if (ch === "\"") { if (txt[i + 1] === "\"") { f += "\""; i++; } else inq = false; } else f += ch; }
+    else if (ch === "\"") inq = true; else if (ch === ",") { row.push(f); f = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x !== "")) out.push(row); row = []; } else f += ch; }
+  if (f !== "" || row.length) { row.push(f); if (row.some(x => x !== "")) out.push(row); }
+  const head = out.shift() || []; const NUMK = COLS.filter(c => c[2] === "num").map(c => c[0]);
+  return out.slice(0, MAXROWS).map(cells => { const r = blankRow(); head.forEach((h, j) => { const k = h.trim(); if (CSVCOLS.indexOf(k) < 0) return; const v = cells[j] == null ? "" : cells[j]; r[k] = NUMK.indexOf(k) >= 0 ? (v.trim() !== "" && isFinite(Number(v)) ? Number(v) : "") : v; }); return r; });
+}
+function init() {
+  rows = clone(DATA.rows);
+  $("conf").value = String(Math.round(DATA.conf * 100));
+  $("groups").innerHTML = DATA.groups.map((g, i) => "<input type=\"text\" value=\"" + esc(g) + "\" aria-label=\"Group " + (i + 1) + "\">").join("");
+  drawTable(); render(); renderChecks();
+  $("lb").addEventListener("input", e => { if (e.target.dataset.k) { readInput(e.target); render(); } });
+  $("lb").addEventListener("change", e => { if (e.target.dataset.k) { readInput(e.target); render(); } });
+  $("lb").addEventListener("click", e => { const d = e.target.dataset.del; if (d != null) { rows.splice(+d, 1); drawTable(); render(); } });
+  $("conf").addEventListener("input", render);
+  let rt = 0; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+  $("groups").addEventListener("input", render);
+  $("add").onclick = () => { if (rows.length < MAXROWS) { rows.push(blankRow()); drawTable(); render(); } };
+  $("reset").onclick = () => { rows = clone(DATA.rows); $("conf").value = String(Math.round(DATA.conf * 100)); [...document.querySelectorAll("#groups input")].forEach((e, i) => e.value = DATA.groups[i] || ""); drawTable(); render(); };
+  $("clear").onclick = () => { rows = [blankRow()]; drawTable(); render(); };
+  $("csv-out").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toCsv()], { type: "text/csv" })); a.download = "prediction-vs-result.csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); };
+  $("csv-in-btn").onclick = () => $("csv-in").click();
+  $("csv-in").onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const r = parseCsv(String(rd.result)); rows = r.length ? r : [blankRow()]; drawTable(); render(); }; rd.readAsText(f); e.target.value = ""; };
+}
+if (typeof document !== "undefined") init();
+
+</script>
+</body>
+</html>
