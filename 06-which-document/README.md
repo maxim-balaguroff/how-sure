@@ -2,9 +2,9 @@
 
 English · [Русский](README.ru.md)
 
-**Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.**
+**Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice. The accepted values export as CSV, a GeoPackage layer and a map of each column to its OSDU or WITSML field where one exists.**
 
-Before historical wells go into a project database, the same value has to be read from several documents: the well file, the drilling report, a summary table compiled years later. They disagree, and most of the disagreements have a plain cause: another coordinate system, depths from ground level, feet, a magnetic survey, tops written as elevations. A few need a decision. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. AI reads and compares well; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents.
+Before historical wells go into a project database, the same value has to be read from several documents: the well file, the drilling report, a summary table compiled years later. They disagree, and most of the disagreements have a plain cause: another coordinate system, depths from ground level, feet, a magnetic survey, tops written as elevations. A few need a decision. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. Scripts do the cross-checking and AI agents handle narrow tasks; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents.
 
 It does not read scans and runs no agents or language models: the values are typed in.
 
@@ -94,4 +94,4 @@ The sample GeoPackages were not opened in GDAL, QGIS or ArcGIS. The import steps
 
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, petroleum geologist · v1.6 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

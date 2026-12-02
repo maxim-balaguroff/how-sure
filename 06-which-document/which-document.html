@@ -45,6 +45,9 @@
   h1 { font-size: 32px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.015em; }
   .lead { font-size: 19px; max-width: 780px; margin: 0 0 24px; }
   .why { font-size: 14.5px; color: var(--ink-2); max-width: 780px; margin: -12px 0 24px; }
+  details.who { margin: -12px 0 20px; padding: 8px 14px; max-width: 800px; }
+  details.who > summary { font-weight: 600; font-size: 14.5px; color: var(--ink-2); }
+  details.who .why { margin: 8px 0 0; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; }
   h2.sec { font-size: 22px; line-height: 1.2; text-transform: none; letter-spacing: -.01em; color: var(--ink); margin: 30px 0 8px; }
   .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
@@ -193,10 +196,12 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.6</p>
+  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.7</p>
   <h1>Which document is right?</h1>
   <p class="lead">Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.</p>
-  <p class="why">Maxim Balagurov, petroleum geologist. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. AI reads and compares well; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
+  <details class="who"><summary>What this page is, and who made it</summary>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. Scripts do the cross-checking and AI agents handle narrow tasks; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
+  </details>
 
   <div class="chips" id="chips" aria-label="The made-up set in three numbers"></div>
 
@@ -237,9 +242,9 @@
     </article>
   </section>
 
-  <h2 class="sec">Try your own well</h2>
+  <h2 class="sec" id="try">Try your own well</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">Type the values of one well from two or three documents, or start from one of the example wells. Leave a field empty if a document does not have it. Priority says which document is the record where no two agree; left as "from the name", a drilling report comes first, then the well file, then a summary table. Depths in metres or feet, as written. X is north and Y is east, the geodetic convention of the example; many databases call the easting X, which is one of the things the page checks.</p>
+    <p class="exnote">Type the values of one well from two or three documents, or start from one of the example wells. Leave a field empty if a document does not have it. Priority says which document is the record where no two agree; left as "from the name", a drilling report comes first, then the well file, then a summary table. Depths in metres or feet, as written: numbers only, without the unit, and the page finds feet itself. X is north and Y is east (not the GIS order), the geodetic convention of the example; many databases call the easting X, which is one of the things the page checks.</p>
     <div class="btns" style="margin-bottom:12px">
       <label for="start" class="nw">Start from</label>
       <select id="start"></select>
@@ -264,7 +269,7 @@
 
   <h2 class="sec">Many wells at once</h2>
   <section class="batch" aria-label="Many wells at once, from a table">
-    <p class="exnote">Paste a table with one line per document, or open a CSV file: the same rules run over every well and give one summary and one register. Columns: <code>well, document, kind, year, priority, crs, x, y, kb, gl, depths_from, azimuths_to, td</code>, then one <code>top:NAME</code> column per horizon, then <code>core</code> and <code>survey</code>. A core is written <code>top-base</code> and a survey station <code>depth inclination azimuth</code>, several separated by <code>|</code>. A <code>uwi</code> column, if there is one, goes into the export of accepted values. Commas or semicolons between columns; with semicolons a decimal comma is read too. Well names that differ only in case, spaces, dashes, leading zeros (W-04, w04, W 4) or Cyrillic and Latin letters that look alike (С-12, C-12) are read as one well, and the page says so. Up to three documents per well. The tolerances are those of the form above. The file is read in this browser; nothing is sent anywhere.</p>
+    <p class="exnote">Paste a table with one line per document, or open a CSV file: the same rules run over every well and give one summary and one register. Columns: <code>well, document, kind, year, priority, crs, x, y, kb, gl, depths_from, azimuths_to, td</code>, then one <code>top:NAME</code> column per horizon, then <code>core</code> and <code>survey</code>. A core is written <code>top-base</code> and a survey station <code>depth inclination azimuth</code>, several separated by <code>|</code>. <code>x</code> is the northing and <code>y</code> the easting. <code>kind</code> is free text; with no priority, a name with “drill” comes first, then “well file”, then “summary” or “table”. <code>crs</code> is the name of the first or second system under Tolerances and conversions, or an EPSG code. A <code>uwi</code> column, if there is one, goes into the export of accepted values. Commas or semicolons between columns; with semicolons a decimal comma is read too. Well names that differ only in case, spaces, dashes, leading zeros (W-04, w04, W 4) or Cyrillic and Latin letters that look alike (С-12, C-12) are read as one well, and the page says so. Up to three documents per well. The tolerances are those of the form above. The file is read in this browser; nothing is sent anywhere.</p>
     <div class="btns" style="margin-bottom:8px">
       <button type="button" id="b-example">Put the example wells here</button>
       <button type="button" id="b-template">Download them as a template</button>
@@ -335,7 +340,7 @@
 
   <footer>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, petroleum geologist</span>
+    <span>Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
     <span>CC BY 4.0</span>
   </footer>
@@ -1179,7 +1184,7 @@ function proposed(g, i, d) {
 }
 function csvOf(G, wells, tag, HZ) {
   const q = function (v) { v = String(v == null ? "" : v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const run = "which-document v1.6, " + new Date().toISOString().slice(0, 10);
+  const run = "which-document v1.7, " + new Date().toISOString().slice(0, 10);
   const lines = [["discrepancy id", "run", "well", "document that differs", "field", "unit", "D1", "D2", "D3", "value in that document", "value by the rule", "type", "class", "tolerances", "hint", "status", "decision", "decided by", "decided on"].join(",")];
   G.forEach(function (g) {
     const w = wells.filter(function (x) { return x.name === g.well; })[0], d = w.docs[g.doc];
@@ -1587,7 +1592,7 @@ const OSDU_MAP = [
   ["wellheads.csv", "CRS, CRS_EPSG", "", "AbstractAnyCrsFeatureCollection", "CoordinateReferenceSystemID", "1.1.0", OSDU_CRS, "In a Well: data.SpatialLocation.AsIngestedCoordinates.CoordinateReferenceSystemID, a reference into the CoordinateReferenceSystem catalogue; the EPSG code identifies the record. persistableReferenceCrs is required beside it and is not written here."],
   ["wellheads.csv", "KB_M", "m", "Wellbore", "data.VerticalMeasurements[].VerticalMeasurement, with VerticalMeasurementTypeID KellyBushing, " + HEIGHT, "1.5.1", OSDU_BORE, "The codes are in " + OSDU_REF + "VerticalMeasurementType.1.json (KB there is deprecated) and VerticalMeasurementPath.1.json (ELEV there is deprecated). What the height is above goes to VerticalCRSID: see VERT_DATUM. A second rig's KB belongs in its own measurement, with RigID."],
   ["wellheads.csv", "GL_M", "m", "Wellbore", "data.VerticalMeasurements[].VerticalMeasurement, with VerticalMeasurementTypeID GroundLevel, " + HEIGHT, "1.5.1", OSDU_BORE, "As for KB_M."],
-  ["wellheads.csv", "DEPTH_REF", "", "Wellbore", "data.DefaultVerticalMeasurementID", "1.5.1", OSDU_BORE, "The OSDU property holds the VerticalMeasurementID of the KellyBushing entry; our column says KB, as every depth here is from the KB."],
+  ["wellheads.csv", "DEPTH_REF", "", "Wellbore", "data.DefaultVerticalMeasurementID", "1.5.1", OSDU_BORE, "The OSDU property holds the VerticalMeasurementID of the KellyBushing entry; the column here says KB, as every depth here is from the KB."],
   ["wellheads.csv", "TD_MD_M", "m", "Wellbore", "data.VerticalMeasurements[].VerticalMeasurement, with VerticalMeasurementTypeID TotalDepth, VerticalMeasurementPathID MeasuredDepth", "1.5.1", OSDU_BORE, "MeasuredDepth is the code in " + OSDU_REF + "VerticalMeasurementPath.1.json; MD there is deprecated. Its VerticalReferenceID names the KellyBushing entry."],
   ["wellheads.csv", "VERT_DATUM", "", "AbstractFacilityVerticalMeasurement", "VerticalCRSID", "1.0.0", OSDU_VERT, "In a Wellbore: data.VerticalMeasurements[].VerticalCRSID. Left empty here: the documents do not say what KB and GL are measured from."],
   ["trajectory.csv", "MD_M", "m", "WellboreTrajectory", STA + "MD", "1.4.0", OSDU_TRAJ, STANOTE],
@@ -1619,7 +1624,7 @@ function exportReadme(X, tag, stamp) {
   const pend = X.W.filter(function (x) { return x.head.pend.length || x.traj.some(function (t) { return t.S.pending; }) || x.tops.some(function (t) { return t.S.pending; }); }).length;
   return [
     "Which document is right? Accepted values, " + n + " well" + (n === 1 ? "" : "s"),
-    "which-document v1.6, " + stamp.slice(0, 10) + (tag === "ex" ? ", the made-up example" : ""),
+    "which-document v1.7, " + stamp.slice(0, 10) + (tag === "ex" ? ", the made-up example" : ""),
     "",
     "What the check accepts: the value two documents agree on, preferably from a document that needed no conversion, then the first in the order of priority among them; where no two agree, the document first in the order of priority. The trajectory is one document's whole survey, even at a station where the others outvote it: read STATUS there. Values are in metres, depths are measured depths from the KB of the reference document (a top given only by a possible second bore: from that document's own KB), azimuths are to true north where AZI_REF is TrueNorth. A second bore gives no value where another document has one, and a top written as an elevation is never taken.",
     pend + " of " + n + " wells still " + (pend === 1 ? "has" : "have") + " a decision pending somewhere (PENDING = yes). Before loading: decide in the register of the page, then export again; load the wells that still wait into a separate folder for checking. PENDING = no on a row with a DECISION means a decision was typed, not that the value follows it: read DECISION on every such row first. A top that waits only because of its TVD (NOTE says so, DISCREPANCY empty) has a settled MD and can be loaded by MD, unless its SOURCE is a possible second bore (the NOTE of the wellhead names it): such a depth is from that document's own KB.",
@@ -1631,7 +1636,7 @@ function exportReadme(X, tag, stamp) {
     "  documents.csv     the documents of each well. PRIORITY 1 comes first; SOURCE in the other files names these documents. DEPTHS_FROM and AZIMUTHS_TO are as the document writes them, not as the check found them; a KB in feet is in the register CSV.",
     "  wellheads.gpkg    a GeoPackage layer of the wellheads (points: x easting, y northing), the columns of wellheads.csv but VERT_DATUM, DECIDED_ON, ACCEPTED_BY, SOURCE and PAGE; a text longer than 300 bytes is cut and ends in …",
     "  *.csvt            the column types, for QGIS",
-    "  osdu-fields.csv   our column, the OSDU or WITSML field, the schema version and the link to the schema file; \"not mapped\" where OSDU may have a place and none was chosen here, \"as in wellheads.csv\" for a column of the same name there. The OSDU names were read in the schema files on 22 to 24 November 2026",
+    "  osdu-fields.csv   the column here, the OSDU or WITSML field, the schema version and the link to the schema file; \"not mapped\" where OSDU may have a place and none was chosen here, \"as in wellheads.csv\" for a column of the same name there. The OSDU names were read in the schema files on 22 to 24 November 2026",
     "  UWI joins the files. A UWI is what the input table or form calls a well: if a line there is a group (a hole several bores share), it is exported as a well of its own, so leave it out or load it apart.",
     "  An empty KB_M, GL_M or TD_MD_M: no document gives it.",
     "",
@@ -1728,7 +1733,7 @@ function parseBatch(text) {
   for (let r = 1; r < lines.length; r++) {
     const cells = splitLine(lines[r], dl), L = "Line " + (r + 1), d = { kind: "", year: null, rank: null, crs: "", x: null, y: null, kb: null, gl: null, datum: "", azref: "", td: null, survey: null, tops: HZ.map(function () { return null; }), core: [] };
     let well = "", bad = false;
-    const val = function (c, what) { const v = num(c); if (v != null && !isFinite(v)) { msgs.push(L + ", " + what + ": not a number"); bad = true; return null; } return v; };
+    const val = function (c, what) { const v = num(c); if (v != null && !isFinite(v)) { msgs.push(L + ", " + what + (/^-?[\d.,]+(ft|feet|m|')$/i.test(String(c).replace(/\s/g, "")) ? ": number only, without the unit; feet are found by the rule" : ": not a number")); bad = true; return null; } return v; };
     cols.forEach(function (c) {
       const t = cells[c.i] == null ? "" : cells[c.i];
       if (c.f === "well") well = t;
@@ -1818,7 +1823,7 @@ function renderBatch() {
 // ---------- the form ----------
 const SETS = [
   ["tol_xy", "Coordinates, ± m"], ["tol_elev", "KB and GL, ± m"], ["tol_depth", "Depths, ± m"], ["tol_inc", "Inclination, ± °"],
-  ["tol_az", "Azimuth, ± °"], ["window", "Pick window, m"], ["decl", "Declination, °"], ["scale", "Scale"],
+  ["tol_az", "Azimuth, ± °"], ["window", "Pick window, m"], ["decl", "Declination, ° (example value: replace)"], ["scale", "Scale"],
   ["crs_a", "First system", "t"], ["crs_b", "Second system", "t"], ["dx", "Shift of X, m"], ["dy", "Shift of Y, m"], ["rot", "Rotation, °"],
   ["epsg_a", "First system, EPSG code", "t"], ["epsg_b", "Second system, EPSG code", "t"]
 ];
@@ -1837,7 +1842,7 @@ function buildForm() {
       '<div class="fld"><label for="' + p + 'kind">Name</label><input type="text" id="' + p + 'kind"></div>' +
       '<div class="fld"><label for="' + p + 'rank">Priority</label><select id="' + p + 'rank"><option value="">from the name</option><option value="1">1, the record</option><option value="2">2</option><option value="3">3</option></select></div>' +
       '<div class="fld"><label for="' + p + 'crs">Coordinate system</label><input type="text" id="' + p + 'crs"></div>' +
-      num("x", "X (north), m") + num("y", "Y (east), m") + num("kb", "KB elevation, m") + num("gl", "GL elevation, m") +
+      num("x", "X = northing, m") + num("y", "Y = easting, m") + num("kb", "KB elevation, m") + num("gl", "GL elevation, m") +
       '<div class="fld"><label for="' + p + 'datum">Depths from</label><select id="' + p + 'datum"><option value="KB">KB, rotary table</option><option value="GL">GL, ground level</option><option value="">not stated</option></select></div>' +
       '<div class="fld"><label for="' + p + 'azref">Azimuths to</label><select id="' + p + 'azref"><option value="true">true north</option><option value="magnetic">magnetic north</option><option value="">not stated</option></select></div>' +
       num("td", "TD") +
@@ -1872,7 +1877,7 @@ function readForm() {
     const e = $(id), t = e.value.trim().replace(/\s/g, "").replace(",", ".");
     if (t === "") return null;
     const v = Number(t);
-    if (!isFinite(v)) { e.setAttribute("aria-invalid", "true"); errs.push(what + ": not a number"); return null; }
+    if (!isFinite(v)) { e.setAttribute("aria-invalid", "true"); errs.push(what + (/^-?[\d.]+(ft|feet|m|')$/i.test(t) ? ": type the number only, without the unit; feet are found by the rule" : ": not a number")); return null; }
     return v;
   };
   const S = {};
