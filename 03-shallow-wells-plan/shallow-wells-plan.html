@@ -207,10 +207,11 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 03 · shallow stratigraphic drilling · v1.2.1</p>
+  <p class="kicker">how-sure · tool 03 · shallow stratigraphic drilling · v1.7</p>
   <h1>Five wells: which five?</h1>
+  <p class="hint">A plan for shallow cored holes drilled from a vessel. The number of wells is an input; five is the example.</p>
   <p class="lead">Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date, and what the first cores change.</p>
-  <p class="why">Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells. My part as the geologist: planning and supervision of the first shallow stratigraphic drilling campaign on the Russian Arctic shelf (<a href="https://doi.org/10.2113/RGG20224459">Malyshev et al., 2023</a>, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; those figures are published. The campaign was planned for five wells and drilled ten in one season. The example below is made up; the last line under each finding says what the published paper reports.</p>
+  <p class="why">Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells. My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (<a href="https://doi.org/10.2113/RGG20224459">Malyshev et al., 2023</a>, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; those figures are published. This tool was built later and was not used in that campaign. The example below is made up; the last line under each finding says what the published paper reports.</p>
 
   <section class="finds" aria-label="Three findings on the made-up example">
     <article class="find" id="find-a">
@@ -242,7 +243,7 @@
     <article class="find wide" id="find-c">
       <h2><span class="fl">C</span>The first cores change the plan</h2>
       <p class="ft" id="fc-text"></p>
-      <div class="btns"><button type="button" id="demo-facts">Example with two made-up cores: a horizon comes in deeper</button><button type="button" id="demo-facts2">Example with two made-up cores: one does not tie</button><button type="button" class="clear-facts">Clear the results</button></div>
+      <div class="btns"><button type="button" id="demo-facts">Example with two made-up cores: a horizon comes in deeper</button><button type="button" id="demo-facts2">Example with two made-up cores: one does not tie</button><button type="button" class="clear-facts">Clear the drilling results</button></div>
       <div class="cgrid">
         <figure>
           <svg id="cols" viewBox="0 0 680 340" role="img" aria-labelledby="cols-title cols-desc">
@@ -263,7 +264,7 @@
     <div class="inrow">
       <section class="card" aria-labelledby="lg-sec">
         <span class="legend" id="lg-sec">The section, youngest unit first</span>
-        <div class="rhead u-grid"><span>#</span><span>Unit</span><span class="r">Thickness, m</span><span>Role</span><span>Priority</span><span class="r">Gives an age, %</span><span>Dating its base</span><span></span></div>
+        <div class="rhead u-grid"><span>#</span><span>Unit</span><span class="r">Thickness, m</span><span>Role (label only)</span><span>Priority</span><span class="r">Gives an age, %</span><span>Dating its base</span><span></span></div>
         <div class="rows" id="units"></div>
         <div class="btns"><button type="button" id="add-unit">Add a unit</button></div>
         <p class="total" id="total"></p>
@@ -296,7 +297,7 @@
       <span class="legend" id="lg-s">Candidate sites</span>
       <div class="rhead s-grid"><span>Site</span><span>Anchor horizon</span><span class="r">Horizon depth, m</span><span class="r">Cover, m</span><span class="r">Dip, °</span><span class="c">High-res line</span><span>After drilling: unit identified in the core</span><span class="r">Horizon met at, m</span><span></span></div>
       <div class="rows" id="sites"></div>
-      <div class="btns"><button type="button" id="add-site">Add a site</button><button type="button" class="clear-facts">Clear the results</button><button type="button" id="reset">Back to the example</button></div>
+      <div class="btns"><button type="button" id="add-site">Add a site</button><button type="button" class="clear-facts">Clear the drilling results</button><button type="button" id="reset">Back to the example</button></div>
       <p class="hint">Anchor: the mapped horizon nearest the planned core, and its depth below the seabed at the site, from seismic. Cover: younger sediment over the section, drilled without coring. Pick the horizon even if it lies below the hole; the page carries the section from it. After drilling, choose the unit identified in the core and, if the core crossed the anchor horizon, enter the depth below the seabed at which it was met; leave both empty for a site not drilled.</p>
     </section>
   </form>
@@ -396,9 +397,9 @@
   <footer>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
     <span>The example is made up; no survey or well data.</span>
-    <span>My part as the geologist: planning and supervision of the first shallow stratigraphic drilling campaign on the Russian Arctic shelf (Malyshev et al., 2023, which I co-authored).</span>
+    <span>My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (Malyshev et al., 2023, which I co-authored). The tool was built later and was not used there.</span>
     <span>References: Bugge et al. (2002), Shallow stratigraphic drilling applied in hydrocarbon exploration of the Nordkapp Basin, Barents Sea, Marine and Petroleum Geology 19, 13–37; Malyshev et al. (2023), Stratigraphic drilling in the northern Kara Sea: first case and preliminary results, Russian Geology and Geophysics 64, 257–269.</span>
-    <span>CC BY 4.0 · Maxim Balagurov, petroleum geologist</span>
+    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -699,7 +700,7 @@ function unitRow(u) {
   row.innerHTML = `<span class="no"></span>
     <label class="c-name"><span class="cl">Unit</span><input type="text" maxlength="40" class="nm"></label>
     <label class="c-t"><span class="cl">Thickness, m</span><input type="number" min="1" step="5" class="t" inputmode="decimal"></label>
-    <label class="c-role"><span class="cl">Role</span><select class="role">${ROLES.map(r => opt(r, r, r === u[2])).join("")}</select></label>
+    <label class="c-role"><span class="cl">Role (label only, not in the score)</span><select class="role">${ROLES.map(r => opt(r, r, r === u[2])).join("")}</select></label>
     <label class="c-pri"><span class="cl">Priority</span><select class="pri">${PRI.map(p => opt(p[0], p[1], p[0] === u[3])).join("")}</select></label>
     <label class="c-age"><span class="cl">Gives an age, %</span><input type="number" min="0" max="100" step="5" class="age" inputmode="decimal"></label>
     <label class="c-base"><span class="cl bl">Dating its base</span><select class="base">${BASE.map(p => opt(p[0], p[1], p[0] === u[4])).join("")}</select></label>
