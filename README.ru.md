@@ -35,6 +35,8 @@
 2. Сначала посмотрите проверки. Пока пример на месте, там ALL PASS (инструмент 01, внизу страницы: ALL 32 PASS, лист Test его книги: ALL 32 PASS; инструмент 02, внизу страницы: ALL 24 PASS; инструмент 03, внизу страницы: ALL 49 PASS; инструмент 04, внизу страницы: ALL 74 PASS, лист Test его таблицы: ALL 38 PASS; инструмент 05, внизу страницы: ALL 58 PASS; инструмент 06, внизу страницы: ALL 130 PASS; инструмент 07, внизу страницы: ALL 112 PASS, лист Test его таблицы: ALL 38 PASS; задание 09: `check_numbers.py` печатает ALL 44 PASS; инструмент 11, внизу страницы: ALL 38 PASS; инструмент 12, внизу страницы: ALL 27 PASS).
 3. Потом внесите свои числа.
 
+Попробовали первый шаг на своём вопросе? Пришлите результат — отвечу одной страницей. [Отправить результат →](https://balaguroff.com/contact?topic=result)
+
 Если число выглядит неверным, [откройте issue](https://github.com/maxim-balaguroff/how-sure/issues).
 
 ## Лицензия и ссылка
@@ -45,4 +47,4 @@
 
 Сделано с помощью ИИ; геология и проверки мои.
 
-Максим Балагуров · [LinkedIn](https://www.linkedin.com/in/balagurov)
+Максим Балагуров · [balaguroff.com](https://balaguroff.com) · [LinkedIn](https://www.linkedin.com/in/balagurov)

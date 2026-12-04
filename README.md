@@ -35,6 +35,8 @@ Numbers 08 and 10 are not in this set; the numbering is kept so the links stay s
 2. Look at the checks first. With the example in place they read ALL PASS (tool 01, bottom of the page: ALL 32 PASS, and the Test sheet of its workbook: ALL 32 PASS; tool 02, bottom of the page: ALL 24 PASS; tool 03, bottom of the page: ALL 49 PASS; tool 04, bottom of the page: ALL 74 PASS, and the Test sheet of its spreadsheet: ALL 38 PASS; tool 05, bottom of the page: ALL 58 PASS; tool 06, bottom of the page: ALL 130 PASS; tool 07, bottom of the page: ALL 112 PASS, and the Test sheet of its spreadsheet: ALL 38 PASS; brief 09: `check_numbers.py` prints ALL 44 PASS; tool 11, bottom of the page: ALL 38 PASS; tool 12, bottom of the page: ALL 27 PASS).
 3. Then put in your own numbers.
 
+Done the first step on your own question? Send me the result. I reply with one page. [Send the result →](https://balaguroff.com/contact?topic=result)
+
 If a number looks wrong, please [open an issue](https://github.com/maxim-balaguroff/how-sure/issues).
 
 ## Licence and citation
@@ -45,4 +47,4 @@ To cite: Balagurov, M. (2026). *how-sure: small tools and notes from a petroleum
 
 Built with AI assistance; the geology and the checks are mine.
 
-Maxim Balagurov · [LinkedIn](https://www.linkedin.com/in/balagurov)
+Maxim Balagurov · [balaguroff.com](https://balaguroff.com) · [LinkedIn](https://www.linkedin.com/in/balagurov)
