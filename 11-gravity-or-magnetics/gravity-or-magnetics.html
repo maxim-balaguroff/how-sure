@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- how-sure 11 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/11 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Gravity, magnetics or both?</title>
 <meta name="description" content="A dolerite sill, its top known from seismic. What gravity and magnetics each see from the ground, a UAV or an aircraft, what one field alone cannot tell apart, and which pair of field and data pins the thickness.">
 <meta property="og:type" content="website">
@@ -119,6 +122,7 @@
   #checks td.st.no { color: var(--bad); }
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
   .role { font-size: 14px; color: var(--ink-2); max-width: 780px; margin: 24px 0 0; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; }
@@ -143,11 +147,25 @@
   }
   @media (max-width: 600px) { #checks .tol, #checks .src, .hcol { display: none; } .card { padding: 14px 12px; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } td .pl2 { display: block; } }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 11 · gravity and magnetics · proposed programme · v1.7</p>
+  <p class="kicker">how-sure · tool 11 · gravity and magnetics · proposed programme · v1.8</p>
   <h1>Gravity, magnetics or both?</h1>
   <p class="lead">A dolerite sill sits in a sedimentary basin, and seismic shows its top. Before a survey is ordered, the page tells you what gravity and magnetics will each see from the ground, a UAV or an aircraft; what one field alone cannot tell apart; and which pair of field and data pins the thickness.</p>
   <p class="why">Why it matters in petroleum work: the sills of trap provinces lie inside sedimentary basins. Their strong top reflection is easy to pick on seismic; the base, and so the thickness, often is not. Thickness changes the velocity model, the depth of every horizon below, and the drilling plan through hard rock. Gravity and magnetics see the sill from different sides.</p>
@@ -277,7 +295,7 @@
     </section>
   </div>
 
-  <p class="role">Stage: proposed programme. The example is made up and the page reports no survey. In a project, the geologist sets the geological question and interprets the data; a licensed operator designs and runs the survey. The check is based on my experience integrating potential-field and field data in Arctic and East Siberian regional projects. A UAV survey is one possible next step; it is proposed, not flown.</p>
+  <p class="role">In a project, the geologist sets the geological question and interprets the data; a licensed operator designs and runs the survey. The check is based on my experience integrating potential-field and field data in Arctic and East Siberian regional projects. A UAV survey is one possible next step.</p>
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
@@ -286,10 +304,12 @@
   </details>
 
   <footer>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=11" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic numbers; no survey data. Its sill is not the one in tool 12.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>The example is made up; no survey data. Its sill is not the one in tool 12.</span>
     <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Seigel (1995), <i>A Guide to High Precision Land Gravimeter Surveys</i>, Scintrex; Sander Geophysics, AIRGrav specifications, sgl.com; Vyazmin and Golovan (2023), doi:10.1007/1345_2023_219; Dale et al. (2026), <i>IAG Symposia</i> 158, doi:10.1007/1345_2025_303; Zheng et al. (2021), <i>Drones</i> 5(3):93, mdpi.com/2504-446X/5/3/93; Tuck et al. (2021), <i>Geoscientific Instrumentation, Methods and Data Systems</i> 10, doi:10.5194/gi-10-101-2021.</span>
-    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>

@@ -10,9 +10,9 @@ Why it matters in petroleum work: the strong top reflection of a dolerite sill i
 
 **[Open the page](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/gravity-or-magnetics.html) (one HTML file, works offline in any browser) · one page to print: [EN](gravity-or-magnetics-one-page.pdf) · [RU](gravity-or-magnetics-one-page.ru.pdf)
 
-Stage: proposed programme. The page plans; it reports no survey.
+Stage: proposed programme.
 
-[![The page on its made-up example: a sill 150 m thick, its top 1,500 m deep, gravity from the ground, magnetics from a UAV](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)
+[![The page on its built-in example: a sill 150 m thick, its top 1,500 m deep, gravity from the ground, magnetics from a UAV](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)
 
 ## What it tells you
 
@@ -22,9 +22,9 @@ Stage: proposed programme. The page plans; it reports no survey.
 
 Magnetics on its own, with line spacing, sensor height and two bodies side by side, is [tool 02](../02-magnetic-survey-check/).
 
-## The example (made up)
+## The built-in example
 
-A dolerite sill in carbonates and salt above a clastic section; a different made-up sill from the one in tool 12, which sits in a clastic section. Top 1,500 m below ground from seismic (±40 m), 150 m thick, 6 km across the line. Density contrast 0.25 g/cm³, susceptibility contrast 0.02 SI, Earth's field 58,000 nT. Gravity from the ground, magnetics from a UAV at 30 m. One well through the sill gives the density (±10 %) and the susceptibility (±20 %).
+A dolerite sill in carbonates and salt above a clastic section; a different sill from the one in tool 12, which sits in a clastic section. Top 1,500 m below ground from seismic (±40 m), 150 m thick, 6 km across the line. Density contrast 0.25 g/cm³, susceptibility contrast 0.02 SI, Earth's field 58,000 nT. Gravity from the ground, magnetics from a UAV at 30 m. One well through the sill gives the density (±10 %) and the susceptibility (±20 %).
 
 - **Gravity:** 1.09 mGal over the middle of the sill. On the ground that is 36 times the noise of 0.03 mGal: clear. From a fixed-wing aircraft at 2.5 km resolution, 1.03 mGal against 0.5 mGal: marginal. From a small UAV, 1.08 mGal against 2 mGal: lost in noise.
 - **Magnetics:** 14.4 nT from the UAV, 29 times the noise of 0.5 nT: clear from every platform.
@@ -83,12 +83,16 @@ Change the code and break a formula, and a row turns FAIL.
 | [`physics_ref.py`](physics_ref.py) | Independent sums behind the checks (Python, numpy) |
 | `screenshot-page.png` | The page on its example |
 
-The check is based on my experience integrating potential-field and field data in Arctic and East Siberian regional projects. A UAV survey is one possible next step; it is proposed, not flown.
+The check is based on my experience integrating potential-field and field data in Arctic and East Siberian regional projects. A UAV survey is one possible next step.
 
 Related work: Balagurov et al., 2026, [Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)](https://doi.org/10.1007/978-981-95-9869-4_83), Proceedings of IFEDC 2025, Springer. That work combines seismic with gravity and magnetic anomaly mapping in a section with salt and intrusive magmatic bodies, and names scattering caused by intrusions as a residual uncertainty. The example here is synthetic and is not taken from that paper.
 
 References: Blakely, R. J. (1995). *Potential Theory in Gravity and Magnetic Applications*. Cambridge University Press. Seigel, H. O. (1995). *A Guide to High Precision Land Gravimeter Surveys*. Scintrex. Sander Geophysics. AIRGrav airborne gravity, [sgl.com/gravity.html](https://www.sgl.com/gravity.html). Vyazmin, V. S., Golovan, A. A. (2023). Strapdown airborne gravimetry based on aircrafts and UAVs: postprocessing algorithms and new results. *IAG Symposia* 156. [doi:10.1007/1345_2023_219](https://doi.org/10.1007/1345_2023_219). Dale, B., Becker, D., Enzlberger Jensen, T., Forsberg, R. (2026). DroneSOM—Towards a Drone-Based Gravity Observation System. *IAG Symposia* 158 (GGHS 2024), open access. [doi:10.1007/1345_2025_303](https://doi.org/10.1007/1345_2025_303). Zheng, Li, Xing, Zhang (2021). Unmanned aerial vehicles for magnetic surveys: a review on platform selection and interference suppression. *Drones*, 5(3), 93, open access. [mdpi.com/2504-446X/5/3/93](https://www.mdpi.com/2504-446X/5/3/93). Tuck, L. E., Samson, C., Laliberté, J., Cunningham, M. (2021). Magnetic interference mapping of four types of unmanned aircraft systems intended for aeromagnetic surveying. *Geoscientific Instrumentation, Methods and Data Systems*, 10, 101–112. [doi:10.5194/gi-10-101-2021](https://doi.org/10.5194/gi-10-101-2021). Ali, M. Y., Fairhead, Green, Noufal (2017). Basement structure of the United Arab Emirates derived from an analysis of regional gravity and aeromagnetic database. *Tectonophysics*, 712–713, 503–522. [doi:10.1016/j.tecto.2017.06.006](https://doi.org/10.1016/j.tecto.2017.06.006). Geng, Ali, Fairhead, Bouzidi, Barkat (2020). Morphology of the basement and Hormuz salt distribution in offshore Abu Dhabi from constrained 3-D inversion of gravity and magnetic data. *Tectonophysics*, 791, 228563. [doi:10.1016/j.tecto.2020.228563](https://doi.org/10.1016/j.tecto.2020.228563). Dosari and Ion (2023). Basement architecture within coastal area of the Red Sea, Saudi Arabia. *Search and Discovery* 91204. Stewart, Hofmann, Kharouf (2015). Structural evolution of the Rub' Al-Khali Basin, Saudi Arabia. ICE 2015, *Search and Discovery* 90217.
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=11)
+
+Example: synthetic numbers; no survey data.
+
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

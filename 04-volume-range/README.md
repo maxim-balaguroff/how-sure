@@ -4,13 +4,13 @@ English · [Русский](README.ru.md)
 
 **A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.**
 
-Before a well is drilled, a volume is a product of things nobody has measured yet: the area of the closure, the pay, the rock and the fluid. The honest answer is a range. In my own work as a petroleum geologist I ran probabilistic volumetrics (P90/P50/P10) using a Monte Carlo spreadsheet; this tool shows the reasoning. Oil in place is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance; P10 is the high case.
+Before a well is drilled, a volume is a product of things nobody has measured yet: the area of the closure, the pay, the rock and the fluid. The honest answer is a range. Probabilistic volumetrics (P90/P50/P10) in a Monte Carlo spreadsheet were part of my work as a petroleum geologist; this tool shows the reasoning. Oil in place is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance; P10 is the high case.
 
-The page works on made-up numbers. It opens on three findings; the form to try your own prospect is below them. The same calculation is in a spreadsheet.
+The page works on a built-in example. It opens on three findings; the form to try your own prospect is below them. The same calculation is in a spreadsheet.
 
-**[Open the page](https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/volume-range.html) (one HTML file, works offline) · the spreadsheet: [Excel](https://github.com/maxim-balaguroff/how-sure/raw/main/04-volume-range/volume-range.xlsx) · one page: [PDF](volume-range-one-page.pdf)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/volume-range.html) (one HTML file, works offline) · the spreadsheet: [Excel](https://github.com/maxim-balaguroff/how-sure/raw/main/04-volume-range/volume-range.xlsx) · one page: [PDF](volume-range-one-page.pdf) · [Watch 40 seconds →](https://balaguroff.com/collaboration#k6)
 
-[![The three findings on the made-up example: the chance of exceeding each volume, what each input does to the volume, and the chance of reaching the minimum volume if one input were known](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html)
+[![The three findings on the built-in example: the chance of exceeding each volume, what each input does to the volume, and the chance of reaching the minimum volume if one input were known](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html)
 
 ## Three findings
 
@@ -32,7 +32,7 @@ The page works on made-up numbers. It opens on three findings; the form to try y
 3. Then enter your own low and high values under "Try your own prospect", the minimum volume to justify a well, and the required chance.
 4. Or work in the spreadsheet: the Test sheet reads **ALL 38 PASS** while the example is in place. It works on 8,000 stored points with no macros, sits within 1 % of the page on the example, and has been recalculated in Google Sheets.
 
-The three limits that matter most: the numbers are made up; the range is only as good as the input ranges; and this is the volume if the prospect works, so the chance that there is a trap, a reservoir, a seal and a charge at all is a separate number. The page lists the rest.
+The two limits that matter most: the range is only as good as the input ranges; and this is the volume if the prospect works, so the chance that there is a trap, a reservoir, a seal and a charge at all is a separate number. The page lists the rest.
 
 ## Files
 
@@ -44,6 +44,10 @@ The three limits that matter most: the numbers are made up; the range is only as
 | [`volume_ref.py`](volume_ref.py) | The independent calculation behind the checks (Python, numpy) |
 | `screenshot-page.png` | The page on its example |
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=04)
+
+Example: synthetic numbers; no survey, well or company data.
+
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

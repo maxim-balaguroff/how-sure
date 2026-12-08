@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- how-sure 04 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/04 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>How much, and how sure?</title>
 <meta name="description" content="A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.">
 <meta property="og:type" content="website">
@@ -137,6 +140,7 @@
   #checks td.st.ok { color: var(--ok); }
   #checks td.st.no { color: var(--bad); }
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .nw { white-space: nowrap; }
@@ -155,18 +159,32 @@
   }
   @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .stat .n { font-size: 19px; } }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.7</p>
+  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.8</p>
   <h1>How much, and how sure?</h1>
   <p class="lead">A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. In my own work I ran probabilistic volumetrics (P90/P50/P10) using a Monte Carlo spreadsheet; this page shows the reasoning. Oil in place here is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance, and P10 the high case. The example below is made up.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. Probabilistic volumetrics (P90/P50/P10) in a Monte Carlo spreadsheet were part of my own work; this page shows the reasoning. Oil in place here is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance, and P10 the high case.</p>
 
   <div id="errs" class="errs" hidden></div>
 
-  <section class="finds" aria-label="Three findings on the made-up example">
+  <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find" id="find-a">
       <h2><span class="fl">A</span>The low case is not every input at its low end</h2>
       <p class="ft" id="fa-text"></p>
@@ -210,7 +228,7 @@
 
   <h2 class="sec">Try your own prospect</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">The form holds the made-up example: a prospect with seismic and nearby wells, so its ranges are fairly tight. An undrilled frontier prospect often has a P10 ten times its P90 or more. Change any number and the findings above and the numbers below update.</p>
+    <p class="exnote">The form holds the built-in example: a prospect with seismic and nearby wells, so its ranges are fairly tight. An undrilled frontier prospect often has a P10 ten times its P90 or more. Change any number and the findings above and the numbers below update.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-in">
         <span class="legend" id="lg-in">Inputs</span>
@@ -247,7 +265,6 @@
   <section class="card lim plain" aria-labelledby="lim-h">
     <h2 id="lim-h">Limits</h2>
     <ul>
-      <li><b>The numbers are made up.</b> No survey, well or company data went into the example.</li>
       <li><b>The range is only as good as the input ranges.</b> The page multiplies the ranges you give it; it cannot tell a careful range from a hopeful one. A look-back on past predictions can.</li>
       <li><b>This is the volume if the prospect works.</b> The chance that there is a trap, a reservoir, a seal and a charge at all is a separate number and is not in here.</li>
     </ul>
@@ -295,10 +312,12 @@
   </details>
 
   <footer>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=04" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic numbers; no survey, well or company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, senior petroleum geologist</span>
-    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
-    <span>CC BY 4.0</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
 

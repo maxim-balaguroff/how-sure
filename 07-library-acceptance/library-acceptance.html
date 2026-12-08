@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- how-sure 07 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/07 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Is the answer on the page it cites?</title>
 <meta name="description" content="An acceptance check for a document search that answers questions with a page reference: thirty questions of seven types, one grade per answer, a verdict and the result in one line.">
 <meta property="og:type" content="website">
@@ -136,6 +139,7 @@
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .two > * { min-width: 0; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .nw { white-space: nowrap; }
@@ -158,15 +162,29 @@
   }
   @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .chip b { font-size: 21px; } }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 07 · before accepting a document search · v1.7</p>
+  <p class="kicker">how-sure · tool 07 · before accepting a document search · v1.8</p>
   <h1>Is the answer on the page it cites?</h1>
   <p class="lead">An acceptance check for a system that searches your documents and answers questions with a page reference. About forty questions of seven types, one grade per answer, and the result in one line: how often it answered from the right page, and what it does where the documents have no answer.</p>
   <details class="who"><summary>What this page is, and who made it</summary>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. In AI products of this kind, I set the geological task and check the result. I design the workflow scenarios, the behaviour of the AI models and the graphics. I work closely with IT developers, some of them with oil-company experience. The check does no searching and names no product: it works with any system that gives an answer and the page it took it from. The questions and the grades are a geologist's job, because only someone who knows the documents can say which page holds the answer. The example below is a made-up run on six made-up reports about two made-up wells.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. The check does no searching and names no product: it works with any system that gives an answer and the page it took it from. The questions and the grades are a geologist's job, because only someone who knows the documents can say which page holds the answer. The example below is a run on six reports about two wells.</p>
   </details>
 
   <div id="verdict" class="verdict" role="status"></div>
@@ -210,7 +228,7 @@
   <h2 class="sec">Grade your own run</h2>
   <p class="hint">This page grades a run you have already marked, answer by answer. It does not read your documents or search them.</p>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">The form holds the made-up run: 30 questions and the grade each answer got. Change a type or a grade, paste or load your own grades as CSV, or change the settings: the verdict, the findings and the tables update. Nothing leaves your browser.</p>
+    <p class="exnote">The form holds the example run: 30 questions and the grade each answer got. Change a type or a grade, paste or load your own grades as CSV, or change the settings: the verdict, the findings and the tables update. Nothing leaves your browser.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-rows">
         <span class="legend" id="lg-rows">Questions and grades</span>
@@ -292,7 +310,6 @@
     <details>
       <summary>More limits</summary>
       <ul>
-        <li>The numbers are made up. No real well or project data went into the example.</li>
         <li>The range treats every question as an independent draw from the questions people will really ask. A set that is easier or harder than daily use moves the share, and the range does not know it: choose the mix of kinds as people really ask. Questions on the same page are not independent, so the true range is wider than shown; in the example, page 17 of D1 serves four questions, which a real run should avoid.</li>
         <li>One grader's call is a judgement. For borderline answers a second grader, and a written reason on the Scoring sheet, keep the run honest.</li>
         <li>Per-type counts are too small for ranges. Three right out of three is consistent with a system that gets that kind wrong one time in three.</li>
@@ -319,10 +336,12 @@
   </details>
 
   <footer>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=07" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic documents, wells and numbers; no project data.</span>
     <span>Built with AI assistance; the method and the checks are mine.</span>
-    <span>Maxim Balagurov, senior petroleum geologist</span>
-    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
-    <span>CC BY 4.0</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
 

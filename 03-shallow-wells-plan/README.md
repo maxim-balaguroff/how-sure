@@ -4,13 +4,13 @@ English · [Русский](README.ru.md)
 
 **Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date, and what the first cores change.**
 
-Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells, years before an exploration well. My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (Malyshev et al., 2023, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; the results are published ([doi:10.2113/RGG20224459](https://doi.org/10.2113/RGG20224459)). This tool was built later and was not used in that campaign.
+Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells, years before an exploration well. My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (Malyshev et al., 2023, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; the results are published ([doi:10.2113/RGG20224459](https://doi.org/10.2113/RGG20224459)).
 
-This page shows, on made-up numbers, how such a campaign is reasoned when attempts are few. It opens on three findings, each closed by what the published paper reports; the form to try your own section is below them.
+This page shows, on a built-in example, how such a campaign is reasoned when attempts are few. It opens on three findings, each closed by what the published paper reports; the form to try your own section is below them.
 
-**[Open the page](https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/shallow-wells-plan.html) (one HTML file, works offline) · one page: [PDF](five-wells-one-page.pdf)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/shallow-wells-plan.html) (one HTML file, works offline) · one page: [PDF](five-wells-one-page.pdf) · [Watch 40 seconds →](https://balaguroff.com/collaboration#k8)
 
-[![The three findings on the made-up example: the score for each number of wells, the two ways to place a core, and the plan against the first two cores](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html)
+[![The three findings on the built-in example: the score for each number of wells, the two ways to place a core, and the plan against the first two cores](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html)
 
 ## Three findings
 
@@ -34,7 +34,7 @@ The page is about shallow drilling offshore. A related question comes up elsewhe
 2. Look at the checks at the bottom: **ALL 49 PASS**, against hand calculations and an independent count ([`sites_ref.py`](sites_ref.py)).
 3. Then enter your own section, candidate sites and error ranges under "Try your own section".
 
-How the page counts, the rules it uses, the example in full and the limits are in [how-it-works.md](how-it-works.md). The three limits that matter most: the numbers are made up; errors are taken within the ranges you enter, so a wrong reflector shows only after drilling, as a core that does not tie; and the page cannot re-pick a horizon, which takes the seismic and the whole core description.
+How the page counts, the rules it uses, the example in full and the limits are in [how-it-works.md](how-it-works.md). The two limits that matter most: errors are taken within the ranges you enter, so a wrong reflector shows only after drilling, as a core that does not tie; and the page cannot re-pick a horizon, which takes the seismic and the whole core description.
 
 ## Files
 
@@ -48,6 +48,10 @@ How the page counts, the rules it uses, the example in full and the limits are i
 
 References: Bugge, T., et al. (2002). Shallow stratigraphic drilling applied in hydrocarbon exploration of the Nordkapp Basin, Barents Sea. *Marine and Petroleum Geology*, 19, 13–37. Malyshev, N. A., et al. (2023). Stratigraphic drilling in the northern Kara Sea: first case and preliminary results. *Russian Geology and Geophysics*, 64(3), 257–269. [doi:10.2113/RGG20224459](https://doi.org/10.2113/RGG20224459)
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=03)
+
+Example: synthetic numbers; no survey or well data.
+
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

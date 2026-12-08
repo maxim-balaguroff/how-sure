@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- how-sure 05 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/05 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>When did the fault move?</title>
 <meta name="description" content="One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.">
 <meta property="og:type" content="website">
@@ -137,6 +140,7 @@
   #checks td.st.ok { color: var(--ok); }
   #checks td.st.no { color: var(--bad); }
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .nw { white-space: nowrap; }
@@ -196,21 +200,35 @@
     .hrow .c-name { grid-column: 1; grid-row: 1; } .hrow .c-zf { grid-column: 2; grid-row: 1; } .hrow .c-zh { grid-column: 3; grid-row: 1; } .hrow .del { grid-column: 4; grid-row: 1; }
     .hrow .c-e { grid-column: 1; grid-row: 2; } .hrow .c-in { grid-column: 2 / 4; grid-row: 2; } .hrow .c-role { grid-column: 1 / 4; grid-row: 3; }
   }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.7</p>
+  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.8</p>
   <h1>When did the fault move?</h1>
   <p class="lead">One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. In my own work I interpret 3D seismic, build fault framework models and co-sign the exploration reports that rest on them. This page works through one check on a fault before it goes into the framework, from the depths of the same horizons on the two sides of a normal fault. The example below is made up.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. My own work includes 3D seismic interpretation, fault framework models and co-signing the exploration reports that rest on them. This page works through one check on a fault before it goes into the framework, from the depths of the same horizons on the two sides of a normal fault.</p>
   <p class="why">Published work on building a geological model of a structurally complex area: Balagurov et al., 2026, <a href="https://doi.org/10.1007/978-981-95-9869-4_83">Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)</a>, Proceedings of IFEDC 2025, Springer. The example on this page is not taken from that paper.</p>
 
   <div id="errs" class="errs" hidden></div>
 
   <div class="chips" id="chips" aria-label="The section in three numbers"></div>
 
-  <section class="finds" aria-label="Three findings on the made-up example">
+  <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find" id="find-a">
       <h2><span class="fl">A</span>The thicker side tells when the fault moved</h2>
       <p class="ft" id="fa-text"></p>
@@ -259,7 +277,7 @@
 
   <h2 class="sec">Try your own fault</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">The form holds the made-up example: six horizons across a normal fault. Change any number and the findings above and the numbers below update.</p>
+    <p class="exnote">The form holds the built-in example: six horizons across a normal fault. Change any number and the findings above and the numbers below update.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-in">
         <span class="legend" id="lg-in">Horizons, youngest first</span>
@@ -290,7 +308,6 @@
   <section class="card lim plain" aria-labelledby="lim-h">
     <h2 id="lim-h">Limits</h2>
     <ul>
-      <li><b>The numbers are made up.</b> No survey, well or company data went into the example.</li>
       <li><b>One section through the fault.</b> Throw changes along strike. Repeat the check on several sections: throw should vary smoothly, and a sudden change that is not at a branch line or a relay is a pick or a correlation to check again.</li>
       <li><b>Juxtaposition, and nothing about the fault rock.</b> Smear, gouge and cementation can seal a reservoir-on-reservoir contact; fractures and later movement can make a sealing contact leak. The page does not model them.</li>
     </ul>
@@ -338,10 +355,12 @@
   </details>
 
   <footer>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=05" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic numbers; no survey, well or company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, senior petroleum geologist</span>
-    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
-    <span>CC BY 4.0</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
 

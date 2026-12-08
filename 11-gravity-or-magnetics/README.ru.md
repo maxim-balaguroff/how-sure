@@ -10,11 +10,11 @@
 
 **[Открыть страницу](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)** · [скачать файл](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/gravity-or-magnetics.html) (один HTML-файл, работает без интернета в любом браузере) · одна страница для печати: [RU](gravity-or-magnetics-one-page.ru.pdf) · [EN](gravity-or-magnetics-one-page.pdf)
 
-Стадия: предложенная программа (proposed programme). Страница планирует; о проведённых съёмках она не сообщает.
+Стадия: предложенная программа (proposed programme).
 
 Страница на английском, как и остальные инструменты how-sure.
 
-[![Страница на выдуманном примере: силл мощностью 150 м, кровля на глубине 1 500 м, гравика с земли, магнитка с UAV](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)
+[![Страница на встроенном примере: силл мощностью 150 м, кровля на глубине 1 500 м, гравика с земли, магнитка с UAV](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html)
 
 ## Что она отвечает
 
@@ -24,9 +24,9 @@
 
 Магнитка одна, с расстоянием между маршрутами, высотой датчика и двумя телами рядом, это [инструмент 02](../02-magnetic-survey-check/README.ru.md).
 
-## Пример (выдуманный)
+## Встроенный пример
 
-Долеритовый силл в карбонатно-соляной толще над терригенным разрезом; это другой выдуманный силл, не тот, что в инструменте 12, где он лежит в терригенном разрезе. Кровля на глубине 1 500 м по сейсмике (±40 м), мощность 150 м, ширина поперёк профиля 6 км. Избыточная плотность 0,25 г/см³, избыточная магнитная восприимчивость 0,02 ед. СИ, поле Земли 58 000 нТл. Гравика с земли, магнитка с UAV на высоте 30 м. Одна скважина через силл даёт плотность (±10 %) и восприимчивость (±20 %).
+Долеритовый силл в карбонатно-соляной толще над терригенным разрезом; это другой силл, не тот, что в инструменте 12, где он лежит в терригенном разрезе. Кровля на глубине 1 500 м по сейсмике (±40 м), мощность 150 м, ширина поперёк профиля 6 км. Избыточная плотность 0,25 г/см³, избыточная магнитная восприимчивость 0,02 ед. СИ, поле Земли 58 000 нТл. Гравика с земли, магнитка с UAV на высоте 30 м. Одна скважина через силл даёт плотность (±10 %) и восприимчивость (±20 %).
 
 - **Гравика:** 1,09 мГал над серединой силла. На земле это в 36 раз больше шума 0,03 мГал: видно уверенно. С самолёта при разрешении 2,5 км 1,03 мГал против 0,5 мГал: на грани. С небольшого UAV 1,08 мГал против 2 мГал: тонет в шуме.
 - **Магнитка:** 14,4 нТл с UAV, в 29 раз больше шума 0,5 нТл: уверенно с любого носителя.
@@ -85,12 +85,16 @@
 | [`physics_ref.py`](physics_ref.py) | Независимые суммы для проверок (Python, numpy) |
 | `screenshot-page.png` | Страница на своём примере |
 
-Проверка основана на моём опыте комплексирования данных потенциальных полей и полевых данных в региональных проектах в Арктике и Восточной Сибири. Съёмка с UAV — один из возможных следующих шагов; она предложена, но не выполнялась.
+Проверка основана на моём опыте комплексирования данных потенциальных полей и полевых данных в региональных проектах в Арктике и Восточной Сибири. Съёмка с UAV — один из возможных следующих шагов.
 
 Связанная работа: Balagurov et al., 2026, [Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)](https://doi.org/10.1007/978-981-95-9869-4_83), Proceedings of IFEDC 2025, Springer. В ней сейсмика объединена с картами гравитационных и магнитных аномалий в разрезе с солью и магматическими интрузиями, а рассеяние на интрузиях названо остаточной неопределённостью. Пример здесь синтетический и взят не из этой статьи.
 
 Литература: Blakely, R. J. (1995). *Potential Theory in Gravity and Magnetic Applications*. Cambridge University Press. Seigel, H. O. (1995). *A Guide to High Precision Land Gravimeter Surveys*. Scintrex. Sander Geophysics. AIRGrav airborne gravity, [sgl.com/gravity.html](https://www.sgl.com/gravity.html). Vyazmin, V. S., Golovan, A. A. (2023). Strapdown airborne gravimetry based on aircrafts and UAVs: postprocessing algorithms and new results. *IAG Symposia* 156. [doi:10.1007/1345_2023_219](https://doi.org/10.1007/1345_2023_219). Dale, B., Becker, D., Enzlberger Jensen, T., Forsberg, R. (2026). DroneSOM—Towards a Drone-Based Gravity Observation System. *IAG Symposia* 158 (GGHS 2024), открытый доступ. [doi:10.1007/1345_2025_303](https://doi.org/10.1007/1345_2025_303). Zheng, Li, Xing, Zhang (2021). Unmanned aerial vehicles for magnetic surveys: a review on platform selection and interference suppression. *Drones*, 5(3), 93, открытый доступ. [mdpi.com/2504-446X/5/3/93](https://www.mdpi.com/2504-446X/5/3/93). Tuck, L. E., Samson, C., Laliberté, J., Cunningham, M. (2021). Magnetic interference mapping of four types of unmanned aircraft systems intended for aeromagnetic surveying. *Geoscientific Instrumentation, Methods and Data Systems*, 10, 101–112. [doi:10.5194/gi-10-101-2021](https://doi.org/10.5194/gi-10-101-2021). Ali, M. Y., Fairhead, Green, Noufal (2017). Basement structure of the United Arab Emirates derived from an analysis of regional gravity and aeromagnetic database. *Tectonophysics*, 712–713, 503–522. [doi:10.1016/j.tecto.2017.06.006](https://doi.org/10.1016/j.tecto.2017.06.006). Geng, Ali, Fairhead, Bouzidi, Barkat (2020). Morphology of the basement and Hormuz salt distribution in offshore Abu Dhabi from constrained 3-D inversion of gravity and magnetic data. *Tectonophysics*, 791, 228563. [doi:10.1016/j.tecto.2020.228563](https://doi.org/10.1016/j.tecto.2020.228563). Dosari and Ion (2023). Basement architecture within coastal area of the Red Sea, Saudi Arabia. *Search and Discovery* 91204. Stewart, Hofmann, Kharouf (2015). Structural evolution of the Rub' Al-Khali Basin, Saudi Arabia. ICE 2015, *Search and Discovery* 90217.
 
+Пришлите результат без конфиденциальных и клиентских данных. Если короткий отзыв будет полезен, отвечу одной страницей: что результат показывает, чего не показывает и какие данные его изменят. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=11)
+
+Пример: синтетические числа; данных съёмок нет.
+
 Сделано с помощью ИИ; геология и проверки мои.
 
-Лицензия: [CC BY 4.0](../LICENSE). Максим Балагуров, старший геолог-нефтяник · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Лицензия: [CC BY 4.0](../LICENSE). Максим Балагуров, старший геолог-нефтяник · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

@@ -8,11 +8,11 @@ For geologists who map structures under sills of trap provinces in sedimentary b
 
 Why it matters in petroleum work: seismic waves cross a fast sill sooner than the rock around it, so everything below arrives early and looks higher. A depth map made with a velocity model that does not hold the sill shows a high that may be partly or wholly the sill. Drilling a high that is half velocity costs a well.
 
-**[Open the page](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/is-the-high-real.html) (one HTML file, works offline in any browser) · one page to print: [EN](is-the-high-real-one-page.pdf) · [RU](is-the-high-real-one-page.ru.pdf)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/is-the-high-real.html) (one HTML file, works offline in any browser) · one page to print: [EN](is-the-high-real-one-page.pdf) · [RU](is-the-high-real-one-page.ru.pdf) · [Watch 40 seconds →](https://balaguroff.com/collaboration#k2)
 
-Stage: proposed check. The example is made up and reports no project.
+Stage: proposed check.
 
-[![The page on its made-up example: a sill 150 m thick at 5,200 m/s in a clastic section, an 80 m high at 2,500 m](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)
+[![The page on its built-in example: a sill 150 m thick at 5,200 m/s in a clastic section, an 80 m high at 2,500 m](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)
 
 ## What it tells you
 
@@ -23,9 +23,9 @@ Stage: proposed check. The example is made up and reports no project.
 
 Whether gravity or magnetics can constrain the sill, its thickness and its edges is [tool 11](../11-gravity-or-magnetics/).
 
-## The example (made up)
+## The built-in example
 
-A dolerite sill, top 1,500 m, 150 m thick, 5,200 m/s, in a clastic section at 3,000 m/s. It is a different made-up sill from the one in tool 11, which lies in carbonates and salt; only the top and the thickness are the same. A high 80 m in relief on the depth map at 2,500 m, mapped without the sill in the velocity model. The sill velocity is known to lie between 4,500 and 6,000 m/s; a well would narrow it to about ±300 m/s (my estimate; see the sources below).
+A dolerite sill, top 1,500 m, 150 m thick, 5,200 m/s, in a clastic section at 3,000 m/s. It is a different sill from the one in tool 11, which lies in carbonates and salt; only the top and the thickness are the same. A high 80 m in relief on the depth map at 2,500 m, mapped without the sill in the velocity model. The sill velocity is known to lie between 4,500 and 6,000 m/s; a well would narrow it to about ±300 m/s (my estimate; see the sources below).
 
 - **Pull-up:** 42.3 ms of two-way time; converted with the host velocity, 63.5 m at the target, 2.5 % of its depth.
 - **Share of the high:** 79 %. Most of the high could be the sill.
@@ -104,6 +104,10 @@ Related work: my paper Integrated Geophysical Interpretation for Geological Mode
 
 References: Magee, C., Hoggett, M., Jackson, C. A.-L., Jones, S. M. (2019). Burial-related compaction modifies intrusion-induced forced folds: implications for reconciling roof uplift mechanisms using seismic reflection data. *Frontiers in Earth Science*, 7:37. [doi:10.3389/feart.2019.00037](https://doi.org/10.3389/feart.2019.00037). Smallwood, J. R., Maresh, J. (2002), as cited by Magee et al. (2019). Svensen, H. H. et al. (2018). Sills and gas generation in the Siberian Traps. *Phil. Trans. R. Soc. A*, 376, 20170080. [doi:10.1098/rsta.2017.0080](https://doi.org/10.1098/rsta.2017.0080). University of British Columbia, EOSC 350. Seismic velocities and materials, [eoas.ubc.ca/courses/eosc350](https://www.eoas.ubc.ca/courses/eosc350/content/foundations/properties/velocity.htm). US EPA. Logging techniques and tools: acoustic logging, Table 1, [epa.gov](https://www.epa.gov/environmental-geophysics/logging-techniques-and-tools-acoustic-logging). Mougenot, D., Al-Shakhis, A. A. (1999). Depth imaging sub-salt structures: a case study in the Midyan Peninsula (Red Sea). *GeoArabia*, 4(4), 445–464. [doi:10.2113/geoarabia0404445](https://doi.org/10.2113/geoarabia0404445). Colombo, D. et al. (2010). The role of non-seismic methods in near-surface solutions: applications of seismic-gravity joint inversion and redatuming in South Rub Al-Khali, Saudi Arabia. GEO 2010, *Search and Discovery* 90105. Colombo, D., Rovetta, D., Sandoval Curiel, E. (2014). Near-surface velocity characterization through 3D joint inversion of seismic travel-times and gravity data. GEO 2014, *Search and Discovery* 90188.
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=12)
+
+Example: synthetic numbers; no project data.
+
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

@@ -1,10 +1,21 @@
 <!doctype html>
+<!-- how-sure 01 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/01 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Prediction vs. result</title>
 <meta name="description" content="A post-drill look-back for well predictions: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Did the prediction hold?">
+<meta property="og:description" content="A post-drill look-back for well predictions: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
+<meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html">
+<meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/cover.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     color-scheme: light;
@@ -129,6 +140,7 @@
   #checks td.st.ok { color: var(--ok); }
   #checks td.st.no { color: var(--bad); }
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .nw { white-space: nowrap; }
@@ -147,6 +159,18 @@
   }
   @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .stat .n { font-size: 19px; } }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 
 <style>
@@ -180,15 +204,17 @@
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 01 · post-drill look-back · v1.7</p>
+  <p class="kicker">how-sure · tool 01 · post-drill look-back · v1.8</p>
   <h1>Prediction vs. result</h1>
   <p class="lead">A well recommendation is a prediction. After drilling, I go back and check it against what the bit found. A hit can be right for the wrong reason, and misses often share a cause.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. This page does the same check as the workbook, with the same formulas: one row per target, filled in before drilling and again after. For geologists who recommend wells and the managers who sign them off. <span class="flag">MADE-UP EXAMPLE</span> Ten targets in six made-up wells, carbonate and clastic; no company data.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. This page does the same check as the workbook, with the same formulas: one row per target, filled in before drilling and again after. For geologists who recommend wells and the managers who sign them off. Built-in example: ten targets in six wells, carbonate and clastic.</p>
 
   <div id="errs" class="errs" hidden></div>
 
-  <section class="finds" aria-label="Three findings on the made-up example">
+  <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find wide" id="find-a">
       <h2><span class="fl">A</span>Bias by group</h2>
       <p class="ft" id="fa-text"></p>
@@ -294,16 +320,18 @@
 
   <details id="checks-box">
     <summary>Checks: <span id="checks-sum"></span></summary>
-    <p class="hint">The 32 lines of the workbook's Test sheet, with the same hand-worked answers and the same rule (numbers within 0.0005, text must match). They run in your browser each time the page opens, on the made-up example, whatever is in the form. The <a href="prediction-vs-result.xlsx">workbook</a> reads ALL 32 PASS on the same example.</p>
+    <p class="hint">The 32 lines of the workbook's Test sheet, with the same hand-worked answers and the same rule (numbers within 0.0005, text must match). They run in your browser each time the page opens, on the built-in example, whatever is in the form. The <a href="prediction-vs-result.xlsx">workbook</a> reads ALL 32 PASS on the same example.</p>
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
   <p class="hint" style="margin-top:18px"><a href="prediction-vs-result.xlsx">Download the workbook (.xlsx)</a> · <a href="prediction-vs-result-one-page.pdf">One page, PDF</a> · <a href="prediction-vs-result-one-page.ru.pdf">Одна страница по-русски, PDF</a></p>
 
   <footer>
-    <span>All numbers are made up; no company data.</span>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=01" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic numbers; no company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>CC BY 4.0 · Maxim Balagurov, senior petroleum geologist</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -591,16 +619,17 @@ function renderChecks() {
 }
 // CSV, on the device only
 const CSVCOLS = COLS.map(c => c[0]).concat(TCOLS.map(c => c[0]));
-function toCsv() {
+const SRCLINE = "# how-sure 01 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/01";
+  function toCsv() {
   const q = v => { const s = v == null ? "" : String(v); return /[",\n;]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s; };
-  return [CSVCOLS.join(",")].concat(rows.map(r => CSVCOLS.map(k => q(r[k])).join(","))).join("\n") + "\n";
+  return [CSVCOLS.join(",")].concat(rows.map(r => CSVCOLS.map(k => q(r[k])).join(","))).join("\n") + "\n" + SRCLINE + "\n";
 }
 function parseCsv(txt) {
   const out = []; let row = [], f = "", inq = false;
   for (let i = 0; i < txt.length; i++) { const ch = txt[i];
     if (inq) { if (ch === "\"") { if (txt[i + 1] === "\"") { f += "\""; i++; } else inq = false; } else f += ch; }
-    else if (ch === "\"") inq = true; else if (ch === ",") { row.push(f); f = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x !== "")) out.push(row); row = []; } else f += ch; }
-  if (f !== "" || row.length) { row.push(f); if (row.some(x => x !== "")) out.push(row); }
+    else if (ch === "\"") inq = true; else if (ch === ",") { row.push(f); f = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x !== "") && !/^#/.test(row[0])) out.push(row); row = []; } else f += ch; }
+  if (f !== "" || row.length) { row.push(f); if (row.some(x => x !== "") && !/^#/.test(row[0])) out.push(row); }
   const head = out.shift() || []; const NUMK = COLS.filter(c => c[2] === "num").map(c => c[0]);
   return out.slice(0, MAXROWS).map(cells => { const r = blankRow(); head.forEach((h, j) => { const k = h.trim(); if (CSVCOLS.indexOf(k) < 0) return; const v = cells[j] == null ? "" : cells[j]; r[k] = NUMK.indexOf(k) >= 0 ? (v.trim() !== "" && isFinite(Number(v)) ? Number(v) : "") : v; }); return r; });
 }
