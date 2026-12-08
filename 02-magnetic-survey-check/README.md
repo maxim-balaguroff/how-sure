@@ -8,9 +8,9 @@ For geologists who ask for a magnetic survey and then have to live with what it 
 
 Why it matters in petroleum work: where igneous intrusions cut a sedimentary basin, dolerite sills and dykes blur the seismic image, can break up reservoirs and seals, and cause trouble while drilling. Magnetic data map them cheaply, before the wells are placed.
 
-**[Open the page](https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/magnetic-survey-check.html) (one HTML file, works offline in any browser)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/magnetic-survey-check.html) (one HTML file, works offline in any browser) · [Watch 40 seconds →](https://balaguroff.com/collaboration#k3)
 
-[![The page on its made-up example: a dyke 20 m wide, its top 300 m below ground, seen from 80 m](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html)
+[![The page on its built-in example: a dyke 20 m wide, its top 300 m below ground, seen from 80 m](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html)
 
 ## What it tells you
 
@@ -19,9 +19,9 @@ Why it matters in petroleum work: where igneous intrusions cut a sedimentary bas
 - **Line spacing.** For a short body such as a plug: how much of its peak the nearest line still sees when the body falls midway between lines, and the widest spacing that keeps 70 %. For a dyke or a sill edge: lines within about 45° of perpendicular to strike cross it on every line, so the spacing decides how well the map follows it, not whether it is seen.
 - **The same body at other heights.** A table for typical ground, low-clearance UAV, helicopter and fixed-wing heights, so the trade-off is on one screen.
 
-The geological brief for the survey operator, filled in on this same made-up dyke, is [brief 09](../09-uav-survey-brief/).
+The geological brief for the survey operator, filled in on this same example dyke, is [brief 09](../09-uav-survey-brief/).
 
-## The example (made up)
+## The built-in example
 
 A dolerite dyke 20 m wide, its top 300 m below ground, susceptibility contrast 0.02 SI, Earth's field 55,000 nT, noise 0.5 nT, sensor 80 m above ground. A second dyke runs 300 m away.
 
@@ -68,6 +68,10 @@ Change the code and break a formula, and a row turns FAIL.
 
 References: Blakely, R. J. (1995). *Potential Theory in Gravity and Magnetic Applications*. Cambridge University Press. Reid, A. B. (1980). Aeromagnetic survey design. *Geophysics*, 45(5), 973–976. [doi:10.1190/1.1441102](https://doi.org/10.1190/1.1441102). Saltus, R. W. (2026). Evaluation of aliasing in aeromagnetic surveys: update to Reid 1980 analysis. *Earth and Space Science*. [doi:10.1029/2025EA004336](https://doi.org/10.1029/2025EA004336)
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=02)
+
+Example: synthetic numbers; no survey data.
+
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
