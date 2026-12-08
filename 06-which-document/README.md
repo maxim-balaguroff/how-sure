@@ -4,17 +4,17 @@ English · [Русский](README.ru.md)
 
 **Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice. The accepted values export as CSV, a GeoPackage layer and a map of each column to its OSDU or WITSML field where one exists.**
 
-Before historical wells go into a project database, the same value has to be read from several documents: the well file, the drilling report, a summary table compiled years later. They disagree, and most of the disagreements have a plain cause: another coordinate system, depths from ground level, feet, a magnetic survey, tops written as elevations. A few need a decision. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. Scripts do the cross-checking and AI agents handle narrow tasks; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents.
+Before historical wells go into a project database, the same value has to be read from several documents: the well file, the drilling report, a summary table compiled years later. They disagree, and most of the disagreements have a plain cause: another coordinate system, depths from ground level, feet, a magnetic survey, tops written as elevations. A few need a decision. This page shows the logic of the check on a built-in set of documents.
 
 It does not read scans and runs no agents or language models: the values are typed in.
 
-**[Open the page](https://maxim-balaguroff.github.io/how-sure/06-which-document/which-document.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/which-document.html) (one HTML file, works offline) · one page to print: [PDF](which-document-one-page.pdf)
+**[Open the page](https://maxim-balaguroff.github.io/how-sure/06-which-document/which-document.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/which-document.html) (one HTML file, works offline) · one page to print: [PDF](which-document-one-page.pdf) · [Watch 40 seconds →](https://balaguroff.com/collaboration#k4)
 
-[![The three findings on the made-up set: a table of wells by fields with the discrepancies marked, the discrepancies by type, and the 18 documents as a check of each one alone sees them](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/06-which-document/which-document.html)
+[![The three findings on the built-in set: a table of wells by fields with the discrepancies marked, the discrepancies by type, and the 18 documents as a check of each one alone sees them](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/06-which-document/which-document.html)
 
 ## Three findings
 
-**A. How many values disagree, and why.** In the made-up set 64 values differ between the documents of the six wells. They come from 17 discrepancies of 12 types. The errors were planted, so the answer is known: the page finds 17 of 17, with no false ones. Five smaller differences, such as 14 862.0 against 14 862.4, are inside the tolerance and are left alone.
+**A. How many values disagree, and why.** In the built-in set 64 values differ between the documents of the six wells. They come from 17 discrepancies of 12 types. The errors were planted, so the answer is known: the page finds 17 of 17, with no false ones. Five smaller differences, such as 14 862.0 against 14 862.4, are inside the tolerance and are left alone.
 
 **B. A rule names the cause of most; the rest need a choice.** For 11 of the 17 the cause is systematic: two coordinate systems, one swap of X and Y, one easting with the zone number in front, two sets of depths from ground level, one set of depths in feet, two magnetic surveys, one survey written 180° off and one set of tops written as elevations. Convert them and the documents agree; a geologist signs the conversion off. Six need a choice: two typing errors to confirm against the original page, two versions of a pick to choose between, one core interval below TD (either the core depth or the TD is wrong), and one survey that parts from the others below 1200 m, which may be a second bore under the same number or a re-survey of the same hole; its drilling report gives the KB of the rig that drilled it, 1.7 m lower than the first.
 
@@ -41,18 +41,18 @@ It does not read scans and runs no agents or language models: the values are typ
 
 A rule on depths or azimuths holds when at least 80 % of the values compared fit it, and three or more are compared.
 
-The last two types are not in the made-up set; the page's checks test them on small wells built for one type each. Two more outcomes go to the geologist without a rule: coordinate systems that differ with no transformation given, and a difference that no rule fits.
+The last two types are not in the built-in set; the page's checks test them on small wells built for one type each. Two more outcomes go to the geologist without a rule: coordinate systems that differ with no transformation given, and a difference that no rule fits.
 
 ## Using it
 
-1. Open the page and read the three findings on the made-up set, then the register of the six wells below: each discrepancy with the values of the three documents, the type, what to check, and a field for the decision. The register downloads as CSV, one line per value; the accepted values download as a ZIP (see below).
+1. Open the page and read the three findings on the built-in set, then the register of the six wells below: each discrepancy with the values of the three documents, the type, what to check, and a field for the decision. The register downloads as CSV, one line per value; the accepted values download as a ZIP (see below).
 2. Look at the checks at the bottom: **ALL 130 PASS**, against answers worked out by hand, the list of planted errors, and an independent calculation ([`sverka_ref.py`](sverka_ref.py)) that finds the discrepancies and works out the accepted values with its own code.
 3. Then enter one well of your own under "Try your own well": two or three documents, with the tolerances, the declination and the transformation between your coordinate systems.
 4. Or paste a table of many wells under "Many wells at once", one line per document, or open it as a CSV file. The page reads it in the browser, matches well names written differently (W-04, w04, W 4) or with Cyrillic and Latin letters that look alike (С-12 and C-12), and gives a summary per well and one register for all of them. "Put the example wells here" shows the format; a `uwi` column, if there is one, goes into the export of accepted values.
 
 Survey stations are lined up by depth, not by their order in the list: where a document has no station at a depth, its value is interpolated between its own stations, and a sidetrack survey that starts at its tie-in is compared from there down. Where two documents agree, they set the reference. Where none agree, as with two documents that differ, the reference is the document first in the order of priority: the one you give, or else a drilling report, then the well file, then a summary table. Where the record is the one that differs (a typing error, a pick, a core or a difference no rule fits), the hint says so: a summary table copied from the well file repeats its errors and can outvote the original.
 
-The three limits that matter most: the numbers are made up; values are typed in, nothing is read from scans; and the page shows the difference and its likely cause, but which value is right is decided against the original pages. One more, for the export: if a total correction to grid north is entered instead of the declination, the azimuths corrected by it are to the grid, and `AZI_REF` still says `TrueNorth`; correct the label by hand before loading. The page lists the rest.
+The two limits that matter most: values are typed in, nothing is read from scans; and the page shows the difference and its likely cause, but which value is right is decided against the original pages. One more, for the export: if a total correction to grid north is entered instead of the declination, the azimuths corrected by it are to the grid, and `AZI_REF` still says `TrueNorth`; correct the label by hand before loading. The page lists the rest.
 
 ## Accepted values for a database or a GIS
 
@@ -64,11 +64,11 @@ Each register has a second button, "Accepted values, ZIP". It gives what goes ne
 
 The value of each field is the one the check accepts: the value two documents agree on, preferably from a document that needed no conversion, then the first in the order of priority among them; where no two agree, the document first in the order of priority. The trajectory is one document's whole survey, even at a station where the others outvote it; its status says so. A second bore gives no value where another document has one, and a top written as an elevation is never taken. Every row has a status: agreed, one document, converted (a rule names the cause), needs a choice, or tie point for the trajectory row at MD 0. It stays pending until each discrepancy on it has a decision in the register; a conversion is signed off by a decision too. A typed decision clears the mark and does not change the value: where it keeps another document's value, the value is changed by hand. A top waits while the KB or a survey station it is worked out from waits. In the example, 44 rows are pending and none decided. A survey that may be a second bore is left out of the export; once the geologist decides, add it by hand as its own bore or as a re-survey.
 
-All wellheads go into one system, the one most wells use; a wellhead with no transformation to it keeps its own values, says so, and has no point in the GeoPackage. Coordinates are named by meaning, `NORTHING_M` and `EASTING_M` (the page's X and Y), so that a GIS takes `EASTING_M` as its x. A system written as `EPSG:code`, or with "(EPSG:code)" in its name, or given a code in the form, gets that code. One projection has two codes when the zone number is written in front of the easting or left out: 28408 and 2498 for Pulkovo 1942 / Gauss-Kruger zone 8, 4647 and 25832 for ETRS89 / UTM zone 32N; for these four codes the file says when the easting and the code disagree. The codes and their definitions were checked on epsg.io (EPSG Dataset 13.102); the GeoPackage carries the definition of the codes the page knows. The WKT text of the five projected definitions and their TOWGS84 numbers are as epsg.io writes them, not the EPSG Dataset verbatim. The EPSG Dataset is owned by IOGP (International Association of Oil & Gas Producers); [terms of use](https://epsg.org/terms-of-use.html). The CC BY 4.0 licence below does not cover them. The made-up systems of the example have no code.
+All wellheads go into one system, the one most wells use; a wellhead with no transformation to it keeps its own values, says so, and has no point in the GeoPackage. Coordinates are named by meaning, `NORTHING_M` and `EASTING_M` (the page's X and Y), so that a GIS takes `EASTING_M` as its x. A system written as `EPSG:code`, or with "(EPSG:code)" in its name, or given a code in the form, gets that code. One projection has two codes when the zone number is written in front of the easting or left out: 28408 and 2498 for Pulkovo 1942 / Gauss-Kruger zone 8, 4647 and 25832 for ETRS89 / UTM zone 32N; for these four codes the file says when the easting and the code disagree. The codes and their definitions were checked on epsg.io (EPSG Dataset 13.102); the GeoPackage carries the definition of the codes the page knows. The WKT text of the five projected definitions and their TOWGS84 numbers are as epsg.io writes them, not the EPSG Dataset verbatim. The EPSG Dataset is owned by IOGP (International Association of Oil & Gas Producers); [terms of use](https://epsg.org/terms-of-use.html). The CC BY 4.0 licence below does not cover them. The example's own coordinate systems have no code.
 
-What was checked, on the made-up example and on a table of open data from the Sodir FactPages (three bores of one well and the hole they share, ED50 / UTM zone 31N, EPSG 23031):
+What was checked, on the built-in example and on a table of open data from the Sodir FactPages (three bores of one well and the hole they share, ED50 / UTM zone 31N, EPSG 23031):
 
-- the page compares the export of the made-up example with `sverka_ref.py`, value by value and status by status; the build script below does the same for both sets;
+- the page compares the export of the built-in example with `sverka_ref.py`, value by value and status by status; the build script below does the same for both sets;
 - a separate script of the build (not in this folder) reads back every file the page writes: the ZIP and its CRCs, each CSV against its `.csvt`, the same cells as the page held, and the GeoPackage against GeoPackage 1.3 (its three tables and their columns, the system rows, the point bytes) with SQLite's integrity check;
 - every OSDU property and code in `osdu-fields.csv` was read on 22 to 24 November 2026 in the schema files of the OSDU data-definitions repository, through its API, with the version; no record was loaded into an OSDU platform.
 
@@ -86,12 +86,16 @@ The sample GeoPackages were not opened in GDAL, QGIS or ArcGIS. The import steps
 | [`which-document.html`](which-document.html) | The page: one file, no internet needed, no data leaves the browser |
 | [`which-document-one-page.pdf`](which-document-one-page.pdf) · [`.ru.pdf`](which-document-one-page.ru.pdf) | One page to print and discuss, in English and Russian |
 | [`sverka_ref.py`](sverka_ref.py) | The independent check behind the page's checks (Python, numpy) |
-| [`example.json`](example.json) | The made-up set: six wells, three documents each |
+| [`example.json`](example.json) | The built-in set: six wells, three documents each |
 | [`answer_key.json`](answer_key.json) | The planted discrepancies, the answer the checks compare against |
 | [`example_clean.json`](example_clean.json) | The same set without the planted errors |
-| `screenshot-page.png` | The page on its made-up set |
+| `screenshot-page.png` | The page on its built-in set |
 | `cover.png` | The picture shown when the page is shared as a link |
+
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=06)
+
+Example: synthetic numbers; no data of real wells or fields.
 
 Built with AI assistance; the geology and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)

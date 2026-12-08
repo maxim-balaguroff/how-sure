@@ -1,8 +1,11 @@
 <!doctype html>
+<!-- how-sure 06 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/06 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maxim Balagurov">
+<script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Which document is right?</title>
 <meta name="description" content="Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.">
 <meta property="og:type" content="website">
@@ -165,6 +168,7 @@
   #checks td.st.ok { color: var(--ok); }
   #checks td.st.no { color: var(--bad); }
   #checks td.src { text-align: left; color: var(--ink-2); font-size: 13px; }
+  footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
   .nw { white-space: nowrap; }
@@ -192,20 +196,34 @@
   }
   @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .fld, .sub { grid-template-columns: 92px minmax(0, 1fr); } .sets { grid-template-columns: 1fr; } }
+
+  /* how-sure-theme: style passport palette, dark by default (v1.8) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #0b0b0b; --card: #111111; --ink: #ffffff; --ink-2: #cfcfcf; --muted: #9a9a9a;
+    --rule: #2a2a2a; --grid: #1b1b1b; --axis: #5f5f5f; --accent: rgb(30,168,190); --accent-soft: #063840; --focus: rgb(30,168,190);
+  }
+  @media (max-width: 700px) { .kicker { padding-right: 62px; } }
+  .theme-btn { position: fixed; top: 10px; right: 10px; z-index: 60; font: 12px/1 system-ui, sans-serif; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
+  .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
+  @media print { .theme-btn { display: none; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
+<script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.7</p>
+  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.8</p>
   <h1>Which document is right?</h1>
   <p class="lead">Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.</p>
   <details class="who"><summary>What this page is, and who made it</summary>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. On a pilot on a producing-field project I work with historical well data: wellhead coordinates, deviation surveys, picks, core and well files. There, by my own estimate, preparing the historical well data was about 1.5 to 2 times faster than by hand. Scripts do the cross-checking and AI agents handle narrow tasks; the decision on which document is right stays with the geologist. This page shows the logic of that check on made-up documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
+  <p class="why">Maxim Balagurov, senior petroleum geologist. This page shows the logic of the check on a built-in set of documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
   </details>
 
-  <div class="chips" id="chips" aria-label="The made-up set in three numbers"></div>
+  <div class="chips" id="chips" aria-label="The built-in set in three numbers"></div>
 
-  <section class="finds" aria-label="Three findings on the made-up set">
+  <section class="finds" aria-label="Three findings on the built-in set">
     <article class="find wide" id="find-a">
       <h2><span class="fl">A</span>How many values disagree, and why</h2>
       <p class="ft" id="fa-text"></p>
@@ -285,7 +303,7 @@
   </section>
 
   <h2 class="sec">Discrepancy register: the six example wells</h2>
-  <p class="exnote">Every discrepancy the page finds in the made-up set, with the values of the three documents, the type, a hint on what to check and a field for the geologist's decision. The CSV has one line per value: an id for each discrepancy, the value in each document, the value the rule gives, the status and the decision typed here. Decisions are kept in this browser only; nothing is sent anywhere.</p>
+  <p class="exnote">Every discrepancy the page finds in the built-in set, with the values of the three documents, the type, a hint on what to check and a field for the geologist's decision. The CSV has one line per value: an id for each discrepancy, the value in each document, the value the rule gives, the status and the decision typed here. Decisions are kept in this browser only; nothing is sent anywhere.</p>
   <p class="exnote"><b>Accepted values, ZIP:</b> what goes next into a database or a GIS. Wellheads, trajectory and tops as plain CSV with the unit in each column name (metres from the reference KB, measured depth, true north where the file says so; TVD, DX and DY by minimum curvature), a GeoPackage layer of the wellheads, the documents behind each value, and the OSDU or WITSML field of each column with a link to its schema. Every row says whether a decision is still pending on it; a decision typed in the register clears it. EPSG codes and system names: EPSG Dataset, owned by IOGP, <a href="https://epsg.org/terms-of-use.html">terms of use</a>; the WKT definitions of the five projected systems the page knows and their TOWGS84 numbers are as epsg.io writes them, not the EPSG Dataset verbatim, and CC BY 4.0 does not cover them. The GeoPackage writer was checked with SQLite against GeoPackage 1.3 on two sample exports, not opened in GDAL, QGIS or ArcGIS. The import windows of Petrel, Kingdom and DecisionSpace were not checked: their documentation is not open.</p>
   <div class="regtools"><span id="ex-sum"></span><button type="button" id="csv-ex">Download CSV</button><button type="button" id="zip-ex">Accepted values, ZIP</button></div>
   <div id="reg-ex"></div>
@@ -293,7 +311,7 @@
   <section class="card lim plain" aria-labelledby="lim-h">
     <h2 id="lim-h">Limits</h2>
     <ul>
-      <li><b>The numbers are made up.</b> No data of real wells or fields went into the example. The two coordinate systems, FLD-75 and REG-95, are made up too.</li>
+      <li>The two coordinate systems of the example, FLD-75 and REG-95, are synthetic and have no EPSG code.</li>
       <li><b>No scans, no text recognition, no agents or language models.</b> The values are typed in. The page shows the logic of the comparison and where the geologist's decision sits, not a system that reads documents.</li>
       <li><b>It does not decide for the geologist.</b> A typing error, another version of a pick, a core interval below TD and a survey that parts from the others are shown with a hint; which value is right is decided against the original pages.</li>
     </ul>
@@ -334,15 +352,17 @@
 
   <details id="checks-box">
     <summary>Checks: <span id="checks-sum"></span></summary>
-    <p class="hint">The checks run in your browser each time the page opens, on fixed cases, whatever is in the form. "By hand" answers come from arithmetic written out beside them and from small wells built for one type each. "Known answer" compares the page with the list of discrepancies planted in the made-up set. "Independent calculation" answers come from <a href="sverka_ref.py">sverka_ref.py</a>: separate code in Python that finds the discrepancies on its own and works out TVD by numerical integration, sharing no code with this page.</p>
+    <p class="hint">The checks run in your browser each time the page opens, on fixed cases, whatever is in the form. "By hand" answers come from arithmetic written out beside them and from small wells built for one type each. "Known answer" compares the page with the list of discrepancies planted in the built-in set. "Independent calculation" answers come from <a href="sverka_ref.py">sverka_ref.py</a>: separate code in Python that finds the discrepancies on its own and works out TVD by numerical integration, sharing no code with this page.</p>
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
   <footer>
+    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=06" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span>Nothing you enter leaves this page unless you send it yourself.</span>
+    <span>Example: synthetic numbers; no data of real wells or fields.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>Maxim Balagurov, senior petroleum geologist</span>
-    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a></span>
-    <span>CC BY 4.0</span>
+    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
 
@@ -1014,11 +1034,11 @@ function renderExample() {
   // chips
   const allFound = EXS.found === EXS.planted && EXS.false_ === 0;
   $("chips").innerHTML =
-    '<div class="chip ' + (allFound ? "c-ok" : "c-bad") + '"><b>' + EXS.found + " of " + EXS.planted + " found, " + EXS.false_ + " false</b><span>on a made-up set with planted errors: a test that the rules do what they say</span></div>" +
+    '<div class="chip ' + (allFound ? "c-ok" : "c-bad") + '"><b>' + EXS.found + " of " + EXS.planted + " found, " + EXS.false_ + " false</b><span>on a built-in set with planted errors: a test that the rules do what they say</span></div>" +
     '<div class="chip"><b>' + expl + " of " + G.length + " systematic</b><span>the cause is known: convert, then sign it off</span></div>" +
     '<div class="chip c-geo"><b>' + geo + " of " + G.length + " need a choice</b><span>the geologist decides which value, or which bore, is right</span></div>";
   // A
-  $("fa-text").textContent = vals + " values differ between the documents of the six wells. They come from " + G.length + " discrepancies of " + ntypes + " types. On this made-up set the answer is known, because the errors were planted: the page finds " + EXS.found + " of " + EXS.planted + ", with " + EXS.false_ + " false. " + EX.small + " smaller differences, such as 14 862.0 against 14 862.4, are inside the tolerance and are left alone.";
+  $("fa-text").textContent = vals + " values differ between the documents of the six wells. They come from " + G.length + " discrepancies of " + ntypes + " types. On this built-in set the answer is known, because the errors were planted: the page finds " + EXS.found + " of " + EXS.planted + ", with " + EXS.false_ + " false. " + EX.small + " smaller differences, such as 14 862.0 against 14 862.4, are inside the tolerance and are left alone.";
   drawMatrix(G);
   $("mx-cap").textContent = Object.keys(docsHit).length + " of " + nDocs + " documents carry at least one discrepancy. Only W-01 has two documents that agree on every value.";
   // B
@@ -1184,7 +1204,7 @@ function proposed(g, i, d) {
 }
 function csvOf(G, wells, tag, HZ) {
   const q = function (v) { v = String(v == null ? "" : v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const run = "which-document v1.7, " + new Date().toISOString().slice(0, 10);
+  const run = "which-document v1.8, " + new Date().toISOString().slice(0, 10);
   const lines = [["discrepancy id", "run", "well", "document that differs", "field", "unit", "D1", "D2", "D3", "value in that document", "value by the rule", "type", "class", "tolerances", "hint", "status", "decision", "decided by", "decided on"].join(",")];
   G.forEach(function (g) {
     const w = wells.filter(function (x) { return x.name === g.well; })[0], d = w.docs[g.doc];
@@ -1528,7 +1548,7 @@ function gpkgOf(X, stamp) {
   const T = [
     { name: "gpkg_spatial_ref_sys", sql: "CREATE TABLE gpkg_spatial_ref_sys (srs_name TEXT NOT NULL, srs_id INTEGER NOT NULL PRIMARY KEY, organization TEXT NOT NULL, organization_coordsys_id INTEGER NOT NULL, definition TEXT NOT NULL, description TEXT)", rows: srsRows, idx: [] },
     { name: "gpkg_contents", sql: "CREATE TABLE gpkg_contents (table_name TEXT NOT NULL PRIMARY KEY, data_type TEXT NOT NULL, identifier TEXT UNIQUE, description TEXT DEFAULT '', last_change DATETIME NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), min_x DOUBLE, min_y DOUBLE, max_x DOUBLE, max_y DOUBLE, srs_id INTEGER, CONSTRAINT fk_gc_r_srs_id FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id))",
-      rows: [{ id: 1, rec: record(["wellheads", "features", "wellheads", "Accepted wellheads from Which document is right?", stamp, has ? ext[0] : null, has ? ext[1] : null, has ? ext[2] : null, has ? ext[3] : null, { i: srs }]) }],
+      rows: [{ id: 1, rec: record(["wellheads", "features", "wellheads", "Accepted wellheads from Which document is right? Source: how-sure 06 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06", stamp, has ? ext[0] : null, has ? ext[1] : null, has ? ext[2] : null, has ? ext[3] : null, { i: srs }]) }],
       idx: [record(["wellheads", { i: 1 }]), record(["wellheads", { i: 1 }])] },
     { name: "gpkg_geometry_columns", sql: "CREATE TABLE gpkg_geometry_columns (table_name TEXT NOT NULL, column_name TEXT NOT NULL, geometry_type_name TEXT NOT NULL, srs_id INTEGER NOT NULL, z TINYINT NOT NULL, m TINYINT NOT NULL, CONSTRAINT pk_geom_cols PRIMARY KEY (table_name, column_name), CONSTRAINT uk_gc_table_name UNIQUE (table_name), CONSTRAINT fk_gc_tn FOREIGN KEY (table_name) REFERENCES gpkg_contents(table_name), CONSTRAINT fk_gc_srs FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys (srs_id))",
       rows: [{ id: 1, rec: record(["wellheads", "geom", "POINT", { i: srs }, { i: 0 }, { i: 0 }]) }],
@@ -1624,7 +1644,8 @@ function exportReadme(X, tag, stamp) {
   const pend = X.W.filter(function (x) { return x.head.pend.length || x.traj.some(function (t) { return t.S.pending; }) || x.tops.some(function (t) { return t.S.pending; }); }).length;
   return [
     "Which document is right? Accepted values, " + n + " well" + (n === 1 ? "" : "s"),
-    "which-document v1.7, " + stamp.slice(0, 10) + (tag === "ex" ? ", the made-up example" : ""),
+    "which-document v1.8, " + stamp.slice(0, 10) + (tag === "ex" ? ", the built-in example" : ""),
+    "Source: how-sure 06 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06",
     "",
     "What the check accepts: the value two documents agree on, preferably from a document that needed no conversion, then the first in the order of priority among them; where no two agree, the document first in the order of priority. The trajectory is one document's whole survey, even at a station where the others outvote it: read STATUS there. Values are in metres, depths are measured depths from the KB of the reference document (a top given only by a possible second bore: from that document's own KB), azimuths are to true north where AZI_REF is TrueNorth. A second bore gives no value where another document has one, and a top written as an elevation is never taken.",
     pend + " of " + n + " wells still " + (pend === 1 ? "has" : "have") + " a decision pending somewhere (PENDING = yes). Before loading: decide in the register of the page, then export again; load the wells that still wait into a separate folder for checking. PENDING = no on a row with a DECISION means a decision was typed, not that the value follows it: read DECISION on every such row first. A top that waits only because of its TVD (NOTE says so, DISCREPANCY empty) has a settled MD and can be loaded by MD, unless its SOURCE is a possible second bore (the NOTE of the wellhead names it): such a depth is from that document's own KB.",
@@ -1653,15 +1674,15 @@ function exportReadme(X, tag, stamp) {
     "",
     "Coordinates",
     "  The page's X is the northing and Y the easting, as in the documents. Here they are named by meaning, EASTING_M first: in a GIS, Petrel or Kingdom, X is EASTING_M and Y is NORTHING_M.",
-    "  The wellheads are in " + (X.OUT || "no named system") + (X.epsg != null ? (new RegExp("EPSG\\s*:\\s*" + X.epsg).test(X.OUT) ? "" : " (EPSG " + X.epsg + ")") : ": no EPSG code given" + (tag === "ex" ? " (the example's systems are made up)" : ", enter it in the form or write the system as EPSG:code")) + ", the system most wells use. A wellhead with no transformation to it, or with no system at all, keeps its values, says so in NOTE and has no point in the GeoPackage: load it apart. Where no well names a system, all points are written, in the undefined Cartesian system, with no NOTE.",
+    "  The wellheads are in " + (X.OUT || "no named system") + (X.epsg != null ? (new RegExp("EPSG\\s*:\\s*" + X.epsg).test(X.OUT) ? "" : " (EPSG " + X.epsg + ")") : ": no EPSG code given" + (tag === "ex" ? " (the example's systems are synthetic)" : ", enter it in the form or write the system as EPSG:code")) + ", the system most wells use. A wellhead with no transformation to it, or with no system at all, keeps its values, says so in NOTE and has no point in the GeoPackage: load it apart. Where no well names a system, all points are written, in the undefined Cartesian system, with no NOTE.",
     "  One projection has two EPSG codes when the zone number is written in front of the easting or left out: 28408 (false easting 8 500 000) and 2498 (500 000) for Pulkovo 1942 / Gauss-Kruger zone 8; 4647 and 25832 for ETRS89 / UTM zone 32N. For these four codes only, the NOTE column says when the easting and the code disagree.",
     "  " + (X.epsg != null && EPSG_WKT[X.epsg] ? "The GeoPackage carries the definition of EPSG " + X.epsg + " as epsg.io writes it: the WKT text and its TOWGS84 numbers come from epsg.io (EPSG Dataset 13.102), not verbatim from the EPSG Dataset. TOWGS84 is a general default, not a recommendation: for a transformation to WGS 84 choose the one for your area." : X.epsg != null ? "The page holds no definition of EPSG " + X.epsg + ": the GeoPackage names it by the code only, though GeoPackage 1.3 (clause 1.1.2.1.2) wants its definition; GDAL reads such a row by the code." : "Without a code the layer is in the undefined Cartesian system (-1), as GeoPackage 1.3 provides."),
     "  EPSG codes and system names: EPSG Dataset, owned by IOGP (International Association of Oil & Gas Producers); its terms of use: https://epsg.org/terms-of-use.html. The CC BY 4.0 licence of this tool does not cover them.",
     "",
     "Import (all CSV files: commas, one header line, a decimal point, UTF-8 without BOM, CRLF)",
-    "  QGIS: Layer > Add Layer > Add Delimited Text Layer; X field EASTING_M, Y field NORTHING_M; Geometry CRS: the EPSG code. The .csvt file gives the types. Or open wellheads.gpkg (not yet opened in QGIS by the author).",
+    "  QGIS: Layer > Add Layer > Add Delimited Text Layer; X field EASTING_M, Y field NORTHING_M; Geometry CRS: the EPSG code. The .csvt file gives the types. Or open wellheads.gpkg (checked by script, not in QGIS).",
     "  ArcGIS Pro: XY Table To Point; x_field EASTING_M, y_field NORTHING_M, coordinate_system: the EPSG code (without one the tool reads the values as WGS 84 degrees).",
-    X.epsg == null ? "  With no code" + (tag === "ex" ? ", as in the made-up example" : "") + ": in QGIS pick no CRS or a local one; in ArcGIS Pro give a projected system. Grid convergence is then unknown: the azimuths stay as AZI_REF says." : null,
+    X.epsg == null ? "  With no code" + (tag === "ex" ? ", as in the built-in example" : "") + ": in QGIS pick no CRS or a local one; in ArcGIS Pro give a projected system. Grid convergence is then unknown: the azimuths stay as AZI_REF says." : null,
     "  Petrel, Kingdom, DecisionSpace: not checked against the vendor's import window. Their import documentation is not open; map the columns by hand in the import window. What open sources say:",
     "    Petrel, through the OpenSpirit adapter 29.0.0 (TIBCO, KB0072575, support.tibco.com/s/article/WellBore-Azimuth-North-Reference): \"Can not handle azimuth north references other than true north and grid north\". " + (noSv ? "This set has no trajectory." : "Here AZI_REF is " + (allTrue ? "TrueNorth." : "TrueNorth or empty: an empty one has to be settled first.")),
     "    Petra 2024, a program related to Kingdom (S&P Global, onlinehelp.ihsmarkit.com, Import Generic ASCII): \"The UWI (or API number) field must be defined for every row of data.\" Every row here has a UWI; where no uwi was given it is the well name.",
