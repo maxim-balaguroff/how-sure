@@ -6,15 +6,13 @@ English · [Русский](README.ru.md)
 
 Such systems are easy to show and hard to check. An answer that carries a page looks equally convincing whether it came from that page or not. This tool turns "it seems to work" into a count a geologist can make in one day: how often the answer came from the right page, what the system does where the documents have no answer, and which kinds of question it gets wrong. It does no searching itself and names no product. It works with any system that gives an answer and the page it took it from.
 
-In AI products of this kind, I set the geological task and check the result. I design the workflow scenarios, the behaviour of the AI models and the graphics. I work closely with IT developers, some of them with oil-company experience.
-
-The page works on a made-up run: 30 questions about six made-up reports on two made-up wells. It opens on the verdict and three findings; the form to grade your own run is below them. The same calculation is in a spreadsheet.
+The page works on an example run: 30 questions about six reports on two wells. It opens on the verdict and three findings; the form to grade your own run is below them. The same calculation is in a spreadsheet.
 
 **[Open the page](https://maxim-balaguroff.github.io/how-sure/07-library-acceptance/library-acceptance.html)** · [download the file](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/library-acceptance.html) (one HTML file, works offline) · the spreadsheet: [Excel](https://github.com/maxim-balaguroff/how-sure/raw/main/07-library-acceptance/library-acceptance.xlsx) · one page: [PDF](library-acceptance-one-page.pdf)
 
-[![The verdict and the three findings on the made-up run: the right-page share with its range against the bar, the questions without an answer with the one made-up answer, and the misses by kind of question](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/07-library-acceptance/library-acceptance.html)
+[![The verdict and the three findings on the example run: the right-page share with its range against the bar, the questions without an answer with the one made-up answer, and the misses by kind of question](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/07-library-acceptance/library-acceptance.html)
 
-## The made-up run in one line
+## The example run in one line
 
 > 20 of 26 answerable questions answered from the right page; refused 3 of 4 questions that have no answer; made up 1.
 
@@ -43,7 +41,7 @@ All four settings can be changed on the page and in the spreadsheet; agree them 
 3. Plan your own run: about 40 questions of seven types, 30 with an answer and 10 without, written before the system sees them. The page lists how to spend the day.
 4. Enter the type and grade of each answer in the form, or paste them as CSV. Or work in the spreadsheet: the Test sheet reads **ALL 38 PASS** while the example is in place. No macros.
 
-The limits that matter most: the run is made up; the check says nothing about speed, access rights, security or text recognition on scans; and the share describes the system on this kind of question set, not on every question. The page lists the rest.
+The limits that matter most: the check says nothing about speed, access rights, security or text recognition on scans; and the share describes the system on this kind of question set, not on every question. The page lists the rest.
 
 ## Files
 
@@ -53,10 +51,14 @@ The limits that matter most: the run is made up; the check says nothing about sp
 | [`library-acceptance.xlsx`](library-acceptance.xlsx) | The same calculation as a spreadsheet: Questions, Scoring, Result, Test; no macros |
 | [`library-acceptance-one-page.pdf`](library-acceptance-one-page.pdf) | One page: how to accept a document search in one day, the example, the rule, the limits ([Russian](library-acceptance-one-page.ru.pdf)) |
 | [`acceptance_ref.py`](acceptance_ref.py) | The independent calculation behind the checks (Python, scipy) |
-| [`questions.json`](questions.json) | The made-up run: the library, the 30 questions, the answers and the grades, which the calculation reads |
+| [`questions.json`](questions.json) | The example run: the library, the 30 questions, the answers and the grades, which the calculation reads |
 | `screenshot-page.png` | The page on its example |
 | `cover.png` | The picture shown when the page is shared as a link |
 
+Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=07)
+
+Example: synthetic documents, wells and numbers; no project data.
+
 Built with AI assistance; the method and the checks are mine.
 
-Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Licence: [CC BY 4.0](../LICENSE). Maxim Balagurov, senior petroleum geologist · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
