@@ -8,11 +8,11 @@
 
 Зачем это в нефтяной геологии: сейсмическая волна проходит быстрый силл скорее, чем породу вокруг, поэтому всё, что ниже, приходит раньше и выглядит выше. Карта глубин, построенная по скоростной модели без силла, показывает поднятие, которое отчасти или целиком может быть силлом. Бурить поднятие, наполовину сделанное скоростью, значит потерять скважину.
 
-**[Открыть страницу](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)** · [скачать файл](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/is-the-high-real.html) (один HTML-файл, работает без интернета в любом браузере). Интерфейс страницы на английском. Одна страница для печати: [RU](is-the-high-real-one-page.ru.pdf) · [EN](is-the-high-real-one-page.pdf)
+**[Открыть страницу](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)** · [скачать файл](https://github.com/maxim-balaguroff/how-sure/releases/latest/download/is-the-high-real.html) (один HTML-файл, работает без интернета в любом браузере). Интерфейс страницы на английском. Одна страница для печати: [RU](is-the-high-real-one-page.ru.pdf) · [EN](is-the-high-real-one-page.pdf) · [Ролик на 40 секунд →](https://balaguroff.com/collaboration#k2)
 
-Стадия: предложенная проверка. Пример выдуман и не описывает ни один проект.
+Стадия: предложенная проверка.
 
-[![Страница на выдуманном примере: силл мощностью 150 м, 5200 м/с, в терригенном разрезе; поднятие 80 м на глубине 2500 м](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)
+[![Страница на встроенном примере: силл мощностью 150 м, 5200 м/с, в терригенном разрезе; поднятие 80 м на глубине 2500 м](screenshot-page.png)](https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html)
 
 ## Что она показывает
 
@@ -23,9 +23,9 @@
 
 Может ли гравика или магнитка ограничить силл, его мощность и края, разбирает [инструмент 11](../11-gravity-or-magnetics/).
 
-## Пример (выдуманный)
+## Встроенный пример
 
-Долеритовый силл: кровля 1500 м, мощность 150 м, скорость 5200 м/с, в терригенном разрезе со скоростью 3000 м/с. Это другой выдуманный силл, не тот, что в инструменте 11, где он лежит в карбонатах и соли; совпадают только кровля и мощность. На карте глубин поднятие амплитудой 80 м на глубине 2500 м, построенное без силла в скоростной модели. Скорость в силле лежит между 4500 и 6000 м/с; скважина сузила бы её примерно до ±300 м/с (моя оценка; см. источники ниже).
+Долеритовый силл: кровля 1500 м, мощность 150 м, скорость 5200 м/с, в терригенном разрезе со скоростью 3000 м/с. Это другой силл, не тот, что в инструменте 11, где он лежит в карбонатах и соли; совпадают только кровля и мощность. На карте глубин поднятие амплитудой 80 м на глубине 2500 м, построенное без силла в скоростной модели. Скорость в силле лежит между 4500 и 6000 м/с; скважина сузила бы её примерно до ±300 м/с (моя оценка; см. источники ниже).
 
 - **Подтягивание:** 42,3 мс двойного времени; по скорости вмещающей породы это 63,5 м у цели, 2,5 % её глубины.
 - **Доля поднятия:** 79 %. Большая часть поднятия может быть силлом.
@@ -104,6 +104,10 @@
 
 Литература: Magee, C., Hoggett, M., Jackson, C. A.-L., Jones, S. M. (2019). Burial-related compaction modifies intrusion-induced forced folds: implications for reconciling roof uplift mechanisms using seismic reflection data. *Frontiers in Earth Science*, 7:37. [doi:10.3389/feart.2019.00037](https://doi.org/10.3389/feart.2019.00037). Smallwood, J. R., Maresh, J. (2002), по цитате у Magee et al. (2019). Svensen, H. H. et al. (2018). Sills and gas generation in the Siberian Traps. *Phil. Trans. R. Soc. A*, 376, 20170080. [doi:10.1098/rsta.2017.0080](https://doi.org/10.1098/rsta.2017.0080). University of British Columbia, EOSC 350. Seismic velocities and materials, [eoas.ubc.ca/courses/eosc350](https://www.eoas.ubc.ca/courses/eosc350/content/foundations/properties/velocity.htm). US EPA. Logging techniques and tools: acoustic logging, Table 1, [epa.gov](https://www.epa.gov/environmental-geophysics/logging-techniques-and-tools-acoustic-logging). Mougenot, D., Al-Shakhis, A. A. (1999). Depth imaging sub-salt structures: a case study in the Midyan Peninsula (Red Sea). *GeoArabia*, 4(4), 445–464. [doi:10.2113/geoarabia0404445](https://doi.org/10.2113/geoarabia0404445). Colombo, D. et al. (2010). The role of non-seismic methods in near-surface solutions: applications of seismic-gravity joint inversion and redatuming in South Rub Al-Khali, Saudi Arabia. GEO 2010, *Search and Discovery* 90105. Colombo, D., Rovetta, D., Sandoval Curiel, E. (2014). Near-surface velocity characterization through 3D joint inversion of seismic travel-times and gravity data. GEO 2014, *Search and Discovery* 90188.
 
+Пришлите результат без конфиденциальных и клиентских данных. Если короткий отзыв будет полезен, отвечу одной страницей: что результат показывает, чего не показывает и какие данные его изменят. [balaguroff.com/contact](https://balaguroff.com/contact?topic=result&from=12)
+
+Пример: синтетические числа; данных проектов нет.
+
 Сделано с помощью ИИ; геология и проверки мои.
 
-Лицензия: [CC BY 4.0](../LICENSE). Максим Балагуров, старший геолог-нефтяник · v1.7 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
+Лицензия: [CC BY 4.0](../LICENSE). Максим Балагуров, старший геолог-нефтяник · v1.8 · DOI [10.5281/zenodo.24242389](https://doi.org/10.5281/zenodo.24242389)
