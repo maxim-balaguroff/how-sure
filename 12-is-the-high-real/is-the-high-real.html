@@ -466,7 +466,7 @@ let timer = 0;
 const later = () => { clearTimeout(timer); timer = setTimeout(render, 200); };
 document.querySelectorAll("#form input[type=number]").forEach(i => { i.setAttribute("inputmode", "decimal"); i.addEventListener("input", later); });
 $("vh").addEventListener("input", () => { const h = document.querySelector("input[name=host]:checked"); if (h && HOSTS[h.value].v !== parseFloat($("vh").value)) h.checked = false; });
-document.querySelectorAll("input[name=host]").forEach(i => i.addEventListener("change", () => { $("vh").value = HOSTS[i.value].v; render(); }));
+document.querySelectorAll("input[name=host]").forEach(i => i.addEventListener("change", () => { if (!i.checked) return; $("vh").value = HOSTS[i.value].v; render(); }));
 try { new IntersectionObserver(es => $("mini").classList.toggle("show", !es[0].isIntersecting)).observe($("verdict")); } catch (e) {}
 $("mini").addEventListener("click", () => $("verdict").scrollIntoView({ behavior: "smooth", block: "center" }));
 $("reset").addEventListener("click", () => { setModel(EXAMPLE); render(); });
