@@ -823,7 +823,7 @@ render(); runChecks();
   var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
   var h = /^#in=(.*)$/.exec(location.hash);
   if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
-    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); lastUnit = document.getElementById("unit").value; E.forEach(fire); note.textContent = "Inputs taken from the link."; }
     else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
   var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
   b.addEventListener("click", function () {
