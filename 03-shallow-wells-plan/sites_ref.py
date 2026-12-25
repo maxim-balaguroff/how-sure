@@ -26,9 +26,9 @@ So two such wells do not back each other up the way two wells on different horiz
 After drilling. A site is drilled once a unit is identified in its core, or the depth at which its anchor
 horizon was met is known (to the nearest metre: within 0.5 m). The draws that agree with what the cores
 showed are kept and the rest dropped: that narrows where the horizon can lie at the other sites that share
-its pick error. A drilled hole has delivered, and the unit identified in it is cored for sure; whether its
+its pick error. A drilled hole has delivered and the unit identified in it is cored for sure; whether its
 rock gives an age stays as entered. If no draw agrees, the horizon does not tie: its drilled sites count
-the unit identified only, and all its sites still to drill are held.
+the unit identified only and all its sites still to drill are held.
 
 Run: python sites_ref.py          prints the values the page checks against and writes ref_values.json
      python sites_ref.py 200000   a quicker look with fewer draws (ref_values.json is not written)
@@ -146,7 +146,7 @@ def draw_horizon(m, h, n, seed, facts):
 
 
 def tables(m, facts=None, n=None, reps=1):
-    """For every anchor horizon and every set T of its sites: the chance that no well of T cores unit k,
+    """For every anchor horizon and every set T of its sites: the chance that no well of T cores unit k
     and that no well of T dates the base of unit k. facts: site index -> (unit dated, horizon depth met)."""
     n = n or N_DRAWS
     facts = facts or {}
@@ -157,7 +157,7 @@ def tables(m, facts=None, n=None, reps=1):
         sites = [i for i, s in enumerate(m["sites"]) if s[1] == h]
         drilled = [i for i in sites if i in facts]
         subsets = [T for r in range(1, len(sites) + 1) for T in itertools.combinations(sites, r)]
-        # two counts side by side: the draws that agree with the cores (fit), and all draws with the drilled
+        # two counts side by side: the draws that agree with the cores (fit) and all draws with the drilled
         # sites counting their dated unit only (the tie broken); which one stands is known at the end
         acc = {mode: {T: (np.zeros(nu), np.zeros(nu)) for T in subsets} for mode in ("fit", "broken")}
         kept, own, csum, tsum = 0, {i: 0 for i in drilled}, {False: 0.0, True: 0.0}, {i: np.zeros(nu) for i in sites}
@@ -273,14 +273,18 @@ def cored(m, S):
     return sum(max(0, m["depth"] - m["sites"][i][3]) for i in S)
 
 
-def better(m, v, S, bv, bS):
-    """The page's rule: higher score; on a tie, more metres cored; on a tie again, the earlier set."""
+def better(m, v, S, bv, bS, near=None):
+    """The page's rule: higher score; on a tie, more metres cored; on a tie again, the earlier set.
+    near, if given, is the plan an input is varied from: on a tie the set that shares more sites with it comes first."""
     if bS is None or v > bv + 1e-9:
         return True
-    return abs(v - bv) <= 1e-9 and cored(m, S) > cored(m, bS) + 1e-9
+    if abs(v - bv) > 1e-9:
+        return False
+    a, b = (len(set(X) & set(near or ())) for X in (S, bS))
+    return a > b if a != b else cored(m, S) > cored(m, bS) + 1e-9
 
 
-def best_set(m, T, n, cand=None, base=()):
+def best_set(m, T, n, cand=None, base=(), near=None):
     """The best n sites out of cand (all sites if None), added to the wells in base."""
     cand = list(range(len(m["sites"]))) if cand is None else cand
     if n <= 0:
@@ -289,7 +293,7 @@ def best_set(m, T, n, cand=None, base=()):
     for S in itertools.combinations(cand, n):
         full = list(base) + list(S)
         v = value(m, T, full)
-        if better(m, v, full, bv, None if bS is None else list(base) + bS):
+        if better(m, v, full, bv, None if bS is None else list(base) + bS, near):
             bS, bv = list(S), v
     return bS, bv
 
@@ -350,7 +354,7 @@ def main():
             print("pair", names[a] + names[b], pairs[names[a] + names[b]], "| one by one:", alone_u, alone_b)
     hr = dict(m, sites=[s[:5] + [True] for s in m["sites"]])
     td = dict(m, sites=[s[:5] + [False] for s in m["sites"]])
-    vhr = best_set(hr, tables(hr, n=n), m["wells"])
+    vhr = best_set(hr, tables(hr, n=n), m["wells"], near=S)
     vtd = best_set(td, tables(td, n=n), m["wells"])
     print("all high-res", nm(vhr[0]), round(vhr[1], 4), "| all 2D", nm(vtd[0]), round(vtd[1], 4))
     # stand-in for each planned site: the site outside the plan that best keeps the score without it
@@ -365,12 +369,12 @@ def main():
                 bj, bS, bv = j, X, g
         standins.append([names[i], names[bj], round(bv, 4)])
     print("stand-ins", standins)
-    # the best set again with every hole delivering, with the 2D pick error halved and half as large again,
-    # and with no part of the pick error shared
+    # the best set again with every hole delivering, with the 2D pick error halved or half as large again,
+    # or with no part of the pick error shared
     var = {}
     for key, mv in (("okp100", dict(m, okp=100)), ("e2d_half", dict(m, e2d=m["e2d"] / 2)), ("e2d_x1.5", dict(m, e2d=m["e2d"] * 1.5)),
                     ("share0", dict(m, share=0))):
-        Sv, vv = best_set(mv, tables(mv, n=n), m["wells"])
+        Sv, vv = best_set(mv, tables(mv, n=n), m["wells"], near=S)
         var[key] = [nm(sorted(Sv)), round(vv, 4)]
     print("variants", var)
     # after drilling: made-up results of the first two wells, then the best wells to drill next
