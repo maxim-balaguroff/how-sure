@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Independent count behind the checks of the page "How much, and how sure?" (how-sure, tool 04).
+"""Independent count behind the checks of the page "How much is there and how sure?" (how-sure, tool 04).
 
 The page calculates with 50,000 evenly spread points in JavaScript. This file works the same cases another way:
 plain Monte Carlo with numpy, 4,000,000 independent draws per case, written from the definitions and
@@ -119,7 +119,7 @@ def ncdf(x):
 
 
 def breakeven(spec, seed, threshold=THRESHOLD, need=NEED):
-    """For each input: the value at which the chance of clearing the threshold equals the chance required,
+    """For each input: the value at which the chance of clearing the threshold equals the chance required
     and how often the input lies on the unfavourable side of that value. Independent inputs.
     Method: with the input held at x, volume = x-part * (the rest); the chance is the share of draws
     whose "rest" exceeds threshold / x-part, so the x-part needed is threshold / (the rest exceeded `need` % of the time)."""

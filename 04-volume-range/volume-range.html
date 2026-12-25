@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- how-sure 04 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/04 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 04 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/04 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
-<title>How much, and how sure?</title>
-<meta name="description" content="A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.">
+<title>How much is there and how sure?</title>
+<meta name="description" content="A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it and which data could change the decision.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How much, and how sure?">
-<meta property="og:description" content="A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.">
+<meta property="og:title" content="How much is there and how sure?">
+<meta property="og:description" content="A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it and which data could change the decision.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/04-volume-range/cover.png">
 <meta property="og:image:width" content="2400">
@@ -79,7 +79,7 @@
   .inrow { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; margin-bottom: 16px; }
   .inrow > * { min-width: 0; }
   .legend { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 8px; display: block; }
-  .exnote { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+  .exnote { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; max-width: 780px; }
   .rhead, .row { display: grid; grid-template-columns: minmax(130px, 1fr) 96px 96px 132px; gap: 6px; align-items: center; }
   .rhead { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; align-items: end; }
   .rhead .r { text-align: right; }
@@ -118,6 +118,7 @@
   .answer p { margin: 0; }
   .answer h3 { font-size: 15px; margin: 0 0 4px; }
   .answer .rule { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  #live { font-size: 14px; margin: 12px 0; }
   .tablewrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); font-size: 14px; vertical-align: top; }
@@ -171,18 +172,19 @@
     border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); cursor: pointer; }
   .theme-btn:hover, .theme-btn:focus-visible { color: var(--ink); border-color: var(--accent); }
   @media print { .theme-btn { display: none; } }
+  #errs { margin: 12px 0; }
+  h1, .lead, .find h2 { text-wrap: balance; }
+  .why, .exnote, .answer { text-wrap: pretty; }
 </style>
 </head>
 <body>
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.8</p>
-  <h1>How much, and how sure?</h1>
-  <p class="lead">A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it, and which data could change the decision.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. Probabilistic volumetrics (P90/P50/P10) in a Monte Carlo spreadsheet were part of my own work; this page shows the reasoning. Oil in place here is stock-tank oil initially in place (STOIIP). P90 is the low case, the volume exceeded with a 90 % chance, and P10 the high case.</p>
-
-  <div id="errs" class="errs" hidden></div>
+  <p class="kicker">how-sure · tool 04 · prospect volume as a range · v1.9</p>
+  <h1>How much is there and how sure?</h1>
+  <p class="lead">A prospect's oil in place as a range, P90 to P10: where the range comes from, which inputs drive it and which data could change the decision.</p>
+  <p class="why"><b>For geologists who estimate prospects and for the managers who choose between them.</b> P90 is the low case, the volume exceeded with a 90 % chance; P10 is the high case. Oil in place is stock-tank oil initially in place (STOIIP). Maxim Balagurov, Senior Geologist: probabilistic volumetrics (P90/P50/P10) in a Monte Carlo spreadsheet were part of my own work.</p>
 
   <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find" id="find-a">
@@ -191,11 +193,11 @@
       <figure>
         <svg id="curve" viewBox="0 0 680 262" role="img" aria-labelledby="curve-title curve-desc">
           <title id="curve-title">Chance of exceeding each volume</title>
-          <desc id="curve-desc">The chance that the oil in place exceeds a volume, against that volume on a logarithmic scale, with P90, P50 and P10 marked, and the products of all inputs at their unfavourable and at their favourable ends.</desc>
+          <desc id="curve-desc">The chance that the oil in place exceeds a volume, against that volume on a logarithmic scale, with P90, P50 and P10 marked; also the products of all inputs at their unfavourable and at their favourable ends.</desc>
         </svg>
         <figcaption id="curve-cap"></figcaption>
       </figure>
-      <p class="rule">Each input's low is a value it beats nine times in ten. All five landing at that end together is far rarer, so their product sits well below the P90. The same holds at the high end.</p>
+      <p class="rule">Each input's unfavourable end is a value it beats nine times in ten. All five landing there together is far rarer, so their product sits well below the P90. The same holds at the favourable end.</p>
     </article>
     <article class="find" id="find-b">
       <h2><span class="fl">B</span>A few inputs drive the range</h2>
@@ -222,19 +224,22 @@
         </figure>
         <div id="know-body"></div>
       </div>
-      <p class="rule">Each input is tested as if it could be known exactly. Real data only narrows a range, so this is the most that data on one input could do. Data can only be worth getting if its answer could move you across the line. Before the well, area is what seismic and depth conversion can sharpen; pay, porosity and saturation mostly wait for the well or rest on analogues. Tools 02 and 03 of this set ask the same of a survey and of a drilling campaign.</p>
+      <p class="rule">Each input is tested as if it could be known exactly. Real data only narrows a range, so this is the most that data on one input could do. Data can only be worth getting if its answer could move you across the line. Before the well, area is what seismic and depth conversion can sharpen; pay, porosity and saturation mostly wait for the well or rest on analogues.</p>
     </article>
   </section>
 
   <h2 class="sec">Try your own prospect</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">The form holds the built-in example: a prospect with seismic and nearby wells, so its ranges are fairly tight. An undrilled frontier prospect often has a P10 ten times its P90 or more. Change any number and the findings above and the numbers below update.</p>
+    <p class="exnote"><b>Try this:</b> area and net pay drive this range, so the first guess is to measure them better. Change the minimum volume from 230 to 130 and read the line under the inputs: same range, yet no single input is likely to change the decision. Get data for the decision it could change, not for the width of the range.</p>
+    <p class="exnote"><b>With your own numbers.</b> Prepare a low and a high value for five inputs, the smallest volume worth a well and the chance you require. You leave with the range, what drives it and which data could change the decision. The numbers stay on your computer. A frontier prospect usually has much wider ranges than this example.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-in">
         <span class="legend" id="lg-in">Inputs</span>
         <div class="rhead"><span>Input</span><span class="r">Low</span><span class="r">High</span><span>Distribution</span></div>
         <div id="rows"></div>
-        <p class="hint">Low and high are the values the input exceeds with a 90 % and a 10 % chance. They describe the uncertainty in the average over the prospect, not the spread inside the reservoir. Lognormal suits positive, right-skewed quantities such as area and thickness; normal is adequate for average porosity, Sw and Bo while the range stays well inside 0 to 1. Set low equal to high to fix an input.</p>
+        <div id="errs" class="errs" role="alert" hidden></div>
+        <p id="live" class="answer" role="status"></p>
+        <p class="hint">Low and high are the values the input exceeds with a 90 % and a 10 % chance. They describe the uncertainty in the average over the prospect, not the spread inside the reservoir. Lognormal suits positive, right-skewed quantities such as area and thickness; normal is adequate for average porosity, Sw and Bo while the range stays well inside 0 to 1. Set low equal to high to fix an input. Net pay in feet: divide by 3.28. Area in acres: divide by 247.</p>
         <div class="btns" style="margin-top:10px"><button type="button" id="reset">Back to the example</button></div>
       </section>
       <section class="card" aria-labelledby="lg-dec">
@@ -248,10 +253,11 @@
         <p class="hint">Better rock tends to hold less water. A deeper contact gives both a larger area and a thicker average pay.</p>
         <span class="legend" style="margin-top:14px">If your ranges run narrow</span>
         <div class="field"><label for="widen">Widen all input ranges</label><select id="widen"><option value="1">as entered</option><option value="1.25">1.25 times as wide</option><option value="1.5">1.5 times as wide</option><option value="2">twice as wide</option></select></div>
-        <p class="hint">If past predictions fell outside their ranges more often than they should, the ranges were too narrow. <a href="https://github.com/maxim-balaguroff/how-sure/tree/main/01-prediction-vs-result">Tool 01</a> measures by how much.</p>
+        <p class="hint">If past predictions fell outside their ranges more often than they should, the ranges were too narrow. <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html">Tool 01</a> measures by how much.</p>
       </section>
     </div>
   </form>
+  <p class="exnote"><b>Next:</b> this page takes one prospect. With two prospects and a budget for only one check, run it for each one, then ask which check could change their order: the page does not answer that. <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html">Tool 01</a> shows whether such ranges held in past wells; <a href="https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html">tool 02</a> and <a href="https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html">tool 03</a> ask what a survey or shallow wells must show to be worth it. See also: <a href="https://balaguroff.com/collaboration#decision-review">Geoscience decision review</a>.</p>
 
   <main id="out">
     <h2 class="sec">The numbers in full</h2>
@@ -266,17 +272,17 @@
     <h2 id="lim-h">Limits</h2>
     <ul>
       <li><b>The range is only as good as the input ranges.</b> The page multiplies the ranges you give it; it cannot tell a careful range from a hopeful one. A look-back on past predictions can.</li>
-      <li><b>This is the volume if the prospect works.</b> The chance that there is a trap, a reservoir, a seal and a charge at all is a separate number and is not in here.</li>
+      <li><b>This is the volume if the prospect works.</b> The chance that there is a trap, a reservoir, a seal and a charge at all is the geological chance of success: a separate number, not calculated here. To compare prospects, multiply that number by the chance of the minimum volume.</li>
     </ul>
     <details>
       <summary>More limits</summary>
       <ul>
         <li>Oil in place only: no recovery factor, no gas, no column height tied to a spill point. Area times average net pay stands in for a mapped rock volume.</li>
         <li>The minimum volume is set on oil in place to keep recovery out of the page. In practice it is set on recoverable oil.</li>
-        <li>Two distributions, lognormal and normal, both set by a low and a high value. A skewed fraction or a range with hard ends is not represented. Values below zero count as zero and Sw above 1 as 1; a widened normal range can still reach values that make no physical sense, such as Bo below 1.</li>
+        <li>Two distributions, lognormal and normal, both set by a low and a high value. A skewed fraction or a range with hard ends is not represented. Values below zero count as zero and Sw above 1 as 1; a widened normal range can still reach values that make no physical sense, such as Bo below 1. A range for Bo that reaches zero is refused.</li>
         <li>Only two pairs of inputs can be correlated, each through one number. The bars and the variance shares in finding B take inputs one at a time and ignore correlation.</li>
         <li>Finding C tests one input at a time, as if it could be known exactly. Two inputs known together are not tested.</li>
-        <li>The decision here is a volume and a chance. Cost, price and timing are left out on purpose.</li>
+        <li>The decision here is a volume and a chance. Cost, price and timing are left out on purpose, so the value of information is not calculated.</li>
       </ul>
     </details>
   </section>
@@ -286,7 +292,7 @@
     <ol>
       <li>Oil in place = area × net pay × porosity × (1 − Sw) ÷ Bo, times 6.2898 to turn km²·m into million barrels.</li>
       <li>The page takes 50,000 sets of the five inputs. A fixed pattern, with no random numbers, spreads them evenly over all five ranges at once, so the tails are covered and the same inputs always give the same answer.</li>
-      <li>The 50,000 volumes are sorted. P90 is the value 10 % of the way up, P50 the middle, P10 the value 90 % of the way up; the mean is their average, and the chance of the minimum volume is the share of volumes above it.</li>
+      <li>The 50,000 volumes are sorted. P90 is the value 10 % of the way up, P50 the middle, P10 the value 90 % of the way up; the mean is their average and the chance of the minimum volume is the share of volumes above it.</li>
       <li>"One at a time" varies one input from its low to its high value with the others at their P50. An input's share of the variance is its swing squared, on a logarithmic scale, over the sum for all inputs.</li>
       <li>"If it were known" holds one input at a value, takes the others again and reads the chance of the minimum volume. The value at which that chance equals the required one is found by halving the interval. If the input is correlated with a partner, the partner follows it.</li>
       <li>Correlated inputs share part of their position in the range: with a correlation of 0.5, a quarter of one input's variance is explained by the other.</li>
@@ -306,17 +312,17 @@
   </details>
 
   <details id="checks-box">
-    <summary>Checks: <span id="checks-sum"></span></summary>
+    <summary>Checks: <span id="checks-sum">running</span></summary>
     <p class="hint">The checks run in your browser each time the page opens, on fixed cases, whatever is in the form. "By hand" answers come from formulas and arithmetic written out beside them. "Independent calculation" answers come from <a href="volume_ref.py">volume_ref.py</a>: plain Monte Carlo, 4,000,000 draws per case, sharing no code with this page.</p>
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=04" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=04" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no survey, well or company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -369,16 +375,15 @@ const SCORE = {};
 })();
 
 // ---------- the calculation ----------
-function valueAt(k, s, z, widen) {
+function maker(k, s, widen) {           // the input as a function of its normal score; the logarithms are taken once
   if (s[2] === "lognormal") {
     const m = (Math.log(s[0]) + Math.log(s[1])) / 2, sd = (Math.log(s[1]) - Math.log(s[0])) / (2 * Z) * widen;
-    return Math.exp(m + sd * z);
+    return function (z) { return Math.exp(m + sd * z); };
   }
-  const m = (s[0] + s[1]) / 2, sd = (s[1] - s[0]) / (2 * Z) * widen;
-  let x = Math.max(m + sd * z, 0);
-  if (k === "sw") x = Math.min(x, 1);
-  return x;
+  const m = (s[0] + s[1]) / 2, sd = (s[1] - s[0]) / (2 * Z) * widen, top = k === "sw" ? 1 : Infinity;
+  return function (z) { return Math.min(Math.max(m + sd * z, 0), top); };
 }
+function valueAt(k, s, z, widen) { return maker(k, s, widen)(z); }
 function widened(spec, w) {             // the low and high values after widening the spread around the P50
   const out = {};
   KEYS.forEach(function (k) {
@@ -390,18 +395,19 @@ function widened(spec, w) {             // the low and high values after widenin
 }
 function vol(c, v) { return c * v.area * v.pay * v.por * (1 - v.sw) / v.bo; }
 function conv(m) { return m.unit === "m3" ? 1 : C_BBL; }
-// the N volumes; fixed = [key, score] holds one input at a known value, and its correlated partner follows it
+// the N volumes; fixed = [key, score] holds one input at a known value and its correlated partner follows it
 function run(m, o) {
   o = o || {};
   const lps = o.lps === undefined ? m.lps : o.lps, lah = o.lah === undefined ? m.lah : o.lah, widen = o.widen || 1;
   const f = o.fixed || null, c = conv(m), out = new Float64Array(N);
   const qps = Math.sqrt(1 - lps * lps), qah = Math.sqrt(1 - lah * lah), S = SCORE, sp = m.spec;
+  const A = maker("area", sp.area, widen), H = maker("pay", sp.pay, widen), P = maker("por", sp.por, widen), W = maker("sw", sp.sw, widen), B = maker("bo", sp.bo, widen);
   for (let i = 0; i < N; i++) {
     let za = S.area[i], zh = S.pay[i], zp = S.por[i], zs = S.sw[i], zb = S.bo[i];
     if (f) { if (f[0] === "area") za = f[1]; else if (f[0] === "pay") zh = f[1]; else if (f[0] === "por") zp = f[1]; else if (f[0] === "sw") zs = f[1]; else zb = f[1]; }
     if (lps) { if (f && f[0] === "sw") zp = lps * zs + qps * zp; else zs = lps * zp + qps * zs; }
     if (lah) { if (f && f[0] === "pay") za = lah * zh + qah * za; else zh = lah * za + qah * zh; }
-    out[i] = c * valueAt("area", sp.area, za, widen) * valueAt("pay", sp.pay, zh, widen) * valueAt("por", sp.por, zp, widen) * (1 - valueAt("sw", sp.sw, zs, widen)) / valueAt("bo", sp.bo, zb, widen);
+    out[i] = c * A(za) * H(zh) * P(zp) * (1 - W(zs)) / B(zb);
   }
   return out;
 }
@@ -446,7 +452,7 @@ function known(m) {
   KEYS.forEach(function (k) { out[k] = { atLow: chanceFixed(m, k, -Z), atHigh: chanceFixed(m, k, Z) }; });
   return out;
 }
-// the value of input k at which the chance of the minimum volume equals the required chance, and how often
+// the value of input k at which the chance of the minimum volume equals the required chance and how often
 // the input lies on the unfavourable side of it; null if no value within 3.5 spreads of the P50 does it
 function breakEven(m, k) {
   if (m.spec[k][0] === m.spec[k][1]) return null;
@@ -502,6 +508,7 @@ function read() {
     else if (a <= 0) { errs.push(nm + ": the low value must be above zero."); bad = true; }
     else if (k === "sw" && b >= 1) { errs.push(nm + ": a fraction below 1 is expected, for example 0.35."); bad = true; }
     else if (k === "por" && b > 1) { errs.push(nm + ": a fraction is expected, for example 0.18."); bad = true; }
+    else if (k === "bo" && (a < 0.9 || b > 5)) { errs.push(nm + ": a value from about 1 to 3 is expected, for example 1.3."); bad = true; }
     if (bad) { lo.setAttribute("aria-invalid", "true"); hi.setAttribute("aria-invalid", "true"); }
     spec[k] = [a, b, sh];
   });
@@ -515,6 +522,8 @@ function read() {
       if (eff[k][0] <= 0 || (k === "sw" && eff[k][1] >= 1)) errs.push(META[k].name + ": widened that much, the range leaves the values an input can take. Widen less or change the range.");
     });
   }
+  if (!errs.length && eff.bo[2] === "normal" && valueAt("bo", eff.bo, -4.5, 1) <= 0) errs.push(META.bo.name + ": a normal range this wide reaches zero. Pick lognormal or narrow the range.");
+  if (!errs.length && KEYS.every(function (k) { return spec[k][0] === spec[k][1]; })) errs.push("Every input is fixed. Give at least one of them a range.");
   return { m: { spec: eff, entered: spec, unit: $("unit").value, thr: thr, need: need, lps: parseFloat($("lps").value), lah: parseFloat($("lah").value), widen: widen }, errs: errs };
 }
 
@@ -525,7 +534,9 @@ function fv(x) {                        // a volume
   return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 function fp(x) { return (x > 99.5 && x < 100 ? "over 99" : x < 0.5 && x > 0 ? "under 1" : Math.round(x).toString()) + " %"; }
-function fi(k, x) { const u = META[k].unit; return x.toLocaleString("en-US", { maximumFractionDigits: META[k].dec + 1 }) + (u ? " " + u : ""); }
+function near(x, m) { return x !== m.need && fp(x) === fp(m.need) ? (x < m.need ? "just under " : "just over ") + m.need + " %" : fp(x); }   // a chance next to the required one
+function aChance(x) { return x < 0.5 ? "a chance under 1 %" : x > 99.5 && x < 100 ? "a chance over 99 %" : (/^(8|11|18)/.test(fp(x)) ? "an " : "a ") + fp(x) + " chance"; }
+function fi(k, x) { const u = META[k].unit; return x.toLocaleString("en-US", { maximumFractionDigits: Math.max(META[k].dec + 1, Math.abs(x) < 10 ? 2 : 1) }) + (u ? " " + u : ""); }
 function unitName(m) { return m.unit === "m3" ? "million m³" : "million barrels"; }
 function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 function orList(a) { return list(a).replace(/ and ([^,]*)$/, " or $1"); }
@@ -597,8 +608,8 @@ function drawKnow(m, R) {
   let h = "";
   [0, 25, 50, 75, 100].forEach(function (p) { h += '<line class="gr" x1="' + X(p) + '" x2="' + X(p) + '" y1="' + top + '" y2="' + y0 + '"/><text x="' + X(p) + '" y="' + (y0 + 15) + '" text-anchor="middle">' + p + ' %</text>'; });
   const nowRight = R.base.chance >= m.need;
-  h += '<line class="need" x1="' + X(m.need) + '" x2="' + X(m.need) + '" y1="' + (top - 8) + '" y2="' + y0 + '"/><text class="b" x="' + (X(m.need) + (nowRight ? -6 : 6)) + '" y="' + (top - 12) + '" text-anchor="' + (nowRight ? "end" : "start") + '">required: ' + Math.round(m.need) + ' %</text>';
-  h += '<line class="dash" x1="' + X(R.base.chance) + '" x2="' + X(R.base.chance) + '" y1="' + (top - 8) + '" y2="' + y0 + '"/><text x="' + (X(R.base.chance) + (nowRight ? 6 : -6)) + '" y="' + (top - 12) + '" text-anchor="' + (nowRight ? "start" : "end") + '">now: ' + fp(R.base.chance) + '</text>';
+  h += '<line class="need" x1="' + X(m.need) + '" x2="' + X(m.need) + '" y1="' + (top - 8) + '" y2="' + y0 + '"/><text class="b" x="' + (X(m.need) + (nowRight ? -6 : 6)) + '" y="' + (top - 12) + '" text-anchor="' + (nowRight ? "end" : "start") + '">required: ' + m.need + ' %</text>';
+  h += '<line class="dash" x1="' + X(R.base.chance) + '" x2="' + X(R.base.chance) + '" y1="' + (top - 8) + '" y2="' + y0 + '"/><text x="' + (X(R.base.chance) + (nowRight ? 6 : -6)) + '" y="' + (top - 12) + '" text-anchor="' + (nowRight ? "start" : "end") + '">now: ' + near(R.base.chance, m) + '</text>';
   ks.forEach(function (k, i) {
     const a = R.kn[k].atLow, b = R.kn[k].atHigh, y = top + rowH * i + 20, mv = R.movers.indexOf(k) >= 0;
     h += '<text class="b" x="' + (x0 - 12) + '" y="' + (y + 4) + '" text-anchor="end">' + cap(SHORT[k]) + '</text>';
@@ -612,14 +623,14 @@ function drawKnow(m, R) {
   h += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y0 + 33) + '" text-anchor="middle">chance of at least ' + fv(m.thr) + (W < 500 ? '' : ' ' + unitName(m)) + ' if the input were known</text>';
   $("know").setAttribute("viewBox", "0 0 " + W + " " + (y0 + 42));
   $("know").innerHTML = '<title>Chance of reaching the minimum volume if one input were known</title>' + h;
-  $("know-cap").textContent = "Each line runs from the chance with that input at its low value to the chance with it at its high value. Blue lines cross the required chance.";
+  $("know-cap").textContent = "Each line runs from the chance with that input at its low value to the chance with it at its high value. Coloured lines cross the required chance.";
 }
 
 // ---------- the page ----------
 function render() {
   const got = read(), m = got.m, box = $("errs");
   if (got.errs.length) {
-    box.hidden = false; box.innerHTML = "<b>The findings below still show the last valid inputs.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>";
+    $("live").hidden = true; box.hidden = false; box.innerHTML = "<b>The page still shows the last valid inputs.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>";
     return;
   }
   box.hidden = true;
@@ -631,7 +642,7 @@ function render() {
   if (R.allLow < B.p90 * 0.98) {
     fa += "With every input at its unfavourable end (low area, pay and porosity, high Sw and Bo) the product is " + fv(R.allLow) + ", " + (R.allLow / B.p90 < 0.5 ? "less than half of the P90" : R.allLow / B.p90 < 0.67 ? "less than two thirds of the P90" : "below the P90") + ": ";
     fa += rare >= 0.05 ? "a volume that low turns up about once in " + Math.round(100 / rare).toLocaleString("en-US") + " draws. " : "no draw falls that low. ";
-    fa += "With every input at its favourable end it is " + fv(R.allHigh) + (R.allHigh / B.p10 >= 1.5 ? ", " + (R.allHigh / B.p10).toFixed(1) + " times the P10. " : ", above the P10. ");
+    fa += "With every input at its favourable end it is " + fv(R.allHigh) + (R.allHigh / B.p10 >= 1.5 ? ", " + (R.allHigh / B.p10).toFixed(1) + "\u00a0times the P10. " : ", above the P10. ");
   } else fa += "Only one input varies here, so its unfavourable end is the low case. ";
   if (B.mean > B.p50 * 1.03) fa += "The mean is " + fv(B.mean) + ", above the P50, because the range leans towards large volumes.";
   $("fa-text").innerHTML = fa;
@@ -640,7 +651,7 @@ function render() {
   let nTop = 1, acc = R.tor[o[0]].share; while (nTop < o.length && acc < 75) { acc += R.tor[o[nTop]].share; nTop++; }
   let fb = "<b>" + cap(list(o.slice(0, nTop).map(function (k) { return SHORT[k]; }))) + " account" + (nTop === 1 ? "s" : "") + " for " + Math.round(acc) + " % of the variance.</b> ";
   fb += "Varied alone from low to high, " + SHORT[o[0]] + " moves the volume from " + fv(Math.min(R.tor[o[0]].atLow, R.tor[o[0]].atHigh)) + " to " + fv(Math.max(R.tor[o[0]].atLow, R.tor[o[0]].atHigh)) + " " + u;
-  if (R.tor[last].share < 10 && last !== o[0]) fb += "; " + SHORT[last] + " only from " + fv(Math.min(R.tor[last].atLow, R.tor[last].atHigh)) + " to " + fv(Math.max(R.tor[last].atLow, R.tor[last].atHigh));
+  if (R.tor[last].share < 10 && R.tor[last].w > 0 && last !== o[0]) fb += "; " + SHORT[last] + " only from " + fv(Math.min(R.tor[last].atLow, R.tor[last].atHigh)) + " to " + fv(Math.max(R.tor[last].atLow, R.tor[last].atHigh));
   fb += ". ";
   if (R.pin.p90 > 0 && B.p90 > 0 && R.tor[o[0]].share > 0) fb += "With " + SHORT[o[0]] + " pinned at its P50, P10 would be " + (R.pin.p10 / R.pin.p90).toFixed(1) + " times P90 instead of " + (B.p10 / B.p90).toFixed(1) + ". ";
   if (linked) fb += "The bars take each input alone; with correlated inputs the range is wider than the bars suggest.";
@@ -649,19 +660,22 @@ function render() {
   const mv = R.movers.map(function (k) { return SHORT[k]; }), st = R.still.map(function (k) { return SHORT[k]; });
   let fc = "<b>";
   if (mv.length && st.length) fc += cap(orList(mv)) + " could change the decision; " + list(st) + (st.length > 1 ? " are" : " is") + " unlikely to.";
-  else if (mv.length) fc += "Any of the inputs could change the decision.";
+  else if (mv.length) fc += (mv.length === KEYS.length ? "Any of the inputs" : cap(orList(mv))) + " could change the decision.";
   else fc += "No single input is likely to change the decision.";
-  fc += "</b> If the prospect works, the chance of at least " + fv(m.thr) + " " + u + " is " + fp(B.chance) + ", " + (R.go ? "above" : "below") + " the " + Math.round(m.need) + " % required.";
+  fc += "</b> If the prospect works, the chance of at least " + fv(m.thr) + " " + u + " is " + near(B.chance, m) + (near(B.chance, m) === fp(B.chance) ? ", " + (R.go ? "above" : "below") + " the " + m.need + " % required." : ", the chance required.");
   $("fc-text").innerHTML = fc;
+  const comma = ["#thr", '[data-k="area"] .lo', '[data-k="area"] .hi', '[data-k="pay"] .lo', '[data-k="pay"] .hi'].map(function (q) { return document.querySelector(q).value; }).filter(function (v) { return /^[1-9]\d{0,2}\.\d{3}$/.test(v); })[0];
+  $("live").hidden = false;
+  $("live").innerHTML = "<b>P90 " + fv(B.p90) + ", P50 " + fv(B.p50) + ", P10 " + fv(B.p10) + " " + u + ".</b> " + fc.replace(/<\/?b>/g, "").replace(/ %/g, "\u00a0%") + (comma ? " <b>One number was read as " + comma + ". If you meant " + comma.replace(".", "") + ", type it without a comma.</b>" : "");
   const beText = function (k) {
-    const e = R.be[k]; if (!e) return "No value in its range brings the chance to " + Math.round(m.need) + " %.";
+    const e = R.be[k]; if (!e) return "No value in its range brings the chance to " + m.need + " %.";
     const badSide = META[k].down ? "above" : "below", goodSide = META[k].down ? "below" : "above";
-    return R.go ? "It would have to be " + badSide + " " + fi(k, e.value) + " to bring the chance under " + Math.round(m.need) + " %: " + (e.unfav < 0.5 ? "a chance under 1 %" : "a " + fp(e.unfav).replace(" %", "") + " % chance") + "."
-                : "It would have to be " + goodSide + " " + fi(k, e.value) + " to lift the chance to " + Math.round(m.need) + " %: " + (100 - e.unfav < 0.5 ? "a chance under 1 %" : "a " + fp(100 - e.unfav).replace(" %", "") + " % chance") + ".";
+    return R.go ? "It would have to be " + badSide + " " + fi(k, e.value) + " to bring the chance under " + m.need + "\u00a0%: " + aChance(e.unfav) + "."
+                : "It would have to be " + goodSide + " " + fi(k, e.value) + " to lift the chance to " + m.need + " %: " + aChance(100 - e.unfav) + ".";
   };
   let kb = "";
   R.movers.concat(R.still).forEach(function (k) {
-    kb += "<p><b>" + cap(SHORT[k]) + ".</b> At " + fi(k, m.spec[k][0]) + " the chance would be " + fp(R.kn[k].atLow) + "; at " + fi(k, m.spec[k][1]) + ", " + fp(R.kn[k].atHigh) + ". " + beText(k) + " " +
+    kb += "<p><b>" + cap(SHORT[k]) + ".</b> At " + fi(k, m.spec[k][0]) + " the chance would be " + near(R.kn[k].atLow, m) + "; at " + fi(k, m.spec[k][1]) + ", " + near(R.kn[k].atHigh, m) + ". " + beText(k) + " " +
       (R.movers.indexOf(k) >= 0 ? '<span class="tag yes">could change it</span>' : '<span class="tag no">unlikely to change it</span>') + "</p>";
   });
   kb += '<p class="hint">' + (R.go ? "On current ranges the prospect clears the bar." + (mv.length ? " A low outcome in the inputs marked above would turn the answer to no." : " No single input at its low or high value turns the answer to no.")
@@ -670,13 +684,13 @@ function render() {
   // in full
   const vd = $("verdict");
   vd.className = "verdict " + (R.go ? (mv.length ? "marginal" : "clear") : "below");
-  vd.innerHTML = '<div class="v">If the prospect works: ' + fp(B.chance) + " chance of at least " + fv(m.thr) + " " + u + "; " + Math.round(m.need) + " % required. " + (R.go ? "Clears the bar." : "Below the bar.") + "</div>" +
-    '<div class="s">' + "P90, the low case, is " + fv(B.p90) + " " + u + (B.p90 >= m.thr ? ", above the minimum" : ", below the minimum") + ". This is the volume if the prospect works: the chance that it works at all is not in here, so this is not a go to drill. " + (B.p90 >= m.thr ? "With the minimum below the P90 no single input can change the answer: raise the minimum to see which data could change the decision. " : "") + (mv.length ? "A " + (R.go ? "low" : "high") + " outcome in " + orList(mv) + " would move it across the line." : "No single input at its low or high value moves it across the line.") + "</div>";
+  vd.innerHTML = '<div class="v">If the prospect works: ' + near(B.chance, m) + " chance of at least " + fv(m.thr) + " " + u + "; " + m.need + " % required. " + (R.go ? "Clears the bar." : "Below the bar.") + "</div>" +
+    '<div class="s">' + "P90, the low case, is " + fv(B.p90) + " " + u + (B.p90 >= m.thr ? ", above the minimum" : ", below the minimum") + ". This is the volume if the prospect works: the chance that it works at all is not in here, so this is not a go to drill. " + (mv.length ? "A " + (R.go ? "low" : "high") + " outcome in " + orList(mv) + " would move it across the line." : "No single input at its low or high value moves it across the line." + (R.go && B.p90 >= m.thr ? " The minimum is below the P90: raise it to see which data could change the decision." : "")) + "</div>";
   const tile = function (n, l) { return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + "</div></div>"; };
   $("stats").innerHTML = tile(fv(B.p90), "P90, low case, " + u) + tile(fv(B.p50), "P50") + tile(fv(B.p10), "P10, high case") + tile(fv(B.mean), "mean (P10/P90 = " + (B.p10 / B.p90).toFixed(1) + ")");
   let t = "<thead><tr><th>Input</th><th>Low</th><th>High</th><th>Volume, input low</th><th>Volume, input high</th><th>Share of variance</th><th>Chance, input known low</th><th>Chance, input known high</th><th>Chance equals required at</th></tr></thead><tbody>";
   R.order.forEach(function (k) {
-    t += "<tr><td>" + META[k].name + "</td><td>" + fi(k, m.spec[k][0]) + "</td><td>" + fi(k, m.spec[k][1]) + "</td><td>" + fv(R.tor[k].atLow) + "</td><td>" + fv(R.tor[k].atHigh) + "</td><td>" + Math.round(R.tor[k].share) + " %</td><td>" + fp(R.kn[k].atLow) + "</td><td>" + fp(R.kn[k].atHigh) + "</td><td>" + (R.be[k] ? fi(k, R.be[k].value) : "–") + "</td></tr>";
+    t += "<tr><td>" + META[k].name + "</td><td>" + fi(k, m.spec[k][0]) + "</td><td>" + fi(k, m.spec[k][1]) + "</td><td>" + fv(R.tor[k].atLow) + "</td><td>" + fv(R.tor[k].atHigh) + "</td><td>" + Math.round(R.tor[k].share) + " %</td><td>" + near(R.kn[k].atLow, m) + "</td><td>" + near(R.kn[k].atHigh, m) + "</td><td>" + (R.be[k] ? fi(k, R.be[k].value) : "–") + "</td></tr>";
   });
   $("tbl").innerHTML = t + "</tbody>";
   $("tbl-note").textContent = "Volumes in " + u + ": one input at its low or high value, the others at their P50. Chances: of at least " + fv(m.thr) + " " + u + " if that input were known. Low and high are the input's own values, so a high Sw or Bo gives the smaller volume." +
@@ -688,7 +702,7 @@ function render() {
   an += m.lah === 0.5 ? "Area and net pay are already taken as moderately correlated. " : "With area and net pay moderately correlated, P90 would be " + fv(ah.p90) + " and P10 " + fv(ah.p10) + ", against " + fv(B.p90) + " and " + fv(B.p10) + " now. ";
   an += m.lps === -0.5 ? "Porosity and Sw are already taken as moderately correlated." : "With porosity and Sw moderately correlated: " + fv(ps.p90) + " and " + fv(ps.p10) + ".";
   an += '</p><p class="rule">A correlation matters as much as the inputs it joins. Joining the two that drive the range widens it; joining two small ones barely shows.</p></div>';
-  an += '<div class="answer"><h3>If the ranges run narrow</h3><p>With every range 1.5 times as wide' + (m.widen !== 1 ? " as it is taken now" : "") + ", P90 would be " + fv(wd.p90) + " and P10 " + fv(wd.p10) + "; the chance of " + fv(m.thr) + " would be " + fp(wd.chance) + ". Each input keeps its P50, so the middle of the volume barely moves (" + fv(wd.p50) + ") while the mean rises to " + fv(wd.mean) + '.</p><p class="rule">Ranges that are too narrow are the usual way a P90 ends up too high. If a look-back also shows volumes coming in under prediction, the middle has to move as well as the width.</p></div>';
+  an += '<div class="answer"><h3>If the ranges run narrow</h3><p>With every range 1.5 times as wide' + (m.widen !== 1 ? " as it is taken now" : "") + ", P90 would be " + fv(wd.p90) + " and P10 " + fv(wd.p10) + "; the chance of " + fv(m.thr) + " would be " + fp(wd.chance) + ". Each input keeps its P50, so the middle of the volume barely moves (" + fv(wd.p50) + ")" + (isFinite(wd.mean) ? " while the mean rises to " + fv(wd.mean) : "") + '.</p><p class="rule">Ranges that are too narrow are the usual way a P90 ends up too high. If a look-back also shows volumes coming in under prediction, the middle has to move as well as the width.</p></div>';
   an += '<div class="answer"><h3>The mean without the draws</h3><p>Swanson\'s rule (a quick estimate of the mean from three quantiles), 0.3 × P90 + 0.4 × P50 + 0.3 × P10, taken on the unrounded quantiles, gives ' + fv(B.swanson) + " (the rounded figures shown may add up one higher); the draws give " + fv(B.mean) + '.</p><p class="rule">Close when the range is moderately skewed; it falls short as the range gets very wide.</p></div>';
   an += '<div class="answer"><h3>The deterministic estimate</h3><p>Every input at its P50 gives ' + fv(R.allMid) + ", against a P50 of " + fv(B.p50) + " and a mean of " + fv(B.mean) + '.</p><p class="rule">A one-line estimate from middle values lands near the P50 and below the mean. It says nothing about the low case.</p></div>';
   $("answers").innerHTML = an;
@@ -812,7 +826,7 @@ $("form").addEventListener("input", function (e) {
 $("reset").addEventListener("click", function () { fill(EXAMPLE); lastUnit = EXAMPLE.unit; render(); });
 let lastW = vw();
 window.addEventListener("resize", function () { if (vw() !== lastW) { lastW = vw(); render(); } });
-render(); runChecks();
+render(); setTimeout(runChecks, 60);   // the answer first, the checks after it
 </script>
 <script>
 /* inputs in the link: "Copy a link to these inputs" reopens the page with the same inputs (#in=...) */
@@ -823,15 +837,20 @@ render(); runChecks();
   var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
   var h = /^#in=(.*)$/.exec(location.hash);
   if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
-    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); lastUnit = document.getElementById("unit").value; E.forEach(fire); note.textContent = "Inputs taken from the link."; }
+    if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); lastUnit = document.getElementById("unit").value; E.forEach(fire); clearTimeout(timer); render(); note.textContent = "Inputs taken from the link."; }
     else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
   var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
   b.addEventListener("click", function () {
     var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
     try { history.replaceState(null, "", u); } catch (x) {}
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+    var live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+    (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(function () { note.textContent = "Link copied." + (live ? " It opens this page online." : "") + holds; }, function () { note.textContent = "The link is in the address bar." + (live ? " It works on this computer only." : "") + holds; });
   });
+  var holds = " It holds your numbers: do not share it if they are confidential.";
   var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+  function stale() { note.textContent = ""; if (/^#in=/.test(location.hash)) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (x) {} } }   // once a number changes, the note and the address no longer describe the form
+  f.addEventListener("input", stale); document.getElementById("reset").addEventListener("click", stale);
+  window.addEventListener("hashchange", function () { if (/^#in=/.test(location.hash)) location.reload(); });   // a link pasted into a tab where the page is already open
 })();
 </script>
 </body>
