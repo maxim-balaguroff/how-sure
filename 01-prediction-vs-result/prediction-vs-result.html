@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- how-sure 01 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/01 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 01 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/01 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,10 +7,10 @@
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Prediction vs. result</title>
-<meta name="description" content="A post-drill look-back for well predictions: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
+<meta name="description" content="A post-drill look-back at formation tops, prognosis against actual: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Did the prediction hold?">
-<meta property="og:description" content="A post-drill look-back for well predictions: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
+<meta property="og:title" content="Prediction vs. result">
+<meta property="og:description" content="A post-drill look-back at formation tops, prognosis against actual: depth bias by group, ranges against chance, hits for the wrong reason and causes that repeat. The page version of the workbook.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/cover.png">
 <meta property="og:image:width" content="2400">
@@ -207,12 +207,10 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 01 · post-drill look-back · v1.8</p>
+  <p class="kicker">how-sure · tool 01 · post-drill look-back · v1.9</p>
   <h1>Prediction vs. result</h1>
-  <p class="lead">A well recommendation is a prediction. After drilling, I go back and check it against what the bit found. A hit can be right for the wrong reason, and misses often share a cause.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. This page does the same check as the workbook, with the same formulas: one row per target, filled in before drilling and again after. For geologists who recommend wells and the managers who sign them off. Built-in example: ten targets in six wells, carbonate and clastic.</p>
-
-  <div id="errs" class="errs" hidden></div>
+  <p class="lead">A well recommendation is a prediction. After drilling, I go back and check it against what the bit found. A hit can be right for the wrong reason. Misses often share a cause.</p>
+  <p class="why">Maxim Balagurov, Senior Geologist. Formation tops, prognosis against actual: do yours come in deep or shallow, do your ranges hold and does one cause repeat? One row per target, filled in before drilling and again after. For geologists who recommend wells and the managers who sign them off. Built-in example: ten targets in six wells, carbonate and clastic.</p>
 
   <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find wide" id="find-a">
@@ -226,7 +224,7 @@
         </svg>
         <figcaption>Depth error ÷ stated range. Inside the grey band: the top landed inside the range. Right of zero: deeper than predicted.</figcaption>
       </figure>
-      <p class="rule">Nearly every top of a group on one side is a bias, whatever the share inside says. Fix the bias before widening any range.</p>
+      <p class="rule">Five tops or more in a group, all on one side, mean a bias, whatever the share inside says. Fix the bias before widening any range. No bias found does not mean no bias.</p>
     </article>
     <article class="find" id="find-b">
       <h2><span class="fl">B</span>Ranges against chance</h2>
@@ -238,7 +236,7 @@
         </svg>
         <figcaption id="ch-cap"></figcaption>
       </figure>
-      <p class="rule">A range signed at P10-P90 should hold about eight times in ten. With few targets the band is wide, and the overall share says little.</p>
+      <p class="rule">A range signed at P10-P90 should hold about eight times in ten. With few targets the band is wide and the overall share says little.</p>
     </article>
     <article class="find" id="find-c">
       <h2><span class="fl">C</span>Hits for the wrong reason, causes that repeat</h2>
@@ -255,7 +253,8 @@
   </section>
 
   <h2 class="sec">Look-back: one row per target</h2>
-  <p class="exnote">Blue text: your inputs. Grey cells: the workbook's formulas, worked out as you type. Depths in metres TVDSS, positive down; a positive depth error means the top came in deeper than predicted. Net reservoir in metres true vertical thickness, with the same cut-offs before and after drilling. The ± range is half of the range you were ready to sign. Up to 50 rows, as in the workbook. Nothing you type leaves this device, and nothing is stored: download a CSV to keep it.</p>
+  <p id="try" style="font-size:14.5px;max-width:780px;margin:0 0 12px"><b>Try this:</b> in the row EX-02 Lime B change the stated range from 20 to 30. Scroll up. Finding B now reads "8 of 10 tops landed inside ranges signed at 80%": the share that was promised. Finding A still shows all five carbonate tops deep, by 20 m on average. A wider range hides the miss. It does not correct the next prediction.</p>
+  <p class="exnote">Coloured text: your inputs. Grey cells: the workbook's formulas, worked out as you type. Depths in metres TVDSS, positive down, typed without a comma: 1900, not 1,900; a positive depth error means the top came in deeper than predicted. Net reservoir in metres true vertical thickness, with the same cut-offs before and after drilling. The ± range is half of the range you were ready to sign. Up to 50 rows, as in the workbook. Nothing you type leaves this device and nothing is stored: download a CSV to keep the rows. The confidence is not in it.</p>
   <div class="settings">
     <section class="card" aria-labelledby="lg-set">
       <span class="legend" id="lg-set">Setting</span>
@@ -269,6 +268,8 @@
     </section>
   </div>
   <div class="lbwrap"><table id="lb"></table></div>
+  <div id="errs" class="errs" style="margin:10px 0 0" role="status" hidden></div>
+  <p class="hint" id="real" style="margin:10px 0 0">Real wells: <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/example-norway.csv" download>50 targets from the Norwegian open table</a> (CSV, NLOD 1.0). Save the file and press Open CSV: 38 of 50 tops are inside, chance allows 35 to 44.</p>
   <div class="btns" style="margin:10px 0 0">
     <button type="button" id="add">Add a row</button>
     <button type="button" id="reset">Back to the example</button>
@@ -276,7 +277,8 @@
     <button type="button" id="csv-out">Download CSV</button>
     <label class="nw" style="font-size:13px"><button type="button" id="csv-in-btn">Open CSV</button> <input type="file" id="csv-in" accept=".csv,text/csv" hidden></label>
   </div>
-  <p class="hint">A prediction written down after spud is not a prediction. The date column is there to keep that honest. For every target, hits included, record whether the reasoning was right, the main cause of the difference, and what changes in the next recommendation.</p>
+  <p id="own" style="font-size:14.5px;max-width:780px;margin:14px 0 0"><b>Your own wells, about an hour:</b> take 3 to 5 drilled targets: each top and ± range as written before drilling, the tops above it and what the well found. Clear all rows, type them in and name your groups. You get the error of each group in metres, the count inside against chance and the cause that repeats: a first look. Feet work too if every number is in feet: read m as ft.</p>
+  <p class="hint">For every target, hits included, record whether the reasoning was right, the main cause of the difference and what changes in the next recommendation.</p>
 
   <main id="out">
     <h2 class="sec">Summary</h2>
@@ -291,8 +293,9 @@
   <section class="card lim plain" aria-labelledby="lim-h">
     <h2 id="lim-h">Limits</h2>
     <ul>
-      <li>It counts and compares. The cause and the lesson stay a geologist's call, and it does not replace a post-well report or a velocity study.</li>
+      <li>It counts and compares. The cause and the lesson stay a geologist's call. It does not replace a post-well report or a velocity study.</li>
       <li>A small sample says little. The chance band shows how little: with 10 targets at 80%, anything from 6 to 10 inside is ordinary.</li>
+<li>Tops in one well share the errors of the layers above them. Compare the thickness of each layer before you count them as separate results.</li>
       <li>A prediction written down after spud is not a prediction. The date column is there to keep that honest.</li>
     </ul>
     <details>
@@ -305,6 +308,8 @@
       </ul>
     </details>
   </section>
+
+  <p id="next" style="font-size:14.5px;max-width:780px;margin:0"><b>Next:</b> this page checks past predictions. It does not say which target to drill first. If you found a bias, correct it first. Then put the volume of each new target as a range: <a href="https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html">tool 04, How much is there and how sure?</a> Both steps together: <a href="https://balaguroff.com/collaboration#k1">Which drilling target comes first?</a></p>
 
   <details class="plain">
     <summary>How it works</summary>
@@ -320,18 +325,18 @@
 
   <details id="checks-box">
     <summary>Checks: <span id="checks-sum"></span></summary>
-    <p class="hint">The 32 lines of the workbook's Test sheet, with the same hand-worked answers and the same rule (numbers within 0.0005, text must match). They run in your browser each time the page opens, on the built-in example, whatever is in the form. The <a href="prediction-vs-result.xlsx">workbook</a> reads ALL 32 PASS on the same example.</p>
+    <p class="hint">The 32 lines of the workbook's Test sheet, with the same hand-worked answers and the same rule (numbers within 0.0005, text must match). They run in your browser each time the page opens, on the built-in example, whatever is in the form. The <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.xlsx">workbook</a> reads ALL 32 PASS on the same example.</p>
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
-  <p class="hint" style="margin-top:18px"><a href="prediction-vs-result.xlsx">Download the workbook (.xlsx)</a> · <a href="prediction-vs-result-one-page.pdf">One page, PDF</a> · <a href="prediction-vs-result-one-page.ru.pdf">Одна страница по-русски, PDF</a></p>
+  <p class="hint" style="margin-top:18px"><a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.xlsx">Download the workbook (.xlsx)</a> · <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result-one-page.pdf">One page, PDF</a> · <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result-one-page.ru.pdf">Одна страница по-русски, PDF</a></p>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=01" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=01" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -458,7 +463,7 @@ let rows = [];
 const clone = o => JSON.parse(JSON.stringify(o));
 const blankRow = () => { const r = {}; COLS.concat(TCOLS).forEach(c => r[c[0]] = c[2] === "num" ? "" : ""); return r; };
 function selectHtml(list, val, key, i) {
-  let h = "<select data-k=\"" + key + "\" data-i=\"" + i + "\" aria-label=\"" + key + " row " + (i + 1) + "\"><option value=\"\"></option>";
+  let h = "<select data-k=\"" + key + "\" data-i=\"" + i + "\" aria-label=\"" + esc(COLS.concat(TCOLS).find(c => c[0] === key)[1]) + ", row " + (i + 1) + "\"><option value=\"\"></option>";
   let found = false;
   list.forEach(o => { const sel = val != null && String(val) === o; if (sel) found = true; h += "<option" + (sel ? " selected" : "") + ">" + esc(o) + "</option>"; });
   if (!found && val != null && val !== "") h += "<option selected>" + esc(val) + "</option>";
@@ -474,7 +479,7 @@ function inputHtml(c, r, i) {
   return "<input type=\"text\" class=\"" + (c[3] || "l") + "\" data-k=\"" + k + "\" data-i=\"" + i + "\" value=\"" + esc(v || "") + "\"" + lab + ">";
 }
 function drawTable() {
-  let h = "<thead><tr class=\"grp\"><th colspan=\"4\">The target</th><th colspan=\"5\">Predicted (before drilling)</th><th colspan=\"3\">What the bit found</th><th colspan=\"6\">The difference (formulas)</th><th colspan=\"3\">Why, and what changes next time</th><th></th></tr><tr>";
+  let h = "<thead><tr class=\"grp\"><th colspan=\"4\">The target</th><th colspan=\"5\">Predicted (before drilling)</th><th colspan=\"3\">What the bit found</th><th colspan=\"6\">The difference (formulas)</th><th colspan=\"3\">Why and what changes next time</th><th></th></tr><tr>";
   COLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
   FCOLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
   TCOLS.forEach(c => h += "<th>" + esc(c[1]) + "</th>");
@@ -489,7 +494,7 @@ function drawTable() {
   $("lb").innerHTML = h + "</tbody>";
 }
 function readInput(el) {
-  const i = +el.dataset.i, k = el.dataset.k;
+  const i = +el.dataset.i, k = el.dataset.k; rows.note = null;
   if (el.type === "number") { const s = el.value.trim(); const v = s === "" ? "" : Number(s); rows[i][k] = (s !== "" && isFinite(v)) ? v : ""; }
   else rows[i][k] = el.value;
 }
@@ -501,7 +506,7 @@ const GCLS = ["g1", "g2", "g3", "g4"];
 // charts are drawn at the width of their box, so the 12 px labels stay 12 px on a phone
 const cw = el => Math.max(300, Math.min(1100, Math.round(el.parentNode.getBoundingClientRect().width || 900)));
 function drawBias(res, gs) {
-  const W = cw($("bias")), x0 = W < 600 ? 118 : 210, x1 = W - 20, sc = v => x0 + (Math.max(-2, Math.min(2, v)) + 2) / 4 * (x1 - x0);
+  const W = cw($("bias")), x0 = W < 600 ? 118 : 210, x1 = W - (W < 600 ? 20 : 44), sc = v => x0 + (Math.max(-2, Math.min(2, v)) + 2) / 4 * (x1 - x0);
   // order: by group as typed, then the rest, as on the one-page
   const order = [];
   gs.forEach((g, gi) => { if (!g) return; rows.forEach((r, j) => { if (r.group && ieq(r.group, g) && isNum(res.L[j].N)) order.push([j, gi, g]); }); });
@@ -511,12 +516,13 @@ function drawBias(res, gs) {
   const H = 40 + order.length * (bh + gap) + new Set(order.map(o => o[2].toLowerCase())).size * ghead + 34 + extra;
   $("bias").setAttribute("viewBox", "0 0 " + W + " " + H);
   k += "<rect class=\"band\" x=\"" + sc(-1) + "\" y=\"20\" width=\"" + (sc(1) - sc(-1)) + "\" height=\"" + (H - 54) + "\"/>";
-  [-2, -1, 0, 1, 2].forEach(v => { k += "<line class=\"" + (v === 0 ? "ax" : "gr") + "\" x1=\"" + sc(v) + "\" x2=\"" + sc(v) + "\" y1=\"20\" y2=\"" + (H - 34) + "\"/>" + t(sc(v), H - 18, v === 0 ? "0" : (v > 0 ? "+" + v : MINUS + (-v)), "", "middle"); });
+  [-2, -1, 0, 1, 2].forEach(v => { k += "<line class=\"" + (v === 0 ? "ax" : "gr") + "\" x1=\"" + sc(v) + "\" x2=\"" + sc(v) + "\" y1=\"20\" y2=\"" + (H - 34) + "\"/>" + t(sc(v), H - 18, v === 0 ? "0" : (v === 2 && order.some(o => res.L[o[0]].N > 2) ? "≥ " : v === -2 && order.some(o => res.L[o[0]].N < -2) ? "≤ " : "") + (v > 0 ? "+" + v : MINUS + (-v)), "", "middle"); });
   k += t(sc(0), 14, "inside the stated range", "", "middle");
   order.forEach(([j, gi, g]) => {
     if (last === null || last.toLowerCase() !== g.toLowerCase()) { y += 6; k += t(8, y + 10, g.charAt(0).toUpperCase() + g.slice(1), "b"); y += ghead - 6; last = g; }
     const r = rows[j], n = res.L[j].N, xa = sc(0), xb = sc(n);
-    k += t(x0 - 10, y + 13, (r.well || "") + " " + (r.target || ""), "", "end");
+    const nm = (r.well || "") + " " + (r.target || ""), mc = W < 600 ? 16 : 30;
+    k += t(x0 - 10, y + 13, nm.length > mc ? nm.slice(0, mc - 1) + "…" : nm, "", "end");
     k += "<rect class=\"" + GCLS[gi] + "\" x=\"" + Math.min(xa, xb) + "\" y=\"" + y + "\" width=\"" + Math.max(1, Math.abs(xb - xa)) + "\" height=\"" + bh + "\" rx=\"2\"/>";
     let note = Math.abs(n) > 1 ? sgn(n, 1) : "";
     if (res.L[j].R === "Hit" && ieq(r.right || "", "no")) note = "right depth, wrong reason";
@@ -542,7 +548,7 @@ function drawChance(S) {
   k += "<line class=\"ax\" x1=\"" + x0 + "\" x2=\"" + x1 + "\" y1=\"60\" y2=\"60\"/>";
   const step = n <= 12 ? 1 : Math.ceil(n / 10);
   for (let v = 0; v <= n; v += step) k += "<line class=\"ax\" x1=\"" + sc(v) + "\" x2=\"" + sc(v) + "\" y1=\"56\" y2=\"64\"/>" + t(sc(v), 100, String(v), "", "middle");
-  k += t(sc((S.B14 + S.C14) / 2), 30, "chance allows " + S.B14 + " to " + S.C14, "", "middle");
+  k += t(Math.max(70, Math.min(CW - 70, sc((S.B14 + S.C14) / 2))), 30, "chance allows " + S.B14 + " to " + S.C14, "", "middle");
   k += "<circle class=\"dot\" cx=\"" + sc(S.B12) + "\" cy=\"60\" r=\"8\"/>" + t(sc(S.B12), 130, S.B12 + " inside", "b", "middle");
   svg($("chance"), k);
   $("ch-cap").textContent = "Tops inside the stated range, of " + n + " judged, at " + Math.round(S.B5 * 100) + "% confidence. Grey: what honest ranges give at least nine times in ten.";
@@ -561,9 +567,12 @@ function drawCauses(S) {
 }
 function render() {
   const gs = groups(), cf = conf();
-  const errs = [];
+  const errs = (rows.note || []).slice();
   if (cf === "" || !(cf > 0 && cf < 1)) errs.push("Confidence must be above 0 % and below 100 %; the chance band and the multiplier stay blank until it is.");
+  else if (cf <= 0.01) errs.push("Confidence is typed in percent: 80, not 0.8.");
   rows.forEach((r, i) => { if (isNum(r.rng) && r.rng <= 0) errs.push("Row " + (i + 1) + ": a stated range of zero or less gives a blank, as in the workbook."); });
+  rows.forEach((r, i) => { if (isNum(r.ptop) && isNum(r.atop) && Math.max(Math.abs(r.ptop), Math.abs(r.atop)) < 40) errs.push("Row " + (i + 1) + ": both tops are close to sea level. If you typed 1,900, type 1900: some browsers read the comma as a decimal point."); });
+  rows.forEach((r, i) => { if (r.ptop < 0 && r.atop < 0) errs.push("Row " + (i + 1) + ": both tops are negative, so above sea level. If they are below it, type them without the minus sign: with it, deeper reads as shallower."); });
   $("errs").hidden = !errs.length; $("errs").innerHTML = errs.length ? "<ul>" + errs.map(e => "<li>" + esc(e) + "</li>").join("") + "</ul>" : "";
   const res = compute(rows, cf, gs, DATA.causes), S = res.S;
   document.querySelectorAll("#lb td.f").forEach(td => {
@@ -574,26 +583,28 @@ function render() {
   const gl = S.groups.filter(g => g.name && g.n);
   let fa = "";
   if (gl.length) {
-    fa = gl.map(g => g.name.charAt(0).toUpperCase() + g.name.slice(1) + ": " + g.n + " tops, mean error " + sgn(g.mean, 1) + " m, " + g.deeper + " deeper and " + g.shallower + " shallower, " + pct(g.inside, 0) + " inside the range.").join(" ");
-    const one = gl.filter(g => g.n >= 3 && (g.deeper === g.n || g.shallower === g.n));
-    if (one.length) fa += " All " + one[0].n + " " + one[0].name + " tops came in " + (one[0].deeper === one[0].n ? "deep" : "shallow") + ": that is a bias, not scatter.";
+    fa = gl.map(g => g.name.charAt(0).toUpperCase() + g.name.slice(1) + ": " + g.n + (g.n === 1 ? " top" : " tops") + ", mean error " + sgn(g.mean, 1) + " m, " + g.deeper + " deeper and " + g.shallower + " shallower, " + pct(g.inside, 0) + " inside the range.").join(" ");
+    const one = gl.filter(g => g.n >= 5 && (g.deeper === g.n || g.shallower === g.n));
+    one.forEach(g => fa += " All " + g.n + " " + g.name + " tops came in " + (g.deeper === g.n ? "deep" : "shallow") + ": that is a bias, not scatter.");
   } else fa = "Type group names to see the bias by group.";
+  const out4 = rows.filter(r => xtrim(r.group || "") !== "" && !gs.some(g => g && ieq(g, r.group))).length;
+  if (out4) fa += " " + out4 + (out4 === 1 ? " target has" : " targets have") + " a group that is not typed under Groups: left out here.";
   $("fa-text").textContent = fa;
   $("fb-text").textContent = S.B14 === "" ? "Fill in tops, ranges and a confidence to compare the ranges with chance." :
-    S.B12 + " of " + S.B11 + " tops landed inside ranges signed at " + Math.round(S.B5 * 100) + "%. Chance alone allows anything from " + S.B14 + " to " + S.C14 + ". " + S.B15 + (isNum(S.B16) ? " Range multiplier that would have held the stated confidence: " + fix(S.B16, 2) + "." : "");
+    S.B12 + " of " + S.B11 + " tops landed inside ranges signed at " + Math.round(S.B5 * 100) + "%. Chance alone allows anything from " + S.B14 + " to " + S.C14 + ". " + (S.B15 === READ_OK ? "Within what chance allows: check the groups in A for bias." : S.B15 + ".") + (isNum(S.B16) ? " Range multiplier that would have held the stated confidence: " + fix(S.B16, 2) + "." : "");
   const wrong = rows.map((r, j) => [r, res.L[j]]).filter(([r, o]) => o.R === "Hit" && ieq(r.right || "", "no"));
   const top = S.causes.filter(c => c.n > 0 && c.name !== DATA.causes[0]).sort((a, b) => b.n - a.n)[0];
   $("fc-text").textContent = (S.B37 + " hit" + (S.B37 === 1 ? "" : "s") + " with the reasoning wrong" + (wrong.length ? ": " + wrong.map(([r]) => (r.well || "") + " " + (r.target || "")).join(", ") : "") + ". ") +
-    (top ? "The cause that repeats most: " + top.name.toLowerCase() + ", " + top.n + " of " + S.B8 + " targets." : "");
+    (!top ? "" : top.n < 2 ? "No cause repeats yet." : "The cause that repeats most: " + S.causes.filter(c => c.n === top.n && c.name !== DATA.causes[0]).map(c => c.name.toLowerCase()).join(" and ") + ", " + top.n + " of " + rows.filter(r => r.cause).length + " targets.");
   drawBias(res, gs); drawChance(S); drawCauses(S);
   // verdict
   const v = $("verdict");
   v.className = "verdict " + (S.B15 === READ_OK ? "clear" : "marginal");
   v.innerHTML = S.B15 === "" ? "<div class=\"v\">No reading yet</div>" : "<div class=\"v\">" + esc(S.B15) + "</div><div class=\"s\">" + S.B12 + " of " + S.B11 + " inside; chance allows " + S.B14 + " to " + S.C14 + ".</div>";
   $("stats").innerHTML = [[sgn(S.B9, 1) + " m", "mean depth error (bias)"], [fix(S.B10, 1) + " m", "mean absolute depth error"], [S.B12 + " of " + S.B11, "tops inside the stated range"], [fix(S.B16, 2), "range multiplier at the stated confidence"]]
-    .map(s => "<div class=\"stat\"><div class=\"n\">" + esc(s[0]) + "</div><div class=\"l\">" + esc(s[1]) + "</div></div>").join("");
+    .map(s => "<div class=\"stat\"><div class=\"n\">" + esc(/\d/.test(s[0]) ? s[0] : "\u2013") + "</div><div class=\"l\">" + esc(s[1]) + "</div></div>").join("");
   const sumRows = [
-    ["Targets with a depth result", S.B8], ["Mean depth error, m (bias; + = deeper than predicted)", sgn(S.B9, 1), "Close to zero means no systematic shift overall. Check it by group below."],
+    ["Targets with a depth result", S.B8], ["Mean depth error, m (bias; + = deeper than predicted)", sgn(S.B9, 1), "Close to zero: no shift seen overall. Check it by group below."],
     ["Mean absolute depth error, m", fix(S.B10, 1)], ["Tops judged against a stated range", S.B11], ["Tops inside the stated range", S.B12], ["Share inside the stated range", pct(S.B13, 0)],
     ["Tops inside that chance alone allows (90% band)", S.B14 === "" ? "" : "from " + S.B14 + " to " + S.C14, "With honest ranges, the count inside lands in this band at least nine times in ten. Few targets, wide band."],
     ["Range multiplier that would have held the stated confidence", fix(S.B16, 2), "Above 1: past ranges were too narrow by this factor. It mixes all groups: remove group bias first."],
@@ -619,19 +630,28 @@ function renderChecks() {
 }
 // CSV, on the device only
 const CSVCOLS = COLS.map(c => c[0]).concat(TCOLS.map(c => c[0]));
-const SRCLINE = "# how-sure 01 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/01";
+const SRCLINE = "# how-sure 01 v1.9 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/01";
   function toCsv() {
   const q = v => { const s = v == null ? "" : String(v); return /[",\n;]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s; };
   return [CSVCOLS.join(",")].concat(rows.map(r => CSVCOLS.map(k => q(r[k])).join(","))).join("\n") + "\n" + SRCLINE + "\n";
 }
 function parseCsv(txt) {
+  const l1 = txt.split(/\r?\n/).find(l => l !== "" && l[0] !== "#") || "", sep = l1.indexOf(";") >= 0 && l1.indexOf(",") < 0 ? ";" : ","; // Excel in many countries writes ; between cells and a decimal comma
   const out = []; let row = [], f = "", inq = false;
   for (let i = 0; i < txt.length; i++) { const ch = txt[i];
     if (inq) { if (ch === "\"") { if (txt[i + 1] === "\"") { f += "\""; i++; } else inq = false; } else f += ch; }
-    else if (ch === "\"") inq = true; else if (ch === ",") { row.push(f); f = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x !== "") && !/^#/.test(row[0])) out.push(row); row = []; } else f += ch; }
+    else if (ch === "\"") inq = true; else if (ch === sep) { row.push(f); f = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x !== "") && !/^#/.test(row[0])) out.push(row); row = []; } else f += ch; }
   if (f !== "" || row.length) { row.push(f); if (row.some(x => x !== "") && !/^#/.test(row[0])) out.push(row); }
-  const head = out.shift() || []; const NUMK = COLS.filter(c => c[2] === "num").map(c => c[0]);
-  return out.slice(0, MAXROWS).map(cells => { const r = blankRow(); head.forEach((h, j) => { const k = h.trim(); if (CSVCOLS.indexOf(k) < 0) return; const v = cells[j] == null ? "" : cells[j]; r[k] = NUMK.indexOf(k) >= 0 ? (v.trim() !== "" && isFinite(Number(v)) ? Number(v) : "") : v; }); return r; });
+  const head = (out.shift() || []).map(h => h.trim()), NUMK = COLS.filter(c => c[2] === "num").map(c => c[0]), known = h => CSVCOLS.indexOf(h) >= 0, lost = [], note = [];
+  const res = !head.some(known) ? [] : out.slice(0, MAXROWS).map((cells, i) => { const r = blankRow(); head.forEach((k, j) => { if (!known(k)) return; const v = cells[j] == null ? "" : cells[j], s = v.trim(), x = NUMK.indexOf(k) >= 0 ? Number(sep === ";" ? s.replace(",", ".") : s) : null;
+    if (s !== "" && (x === null ? k === "date" && !/^\d{4}-\d\d-\d\d$/.test(s) : !isFinite(x))) lost.push("row " + (i + 1) + " " + k); else r[k] = x === null ? v : s === "" ? "" : x; }); return r; });
+  if (!head.some(known)) note.push("Open CSV: no known column names in the first line, so nothing was changed. Download CSV gives a file with the right names.");
+  else { const extra = head.filter(h => h !== "" && !known(h));
+    if (!res.length) note.push("Open CSV: no rows under the column names, so nothing was changed.");
+    if (extra.length) note.push("Open CSV: columns not used: " + extra.join(", ") + ".");
+    if (lost.length) note.push("Open CSV: cells not read and left blank: " + lost.slice(0, 5).join(", ") + (lost.length > 5 ? " and " + (lost.length - 5) + " more" : "") + ". Numbers as 1900, not 1,900; dates as 2025-02-10.");
+    if (out.length > MAXROWS) note.push("Open CSV: the file has " + out.length + " rows, the page takes the first " + MAXROWS + "."); }
+  res.note = note; return res;
 }
 function init() {
   rows = clone(DATA.rows);
@@ -649,9 +669,29 @@ function init() {
   $("clear").onclick = () => { rows = [blankRow()]; drawTable(); render(); };
   $("csv-out").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toCsv()], { type: "text/csv" })); a.download = "prediction-vs-result.csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); };
   $("csv-in-btn").onclick = () => $("csv-in").click();
-  $("csv-in").onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const r = parseCsv(String(rd.result)); rows = r.length ? r : [blankRow()]; drawTable(); render(); }; rd.readAsText(f); e.target.value = ""; };
+  $("csv-in").onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const r = parseCsv(String(rd.result)); if (!r.length) { rows.note = r.note; render(); return; } rows = r;
+    const typed = groups().filter(Boolean), names = []; r.forEach(x => { const g = xtrim(x.group || ""); if (g && !names.some(n => ieq(n, g))) names.push(g); });
+    if (names.length && !names.some(n => typed.some(g => ieq(g, n)))) document.querySelectorAll("#groups input").forEach((el, i) => el.value = names[i] || ""); // new file, new groups
+    drawTable(); render(); }; rd.readAsText(f); e.target.value = ""; };
 }
 if (typeof document !== "undefined") init();
+// the result as plain text for a message: counts and errors only, no well names and no depths
+function resultText() {
+  const S = compute(rows, conf(), groups(), DATA.causes).S, by = n => n === 1 ? " top" : " tops";
+  if (!S.B8) return "No targets with a depth result yet.";
+  return [S.B8 + " targets with a depth result: mean depth error " + sgn(S.B9, 1) + ", mean absolute error " + fix(S.B10, 1) + " (units as typed).",
+    S.B14 === "" ? "" : S.B12 + " of " + S.B11 + " tops inside ranges signed at " + Math.round(S.B5 * 100) + "%; chance allows " + S.B14 + " to " + S.C14 + "; range multiplier " + fix(S.B16, 2) + ".",
+    ...S.groups.filter(g => g.name && g.n).map(g => g.name + ": " + g.n + by(g.n) + ", mean error " + sgn(g.mean, 1) + ", " + g.deeper + " deeper, " + g.shallower + " shallower, " + (pct(g.inside, 0) || "no share") + " inside."),
+    "Outcomes: hit " + S.B33 + ", top outside range " + S.B34 + ", wrong fluid " + S.B35 + ", both " + S.B36 + ". Hits with the reasoning wrong: " + S.B37 + ".",
+    "Causes: " + (S.causes.filter(c => c.n > 0).map(c => c.name.toLowerCase() + " " + c.n).join(", ") || "none recorded") + ".",
+    "how-sure, tool 01, " + document.querySelector(".kicker").textContent.split("·").pop().trim() + ": https://balaguroff.com/01"].filter(Boolean).join("\n");
+}
+if (typeof document !== "undefined") {
+  document.querySelector("footer").insertAdjacentHTML("beforebegin", "<p style=\"margin:18px 0 0\"><button type=\"button\" id=\"copy\">Copy the result as text</button> <span class=\"hint\" id=\"copied\"></span></p><pre id=\"copy-text\" hidden style=\"white-space:pre-wrap;font-size:13px\"></pre>");
+  $("copy").onclick = () => { const s = resultText(), say = m => { $("copied").textContent = m + " No well names and no depths in it. Check your group names before you send it."; }; $("copy-text").textContent = s; $("copy-text").hidden = false;
+    (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => say("Copied."), () => say("Select the text below and copy it.")); };
+  ["input", "change", "click"].forEach(ev => document.addEventListener(ev, e => { if (ev !== "click" || e.target.closest("button:not(#copy)")) { $("copy-text").hidden = true; $("copied").textContent = ""; } })); // the text is out of date after any change
+}
 
 </script>
 </body>
