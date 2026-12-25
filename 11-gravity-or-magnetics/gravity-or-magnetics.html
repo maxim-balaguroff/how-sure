@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- how-sure 11 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/11 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 11 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/11 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
-<title>Gravity, magnetics or both?</title>
-<meta name="description" content="A dolerite sill, its top known from seismic. What gravity and magnetics each see from the ground, a UAV or an aircraft, what one field alone cannot tell apart, and which pair of field and data pins the thickness.">
+<title>Gravity data, magnetic data or both?</title>
+<meta name="description" content="A dolerite sill, its top known from seismic. What gravity and magnetics each see from the ground, a UAV or an aircraft, what one field alone cannot tell apart and which data pin the thickness.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gravity, magnetics or both?">
-<meta property="og:description" content="A dolerite sill, its top known from seismic. What gravity and magnetics each see from the ground, a UAV or an aircraft, what one field alone cannot tell apart, and which pair of field and data pins the thickness.">
+<meta property="og:title" content="Gravity data, magnetic data or both?">
+<meta property="og:description" content="A dolerite sill, its top known from seismic. What gravity and magnetics each see from the ground, a UAV or an aircraft, what one field alone cannot tell apart and which data pin the thickness.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/cover.png">
 <meta property="og:image:width" content="2400">
@@ -125,6 +125,7 @@
   footer .send { flex-basis: 100%; }
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   a { color: var(--accent); }
+  .try { font-size: 14.5px; border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 14px; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; }
   .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
   .legend i.d { border-top-style: dashed; }
@@ -165,10 +166,11 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 11 · gravity and magnetics · proposed programme · v1.8</p>
-  <h1>Gravity, magnetics or both?</h1>
-  <p class="lead">A dolerite sill sits in a sedimentary basin, and seismic shows its top. Before a survey is ordered, the page tells you what gravity and magnetics will each see from the ground, a UAV or an aircraft; what one field alone cannot tell apart; and which pair of field and data pins the thickness.</p>
-  <p class="why">Why it matters in petroleum work: the sills of trap provinces lie inside sedimentary basins. Their strong top reflection is easy to pick on seismic; the base, and so the thickness, often is not. Thickness changes the velocity model, the depth of every horizon below, and the drilling plan through hard rock. Gravity and magnetics see the sill from different sides.</p>
+  <p class="kicker">how-sure · tool 11 · gravity and magnetics · proposed programme · v1.9</p>
+  <h1>Gravity data, magnetic data or both?</h1>
+  <p class="lead">For geologists who work in basins with dolerite sills. Seismic shows the top of the sill. Before a survey is ordered, the page tells you what gravity and magnetics will each see from the ground, a UAV or an aircraft; what one field alone cannot tell apart; and which data pin the thickness.</p>
+  <p class="why">Why it matters in petroleum work: the strong top reflection of a sill is easy to pick on seismic. The base often is not, so the thickness stays open. Thickness changes the velocity model, the depth of every horizon below and the drilling plan through hard rock.</p>
+  <p class="why"><b>The built-in example uses synthetic numbers.</b> Your own numbers can give a different answer.</p>
 
   <div class="grid">
     <form class="card inputs" id="form" autocomplete="off" onsubmit="return false">
@@ -178,10 +180,10 @@
           <div class="hint">From seismic, after depth conversion.</div></div>
         <div class="field"><label for="t">Thickness, m</label><input type="number" id="t" min="1" step="10" value="150"></div>
         <div class="field"><label for="W">Width across the line, m</label><input type="number" id="W" min="10" step="500" value="6000"></div>
-        <div class="field"><label for="drho">Density contrast, g/cm³</label><input type="number" id="drho" min="0.001" step="0.01" value="0.25">
-          <div class="hint">Dolerite is often 2.9 to 3.0 g/cm³; carbonate and clastic host rocks about 2.6 to 2.7, salt about 2.2. Density logs beat any table.</div></div>
-        <div class="field"><label for="k">Susceptibility contrast, SI</label><input type="number" id="k" min="0.0001" step="0.005" value="0.02">
-          <div class="hint">Dolerite is often 0.01 to 0.05 SI; altered dolerite can be ten times weaker. Measure it on core.</div></div>
+        <div class="field"><label for="drho">Density contrast, g/cm³</label><input type="number" id="drho" min="0.001" max="1.5" step="0.01" value="0.25">
+          <div class="hint">Dolerite is often 2.9 to 3.0 g/cm³; carbonate and clastic host rocks about 2.6 to 2.7, salt about 2.2: my working ranges, not from a source. Type the difference, not the density of the sill. Density logs beat any table.</div></div>
+        <div class="field"><label for="k">Susceptibility contrast, SI</label><input type="number" id="k" min="0.0001" max="0.5" step="0.005" value="0.02">
+          <div class="hint">Dolerite is often 0.01 to 0.05 SI; altered dolerite can be ten times weaker: my working ranges as well. Measure it on core.</div></div>
         <div class="field"><label for="Fe">Earth's field at the site, nT</label><input type="number" id="Fe" min="20000" max="70000" step="500" value="58000"></div>
       </fieldset>
       <fieldset>
@@ -209,13 +211,14 @@
         <div class="field"><label for="seis">Seismic top, ± m</label><input type="number" id="seis" min="1" step="5" value="40"></div>
         <div class="field"><label for="wrho">Well: density contrast, ± %</label><input type="number" id="wrho" min="1" step="1" value="10"></div>
         <div class="field"><label for="wk">Well: susceptibility, ± %</label><input type="number" id="wk" min="1" step="1" value="20">
-          <div class="hint">One well through the sill: density log and susceptibility on core.</div></div>
+          <div class="hint">One well through the sill: density log and susceptibility on core. The ±10 % and ±20 % are my assumptions. They apply to the contrast: ±10 % of 0.25 is only ±0.025 g/cm³.</div></div>
       </fieldset>
       <button type="button" id="reset">Back to the example</button>
     </form>
 
     <main>
       <div class="verdict" id="verdict" aria-live="polite"><div class="v" id="v-main"></div><div class="s" id="v-sub"></div></div>
+      <p class="try"><b>Try this:</b> in “Seismic top, ± m” type 10 instead of 40. The field is at the end of the form, under “Other data”; on a computer it comes into view when you scroll to table 3. A top picked four times sharper looks like the way to pin the thickness, but in the row “Gravity + seismic top” of table 3 the thickness moves only from ±33&nbsp;% to ±32&nbsp;%. Gravity sees thickness × density contrast. A sharper top does not split the two.</p>
       <div class="stats">
         <div class="stat"><div class="n" id="s-g"></div><div class="l" id="s-g-l">gravity peak, mGal</div></div>
         <div class="stat"><div class="n" id="s-gr"></div><div class="l">gravity peak ÷ noise</div></div>
@@ -225,7 +228,7 @@
       <figure>
         <svg id="chart" viewBox="0 0 680 540" role="img" aria-labelledby="chart-title chart-desc">
           <title id="chart-title">Gravity and magnetic profiles across the sill, with a cross-section below</title>
-          <desc id="chart-desc">Upper panel: gravity along a line across the sill for the chosen platform, an alternative sill with the same mass, and the noise band. Middle panel: the magnetic profile and an alternative with the same susceptibility times thickness. Lower panel: the sill in cross-section, the seismic top and the well.</desc>
+          <desc id="chart-desc">Upper panel: gravity along a line across the sill for the chosen platform, the noise band and an alternative sill with the same mass. Middle panel: the magnetic profile and an alternative with the same susceptibility times thickness. Lower panel: the sill in cross-section, the seismic top and the well.</desc>
         </svg>
         <div class="legend"><span><i style="border-color:var(--grav)"></i>gravity</span><span><i style="border-color:var(--mag)"></i>magnetics</span><span><i class="d" style="border-color:var(--alt)"></i>thickness × 1.5, contrast ÷ 1.5</span><span><i class="b"></i>± noise of one reading</span></div>
       </figure>
@@ -236,7 +239,7 @@
           <thead><tr><th>Field and platform</th><th class="hcol">Height, m</th><th>Peak</th><th>Noise</th><th>÷ noise</th><th>Verdict</th></tr></thead>
           <tbody></tbody>
         </table></div>
-        <p class="tablenote" id="noise-src">Ground gravity: about 0.03 mGal when station heights come from GNSS to ±10 cm (Seigel, 1995). Moving-platform gravity is far noisier: one airborne system quotes 0.2 mGal at 2.2 to 4 km resolution from fixed-wing aircraft (Sander Geophysics); strapdown systems on aircraft and UAVs report sub-mGal up to 2 mGal (Vyazmin and Golovan, 2023). The UAV preset, 2 mGal at 1 km, is my assumption for a small, low, slow UAV: a quadcopter reached 2–3 mGal RMS along repeated lines (Dale et al., 2026; resolution not given in the abstract), and a large helicopter-type UAV at 25 m/s, flown at 340–420 m above the ellipsoid, gave a repeat-line scatter of 0.61 mGal at 1.25 km (Vyazmin and Golovan, 2023). Magnetic presets are my assumption, not from a source: 1 nT on the ground, and 0.5 nT from a UAV or a fixed-wing aircraft, the value in the example of tool 02. For comparison: a noise envelope of about ±0.05 nT in one fixed-wing UAV survey (reviewed by Zheng et al., 2021), and noise limits of &lt; 1 to &lt; 10 nT set in earlier UAV studies (listed by Tuck et al., 2021).</p>
+        <p class="tablenote" id="noise-src">Ground gravity: about 0.03 mGal when station heights come from GNSS to ±10 cm (Seigel, 1995). Moving-platform gravity is far noisier: one airborne system quotes 0.2 mGal at 2.2 to 4 km resolution from fixed-wing aircraft (Sander Geophysics); strapdown systems on aircraft and UAVs report sub-mGal up to 2 mGal (Vyazmin and Golovan, 2023). The UAV preset, 2 mGal at 1 km, is my assumption for a small, low, slow UAV: a quadcopter reached 2–3 mGal RMS along repeated lines (Dale et al., 2026; resolution not given in the abstract) and a large helicopter-type UAV at 25 m/s, flown at 340–420 m above the ellipsoid, gave a repeat-line scatter of 0.61 mGal at 1.25 km (Vyazmin and Golovan, 2023). Magnetic presets are my assumption, not from a source: 1 nT on the ground and 0.5 nT from a UAV or a fixed-wing aircraft, the value in the example of tool 02. For comparison: a noise envelope of about ±0.05 nT in one fixed-wing UAV survey (reviewed by Zheng et al., 2021) and noise limits of &lt; 1 to &lt; 10 nT set in earlier UAV studies (listed by Tuck et al., 2021).</p>
       </div>
 
       <div class="card">
@@ -250,15 +253,16 @@
       </div>
 
       <div class="card">
-        <h3>3. Which pair pins it</h3>
+        <h3>3. Which data pin the thickness</h3>
         <div class="tablewrap"><table id="pairs" aria-label="Spread of each unknown for each set of data">
           <thead><tr><th>Data used</th><th>Top, ± m</th><th>Edge, ± m</th><th>Mass, ± %</th><th>Thickness, ± %</th></tr></thead>
           <tbody></tbody>
         </table></div>
-        <p class="tablenote">Spreads are one standard deviation, after the data, starting from what a geologist would assume without them (see Rules). Mass is density contrast × thickness. Thickness: ±15 % or better is pinned, to ±30 % is loose, beyond that not resolved.</p>
+        <p class="tablenote">Spreads are one standard deviation, after the data, starting from what a geologist would assume without them (see Rules). Mass is density contrast × thickness. Thickness: ±15 % or better is pinned, to ±30 % is loose, beyond that not resolved. The green row is the smallest set of data that pins the thickness, or the best one when none does.</p>
         <p id="pair-text" style="margin:10px 0 0"></p>
       </div>
-      <p style="margin:0;font-size:14px;color:var(--ink-2)">Magnetics on its own, with line spacing, sensor height and two bodies side by side: <a href="https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html">tool 02, What must the survey resolve?</a></p>
+      <p class="try"><b>Your own sill, about an hour:</b> take the depth to the top and its ± from seismic, the contrasts from a density log and core, the noise from the operator's specification. You leave with one line for the survey request: which data you need and which you do not. The numbers stay on your device.</p>
+      <p class="try" style="margin-bottom:0"><b>Next:</b> this page tells you which data pin the thickness of the sill. Is the structure under it real? That is <a href="https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html">tool 12, Is the structure on the seismic map real?</a> For magnetics on its own (line spacing, sensor height, two bodies side by side) use <a href="https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html">tool 02, What must the magnetic survey detect?</a></p>
     </main>
   </div>
 
@@ -268,8 +272,8 @@
       <ul>
         <li>The sill is a horizontal slab, long along strike, with a flat top and base. Gravity is the textbook closed form for a 2D rectangle (Blakely, 1995). Over the middle of a wide sill it tends to the Bouguer slab, 2πGΔρt: 0.042 mGal per metre of sill per g/cm³ of contrast.</li>
         <li>Magnetics uses the same slab in a vertical field with induced magnetisation, as in tool 02: k F / 2π times the angle the top subtends at the sensor minus the angle the base subtends. Over a sill many times wider than its depth the two cancel in the middle and the signal sits at the edges; the width of the edge anomaly carries the depth.</li>
-        <li>Moving-platform gravity is filtered. The page smooths the profile with a Gaussian filter that keeps half the amplitude at twice the resolution length, and counts one independent reading per resolution length or reading spacing, whichever is longer.</li>
-        <li>Which pair pins it: a linearised least-squares analysis with six unknowns (top, thickness, density contrast, susceptibility contrast, two edges), the readings with their noise, and what is known beforehand. The table shows how far each unknown can still move.</li>
+        <li>Moving-platform gravity is filtered. The page smooths the profile with a Gaussian filter that keeps half the amplitude at twice the resolution length. It counts one independent reading per resolution length or reading spacing, whichever is longer.</li>
+        <li>Which data pin the thickness: a linearised least-squares analysis with six unknowns (top, thickness, density contrast, susceptibility contrast, two edges), the readings with their noise and what is known beforehand. The table shows how far each unknown can still move.</li>
       </ul>
     </section>
     <section>
@@ -277,20 +281,21 @@
       <ul>
         <li><b>Visible:</b> peak at least 5 × the noise of one reading is clear, 2 to 5 × marginal, under 2 × lost, as in tool 02. Gravity peak: over the middle of the sill. Magnetic peak: the largest value along the line; the low beyond the edge adds to the swing.</li>
         <li><b>Same data:</b> two sills whose profiles differ by less than 2 × the noise of one reading are counted as the same data on one reading; table 3 shows what the whole line of readings can still tell. Tests: thickness × 1.5 with the contrast ÷ 1.5; top 20 % deeper with the contrast refitted by least squares.</li>
-        <li><b>Before the data:</b> top ±25 % of its depth; thickness, density contrast and susceptibility ±50 %; edges ±1 km. Seismic replaces the top with its own ± m. A well replaces the density contrast and the susceptibility with its own ± %. Its top and thickness hold only at the well, so the page does not carry them across the sill.</li>
+        <li><b>Before the data:</b> top ±25 % of its depth; thickness, density contrast and susceptibility ±50&nbsp;%; edges ±1 km. Seismic replaces the top with its own ± m. A well replaces the density contrast and the susceptibility with its own ± %. Its top and thickness hold only at the well, so the page does not carry them across the sill.</li>
         <li><b>Readings:</b> gravity one per reading spacing or resolution length, whichever is longer; magnetics one per 100 m. Profile: the sill and five times its depth on each side.</li>
-        <li>The thresholds 5 × and 2 ×, the tests and the ±15 % and ±30 % bands are my conventions.</li>
+        <li>The thresholds 5 × and 2 ×, the tests and the ±15&nbsp;% and ±30&nbsp;% bands are my conventions.</li>
       </ul>
     </section>
     <section>
       <h2>Limits</h2>
       <ul>
         <li>A 2D sill with flat top and base, uniform rock, flat ground. Real sills step between levels, thin out and have feeders; the page shows the trade-offs, not a model of a real sill.</li>
-        <li>Vertical field and induced magnetisation only, which suits high magnetic latitudes. Dolerites often carry strong remanence, which can change the sign of the magnetic anomaly; core measurements tell.</li>
+        <li>Vertical field and induced magnetisation only. At lower magnetic latitudes the magnetic anomaly of a long sill changes shape and keeps only a share of its strength, sin²I + cos²I·sin²β (I inclination, β strike from magnetic north), the same rule as in tool 02. The magnetic peaks are then a guide only, but table 3 still works: divide the magnetic noise by this share and type the field of the site. Over the UAE the inclination is about 34° to 41° and the field 43,000 to 45,000 nT (Ali et al., 2017; IGRF-14, December 2026). The weakest case there is a sill striking north at 34°, share 0.31: type 1.6 instead of 0.5 as the UAV magnetic noise and 43000 instead of 58000 as the Earth's field. In the example the edges from magnetics go from ±14 to ±58 m, no thickness moves by more than 1.3 % and the gravity rows do not change.</li>
+        <li>Dolerites often carry strong remanence, which can change the sign of the magnetic anomaly; core measurements tell.</li>
         <li>The magnetic noise is instrument and survey noise only. In trap provinces, shallow lavas, tuffs and other sills add geological magnetic noise, which can be much larger. The UAV itself makes interference near the sensor, with peaks of 21.4 to 574.2 nT on four mapped UAVs (Tuck et al., 2021); the sensor is moved away from it or the interference is compensated.</li>
         <li>The regional field and other density contrasts (salt, basement) are not modelled. In practice the sill is separated from a regional trend, which adds its own error; the noise figures do not include it.</li>
         <li>Noise is independent between readings. Levelling errors and other correlated noise make things worse.</li>
-        <li>Linearised: the spreads hold for small changes around the sill you describe. A real design and inversion run in 3D with all wells and horizons. The page frames the question; it does not replace the operator's design.</li>
+        <li>Linearised: the spreads hold for small changes around the sill you describe. A real design and inversion run in 3D with all wells and horizons. For a 3D model with the field inclination of your site there are open-source programs: <a href="https://patrick-cole.github.io/pygmi/" rel="noopener noreferrer">PyGMI</a> (graphical interface) and <a href="https://simpeg.xyz/" rel="noopener noreferrer">SimPEG</a> (Python package). The page frames the question; it does not replace the operator's design.</li>
       </ul>
     </section>
   </div>
@@ -299,17 +304,17 @@
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
-    <p>Each check compares the page with an answer worked out another way: by hand from textbook relations, or by an independent calculation that sums line masses and line dipoles over the sill instead of using the page's closed forms (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/11-gravity-or-magnetics/physics_ref.py"><code>physics_ref.py</code></a> in the repository). Change the code and break a formula, and a row turns FAIL.</p>
+    <p>Each check compares the page with an answer worked out another way: by hand from textbook relations, or by an independent calculation that sums line masses and line dipoles over the sill instead of using the page's closed forms (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/11-gravity-or-magnetics/physics_ref.py"><code>physics_ref.py</code></a> in the repository). Change the code and break a formula: a row turns FAIL.</p>
     <div class="tablewrap"><table id="checks"><thead><tr><th>Check</th><th>Expected</th><th>Page</th><th class="tol">Tolerance</th><th class="src">Source</th><th></th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=11" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=11" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no survey data. Its sill is not the one in tool 12.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Seigel (1995), <i>A Guide to High Precision Land Gravimeter Surveys</i>, Scintrex; Sander Geophysics, AIRGrav specifications, sgl.com; Vyazmin and Golovan (2023), doi:10.1007/1345_2023_219; Dale et al. (2026), <i>IAG Symposia</i> 158, doi:10.1007/1345_2025_303; Zheng et al. (2021), <i>Drones</i> 5(3):93, mdpi.com/2504-446X/5/3/93; Tuck et al. (2021), <i>Geoscientific Instrumentation, Methods and Data Systems</i> 10, doi:10.5194/gi-10-101-2021.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Seigel (1995), <i>A Guide to High Precision Land Gravimeter Surveys</i>, Scintrex; Sander Geophysics, AIRGrav specifications, sgl.com; Vyazmin and Golovan (2023), doi:10.1007/1345_2023_219; Dale et al. (2026), <i>IAG Symposia</i> 158, doi:10.1007/1345_2025_303; Zheng et al. (2021), <i>Drones</i> 5(3):93, mdpi.com/2504-446X/5/3/93; Tuck et al. (2021), <i>Geoscientific Instrumentation, Methods and Data Systems</i> 10, doi:10.5194/gi-10-101-2021; Ali et al. (2017), <i>Tectonophysics</i> 712–713, doi:10.1016/j.tecto.2017.06.006; IGRF-14, British Geological Survey calculator, geomag.bgs.ac.uk.</span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -423,6 +428,7 @@ const COMBOS = [
   { label: "Magnetics alone", g: 0, m: 1, s: 0, w: 0 },
   { label: "Magnetics + well", g: 0, m: 1, s: 0, w: 1 },
   { label: "Gravity + magnetics", g: 1, m: 1, s: 0, w: 0 },
+  { label: "Both fields + seismic top", g: 1, m: 1, s: 1, w: 0 },
   { label: "Both fields + seismic top + well", g: 1, m: 1, s: 1, w: 1 }
 ];
 function tClass(t) { return t <= PIN ? "clear" : t <= LOOSE ? "marginal" : "below"; }
@@ -430,7 +436,9 @@ const TWORD = { clear: "pinned", marginal: "loose", below: "not resolved" };
 
 /* ---------- reading the form ---------- */
 const NUM_IDS = ["depth", "t", "W", "drho", "k", "Fe", "seis", "wrho", "wk"];
-const MINS = { depth: 0, t: 1, W: 10, drho: 0.001, k: 0.0001, Fe: 1000, seis: 1, wrho: 1, wk: 1 };
+const MINS = { depth: 0, t: 1, W: 10, drho: 0.001, k: 0.0001, Fe: 20000, seis: 1, wrho: 1, wk: 1 }, MAXS = { drho: 1.5, k: 0.5, Fe: 70000 };
+const WHOLE = ["depth", "t", "W", "Fe", "seis", "h", "gL", "gs"];   // metres and nT: 1.500 here is 1,500 typed with a comma
+let wrong = [];
 function buildPlatformTable() {
   $("pl-body").innerHTML = PFIELDS.map(([key, label, min, step]) => `<tr><td>${label}</td>` + PLAT.map(p => `<td><input type="number" id="p-${p}-${key}" min="${min}" step="${step}" aria-label="${PCAP[p]}: ${label}"></td>`).join("") + "</tr>").join("");
 }
@@ -441,10 +449,16 @@ function setModel(m) {
 }
 function readModel() {
   let ok = true;
-  const num = (el, min) => { const v = parseFloat(el.value); const bad = !isFinite(v) || v < min; el.setAttribute("aria-invalid", bad ? "true" : "false"); if (bad) ok = false; return v; };
+  wrong = [];
+  const num = (el, min, max, whole, name) => {
+    const s = el.value.trim(), v = parseFloat(s), comma = /^0\d/.test(s) || (whole && /^\d{1,3}\.\d{3}$/.test(s)), bad = !isFinite(v) || v < min || v > max || comma;
+    el.setAttribute("aria-invalid", bad ? "true" : "false");
+    if (bad) { ok = false; wrong.push({ comma, text: comma ? name : `${name} (${max < Infinity ? `${min} to ${max}` : `${min} or more`})` }); }
+    return v;
+  };
   const m = { pl: {} };
-  for (const id of NUM_IDS) m[id] = num($(id), MINS[id]);
-  for (const p of PLAT) { m.pl[p] = {}; for (const [key, , min] of PFIELDS) m.pl[p][key] = num($(`p-${p}-${key}`), key === "gn" || key === "mn" ? Math.max(min, 1e-9) : min); }
+  for (const id of NUM_IDS) m[id] = num($(id), MINS[id], id in MAXS ? MAXS[id] : Infinity, WHOLE.includes(id), document.querySelector(`label[for=${id}]`).textContent);
+  for (const p of PLAT) { m.pl[p] = {}; for (const [key, label, min] of PFIELDS) m.pl[p][key] = num($(`p-${p}-${key}`), min, Infinity, WHOLE.includes(key), `${PCAP[p]}: ${label}`); }
   for (const p of PLAT) for (const key of ["gn", "mn", "gs"]) if (!(m.pl[p][key] > 0)) { ok = false; $(`p-${p}-${key}`).setAttribute("aria-invalid", "true"); }
   m.gp = document.querySelector("input[name=gp]:checked").value;
   m.mp = document.querySelector("input[name=mp]:checked").value;
@@ -455,6 +469,7 @@ function readModel() {
 function fmt(v, d) { if (!isFinite(v)) return "–"; const a = Math.abs(v); const p = d !== undefined ? d : a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : a >= 0.1 ? 3 : 4; return v.toLocaleString("en-US", { minimumFractionDigits: p, maximumFractionDigits: p }); }
 function fmtR(r) { return r >= 10 ? fmt(r, 0) : r >= 0.1 ? fmt(r, 1) : "under 0.1"; }
 function pct(v) { return v >= 99.5 ? fmt(v, 0) : v >= 10 ? fmt(v, 0) : fmt(v, 1); }
+function pctT(v) { const r = Math.round(v); return r === PIN || r === LOOSE ? fmt(v, 1) : pct(v); }   // one decimal next to the limits, so that 15 is never both pinned and loose
 
 /* ---------- drawing ---------- */
 const NS = "http://www.w3.org/2000/svg";
@@ -509,7 +524,13 @@ function draw(m) {
 
 /* ---------- the answer ---------- */
 function render() {
-  const m = readModel(); if (!m) return;
+  const m = readModel(), mini = $("mini");
+  if (!m) {   // say it: the numbers below are not the answer to what is typed now
+    $("verdict").className = "verdict below"; $("v-main").textContent = `Check the field${wrong.length > 1 ? "s" : ""} marked in red: ${wrong.map(w => w.text).join("; ")}.`;
+    $("v-sub").textContent = (wrong.some(w => w.comma) ? "Type 1500 instead of 1,500 and 0.25 instead of 0,25: browsers read the comma in different ways. " : "") + "The numbers below still belong to the last valid inputs.";
+    mini.textContent = "Check the fields marked in red"; mini.className = "mini below" + (mini.classList.contains("show") ? " show" : "");
+    return;
+  }
   const half = halfLen(m), q = qOf(m), pg = m.pl[m.gp], pm = m.pl[m.mp];
   const gP = gravPeak(q, pg), mP = magPeak(q, pm, half), gR = gP / pg.gn, mR = mP / pm.mn;
   $("s-g").textContent = fmt(gP); $("s-g-l").textContent = `gravity peak, mGal (${PNAME[m.gp]})`;
@@ -525,25 +546,25 @@ function render() {
   const r = k => res[k].r;
   // 2. one field alone
   const A = ambiguity(m), sameG = A.gMass < MARGINAL * pg.gn, sameM = A.mKt < MARGINAL * pm.mn;
-  $("a-g1").innerHTML = `<p><b>Gravity: thickness or density?</b> A sill ${fmt(m.t * ALT_T, 0)} m thick with a contrast of ${fmt(m.drho / ALT_T, 3)} g/cm³ differs from yours by at most ${fmt(A.gMass)} mGal, ${fmtR(A.gMass / pg.gn)} × the noise ${sameG ? "of one reading: the same data." : "of one reading: just distinguishable on clean data."}</p><p class="rule">Gravity measures mass per area, density contrast × thickness.</p>`;
+  $("a-g1").innerHTML = `<p><b>Gravity: thickness or density?</b> A sill ${fmt(m.t * ALT_T, 0)} m thick with a contrast of ${fmt(m.drho / ALT_T, 3)} g/cm³ differs from yours by at most ${fmt(A.gMass)} mGal, ${fmtR(A.gMass / pg.gn)} × the noise ${sameG ? "of one reading: the same data." : A.gMass < CLEAR * pg.gn ? "of one reading: just distinguishable on clean data." : "of one reading: distinguishable, because the base lies much deeper."}</p><p class="rule">Gravity measures mass per area, density contrast × thickness.</p>`;
   const gDeepSame = A.gDeep.r < MARGINAL * pg.gn;
   $("a-g2").innerHTML = `<p><b>Gravity: where is the top?</b> Put the top ${fmt(m.depth * ALT_DZ, 0)} m deeper and raise the contrast ${fmt((A.gDeep.a - 1) * 100, 0)} %: the profiles differ by ${fmt(A.gDeep.r)} mGal, ${fmtR(A.gDeep.r / pg.gn)} × the noise. ${gDeepSame ? `No single reading tells the two apart. The whole line places the top to ±${fmt(r(0).z, 0)} m (table 3); the seismic top gives ±${fmt(m.seis, 0)} m directly.` : `Gravity sees the difference; the whole line places the top to ±${fmt(r(0).z, 0)} m (table 3).`}</p><p class="rule">The edges of the gravity profile carry the depth; the middle carries the mass.</p>`;
   $("a-m1").innerHTML = `<p><b>Magnetics: thickness or susceptibility?</b> ${fmt(m.t * ALT_T, 0)} m with ${fmt(m.k / ALT_T, 4)} SI differs from yours by at most ${fmt(A.mKt)} nT, ${fmtR(A.mKt / pm.mn)} × the noise ${sameM ? "of one reading: the same data." : "of one reading: distinguishable, because the base moves the edge anomaly."}</p><p class="rule">For a sill thinner than its depth, magnetics measures susceptibility × thickness.</p>`;
   const mDeepSame = A.mDeep.r < MARGINAL * pm.mn;
-  $("a-m2").innerHTML = `<p><b>Magnetics: where is the top?</b> Top ${fmt(m.depth * ALT_DZ, 0)} m deeper, susceptibility refitted: the edge anomaly differs by ${fmt(A.mDeep.r)} nT, ${fmtR(A.mDeep.r / pm.mn)} × the noise. ${mDeepSame ? "Here magnetics cannot tell the depth either." : "Magnetics sees the top and the edges: the width of the edge anomaly gives the depth."}</p><p class="rule">The flanks of the magnetic anomaly are as wide as the top is deep, and they do not trade with susceptibility.</p>`;
+  $("a-m2").innerHTML = `<p><b>Magnetics: where is the top?</b> Top ${fmt(m.depth * ALT_DZ, 0)} m deeper, susceptibility refitted: the edge anomaly differs by ${fmt(A.mDeep.r)} nT, ${fmtR(A.mDeep.r / pm.mn)} × the noise. ${mDeepSame ? "Here magnetics cannot tell the depth either." : "Magnetics sees the top and the edges: the width of the edge anomaly gives the depth."}</p><p class="rule">The flanks of the magnetic anomaly are as wide as the top is deep and they do not trade with susceptibility.</p>`;
 
   // 3. pairs
   const nItems = c => c.g + c.m + c.s + c.w;
   const pinned = res.filter(x => x.r.t <= PIN).sort((a, b) => nItems(a.c) - nItems(b.c) || a.r.t - b.r.t);
   const best = pinned[0] || res.slice().sort((a, b) => a.r.t - b.r.t)[0];
-  $("pairs").querySelector("tbody").innerHTML = res.map(x => `<tr class="${x === best ? "best" : ""}"><td>${x.c.label}</td><td>${fmt(x.r.z, 0)}</td><td>${fmt(x.r.edge, 0)}</td><td>${pct(x.r.mass)}</td><td>${pct(x.r.t)} <span class="tag ${tClass(x.r.t)}">${TWORD[tClass(x.r.t)]}</span></td></tr>`).join("");
-  $("pair-text").innerHTML = `Gravity + seismic top: the top moves from ±${fmt(r(0).z, 0)} m to ±${fmt(r(1).z, 0)} m, so the mass sits at a known depth, but the thickness stays at ±${pct(r(1).t)} %; with the density from a well it is ±${pct(r(2).t)} %${r(0).mass > LOOSE ? ", no better, because the gravity itself is lost in noise" : ""}. Magnetics + well: the core susceptibility turns the edge anomaly into thickness, ±${pct(r(4).t)} %; magnetics places the edges to ±${fmt(r(3).edge, 0)} m against ±${fmt(r(0).edge, 0)} m from gravity.`;
+  $("pairs").querySelector("tbody").innerHTML = res.map(x => `<tr class="${x === best ? "best" : ""}"><td>${x.c.label}</td><td>${fmt(x.r.z, 0)}</td><td>${fmt(x.r.edge, 0)}</td><td>${pct(x.r.mass)}</td><td>${pctT(x.r.t)} <span class="tag ${tClass(x.r.t)}">${TWORD[tClass(x.r.t)]}</span></td></tr>`).join("");
+  $("pair-text").innerHTML = `Gravity + seismic top: the top moves from ±${fmt(r(0).z, 0)} m to ±${fmt(r(1).z, 0)} m, so the mass sits at a known depth${r(1).t <= PIN ? " and the thickness is" : ", but the thickness stays at"} ±${pctT(r(1).t)} %; with the density from a well it is ±${pctT(r(2).t)} %${r(0).mass > LOOSE ? ", no better, because the gravity itself is lost in noise" : ""}. Magnetics + well: the core susceptibility turns the edge anomaly into thickness, ±${pctT(r(4).t)} %; magnetics places the edges to ±${fmt(r(3).edge, 0)} m against ±${fmt(r(0).edge, 0)} m from gravity.`;
 
   const cls = tClass(best.r.t), V = $("verdict");
   V.className = "verdict " + cls;
-  $("v-main").textContent = pinned.length ? `Thickness pinned to ±${pct(best.r.t)} % by ${best.c.label.toLowerCase()} (pinned: ±15 % or better; a planning figure for the platforms and spreads set above, not a survey result).` : `No set of data here pins the thickness to ±${PIN} %; the best is ±${pct(best.r.t)} % with ${best.c.label.toLowerCase()}.`;
-  $("v-sub").textContent = `Gravity from the ${PNAME[m.gp]}: ${fmt(gP)} mGal, ${fmtR(gR)} × the noise, ${VWORD[verdictOf(gR)]}; it sees mass to ±${pct(r(0).mass)} %. Magnetics from the ${PNAME[m.mp]}: ${fmt(mP)} nT, ${fmtR(mR)} × the noise, ${VWORD[verdictOf(mR)]}; it places the edges to ±${fmt(r(3).edge, 0)} m and the top to ±${fmt(r(3).z, 0)} m.`;
-  const mini = $("mini"); mini.textContent = `Thickness ±${pct(best.r.t)} %: ${best.c.label.toLowerCase()}`; mini.className = "mini " + cls + (mini.classList.contains("show") ? " show" : "");
+  $("v-main").textContent = pinned.length ? `Thickness pinned to ±${pctT(best.r.t)} % by ${best.c.label.toLowerCase()}.` : `No set of data here pins the thickness to ±${PIN} %; the best is ±${pctT(best.r.t)} % with ${best.c.label.toLowerCase()}.`;
+  $("v-sub").textContent = `Both surveys with the seismic top but without a well: ±${pctT(r(6).t)} %, ${TWORD[tClass(r(6).t)]}. Gravity from the ${PNAME[m.gp]}: ${fmt(gP)} mGal, ${fmtR(gR)} × the noise, ${VWORD[verdictOf(gR)]}; it sees mass to ±${pct(r(0).mass)} %. Magnetics from the ${PNAME[m.mp]}: ${fmt(mP)} nT, ${fmtR(mR)} × the noise, ${VWORD[verdictOf(mR)]}; it places the edges to ±${fmt(r(3).edge, 0)} m and the top to ±${fmt(r(3).z, 0)} m. Pinned means ±${PIN} % or better. This is a planning figure for the numbers in the form, not a survey result.`;
+  mini.textContent = `Thickness ±${pctT(best.r.t)} %: ${best.c.label.toLowerCase()}`; mini.className = "mini " + cls + (mini.classList.contains("show") ? " show" : "");
   draw(m);
 }
 
@@ -602,6 +623,7 @@ function runChecks() {
   add("Magnetics alone: edge, ±m", 13.5729, rm.edge, 1e-2, NUM);
   add("Magnetics + well: thickness, ±%", 18.5903, analyse(m, 0, 1, 0, 1).t, 1e-2, NUM);
   add("Both fields + seismic top + well: thickness, ±%", 8.76480, analyse(m, 1, 1, 1, 1).t, 1e-2, NUM);
+  add("Both fields + seismic top, no well: thickness, ±%", 26.0701, analyse(m, 1, 1, 1, 0).t, 1e-2, NUM);
   const mu = JSON.parse(JSON.stringify(EXAMPLE)); mu.gp = "uav";
   add("UAV gravity alone: mass, ±%", 53.6903, analyse(mu, 1, 0, 0, 0).mass, 1e-2, NUM);
 
@@ -626,7 +648,9 @@ const later = () => { clearTimeout(timer); timer = setTimeout(render, 200); };
 document.querySelectorAll("#form input[type=number]").forEach(i => { i.setAttribute("inputmode", "decimal"); i.addEventListener("input", later); });
 document.querySelectorAll("#form input[type=radio]").forEach(i => i.addEventListener("change", render));
 try { new IntersectionObserver(es => $("mini").classList.toggle("show", !es[0].isIntersecting)).observe($("verdict")); } catch (e) {}
-$("mini").addEventListener("click", () => $("verdict").scrollIntoView({ behavior: "smooth", block: "center" }));
+const toAnswer = () => $("verdict").scrollIntoView({ behavior: "smooth", block: "center" });
+$("mini").addEventListener("click", toAnswer);
+$("mini").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toAnswer(); } });
 $("reset").addEventListener("click", () => { setModel(EXAMPLE); render(); });
 setModel(EXAMPLE);
 render();
@@ -640,17 +664,23 @@ try { if (new URLSearchParams(location.search).has("probe")) document.documentEl
   function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
   function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
   var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
-  var h = /^#in=(.*)$/.exec(location.hash);
+  function take() { var h = /^#in=(.*)$/.exec(location.hash);
   if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
     if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
-    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+    else note.textContent = "The link holds a different number of rows: the numbers on the page did not change."; } catch (x) { note.textContent = "The link could not be read: the numbers on the page did not change."; } } }
+  take(); window.addEventListener("hashchange", take);
+  function stale(ev) { if (ev && !ev.isTrusted) return; note.textContent = ""; if (/^#in=/.test(location.hash)) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (x) {} } }
+  f.addEventListener("input", stale);   // once a number changes, the note and the address no longer describe the form
+  document.getElementById("reset").addEventListener("click", function () { stale(); });
   var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
   b.addEventListener("click", function () {
     var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
     try { history.replaceState(null, "", u); } catch (x) {}
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+    var live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+    (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(function () { note.textContent = "Link copied." + (live ? " It opens this page online." : ""); }, function () { note.textContent = "The link is in the address bar." + (live ? " It works on this computer only." : ""); });
   });
   var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+  var hold = document.createElement("p"); hold.className = "hint"; hold.textContent = "It holds your numbers: do not share it if they are confidential."; f.appendChild(hold);
 })();
 </script>
 </body>

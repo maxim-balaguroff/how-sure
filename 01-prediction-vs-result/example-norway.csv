@@ -1,0 +1,61 @@
+well,target,group,basis,date,ptop,rng,pnet,pfluid,atop,anet,afluid,right,cause,lesson
+6307/1-2,JDE,Norwegian Sea,,,1947,50,,,1949,,,,,
+6607/3-1 S,Velocette,Norwegian Sea,,,3380,70,,,3347,,,,,
+25/10-17 S,Gjegnalunden Sleipner Fm.,North Sea,,,3689,150,,,3698.8,,,,,
+25/10-17 S,Gjegnalunden Hugin Fm.,North Sea,,,3589,150,,,3609.3,,,,,
+16/1-35 S,Styggehøe,North Sea,,,2366,100,,,2358,,,,,
+16/1-35 S,Nautgardstinden,North Sea,,,2833,100,,,2900,,,,,
+30/5-4 S,Oswig East Tarbert,North Sea,,,4480,896,,,4590,,,,,
+30/3-11 S,Poseidon,North Sea,,,4313,75,,,4331,,,,,
+6507/4-3 S,Peder,Norwegian Sea,,,3675,40,,,3673,,,,,
+36/1-4 S,Hemispheres,North Sea,,,3032,30,,,3097,,,,,
+6407/1-9,Egyptian Vulture,Norwegian Sea,,,3670,40,,,3684,,,,,
+7122/6-3 S,Rødhette,Barents Sea,,,1900,10,,,1881,,,,,
+7219/11-1,Bask,Barents Sea,,,1831,30,,,1851,,,,,
+6507/4-1,Warka,Norwegian Sea,,,4564,40,,,4582.4,,,,,
+7321/8-2 S,Sandia stø,Barents Sea,,,1516,82,,,1515,,,,,
+7321/8-2 S,Sandia Fruholmen,Barents Sea,,,1543,72,,,1515,,,,,
+6611/1-1,Toutatis,Norwegian Sea,,,1329,50,,,1226,,,,,
+9/2-12,Kathryn,North Sea,,,2986,80,,,2958,,,,,
+32/4-3 S,Gladsheim Statfjord,North Sea,,,1719,40,,,1774.5,,,,,
+32/4-3 S,Gladsheim Sognefjord,North Sea,,,1216,20,,,1200,,,,,
+32/4-3 S,Gladsheim Johansen,North Sea,,,1647,40,,,1698,,,,,
+2/1-17 S,Kark North Eldfisk,North Sea,,,4101,100,,,4096,,,,,
+30/12-2,Nipa,North Sea,,,3006,60,,,3010,,,,,
+6407/3-2 S,Lanterna Åre,Norwegian Sea,,,2372,10,,,2367,,,,,
+6407/3-2 S,Lanterna Tilje,Norwegian Sea,,,2233,10,,,2255,,,,,
+6407/3-2 S,Lanterna Ile,Norwegian Sea,,,2047,10,,,2068,,,,,
+6407/3-2 S,Lanterna Garn,Norwegian Sea,,,1926,10,,,1952,,,,,
+15/6-15,Freke-Garm,North Sea,,,3493,75,,,3488,,,,,
+15/6-16 S,Hornet,North Sea,,,3939,50,,,3979.6,,,,,
+7335/3-1,Korpfjell Upper Havert,Barents Sea,,,2109,100,,,2237,,,,,
+7335/3-1,Korpfjell Lower Havert,Barents Sea,,,3091,150,,,3029,,,,,
+25/11-29 S,JK Statfjord,North Sea,,,1968,20,,,1970,,,,,
+25/6-6 S,Pabow,North Sea,,,2845,65,,,2835,,,,,
+36/1-3,Presto,North Sea,,,2573,80,,,2524,,,,,
+8/10-7 S,Cassidy,North Sea,,,2806,100,,,2741,,,,,
+6706/6-2 S,Marisko Nise sst 2,Norwegian Sea,,,3586,35,,,3558,,,,,
+6706/6-2 S,Marisko Nise sst 1,Norwegian Sea,,,2906,35,,,2885,,,,,
+2/6-6 S,Oppdal,North Sea,,,2841,50,,,2908,,,,,
+30/6-30,RUNGNE Oseberg,North Sea,,,3337,30,,,3337,,,,,
+35/10-4 A,Gnomoria,North Sea,,,3178,49,,,3250,,,,,
+7321/4-1,Gråspett,Barents Sea,,,1422,42,,,1309,,,,,
+6406/6-6 S,Jasper Tofte,Norwegian Sea,,,4669,110,,,4735,,,,,
+6406/6-6 S,Jasper Ile,Norwegian Sea,,,4495,80,,,4535,,,,,
+6406/6-6 S,Jasper Garn,Norwegian Sea,,,4370,50,,,4400,,,,,
+7322/7-1,Scarecrow,Barents Sea,,,658,23,,,647,,,,,
+6304/3-1,Coeus,Norwegian Sea,,,3251,42,,,3277,,,,,
+34/5-2 S,Tyttebær,North Sea,,,3554,40,,,3549.2,,,,,
+35/9-14,Tethys,North Sea,,,3437,75,,,3461,,,,,
+7219/12-3 S,Hurri Nordmela,Barents Sea,,,2174,50,,,2175,,,,,
+7219/12-3 S,Hurri Hekkingen,Barents Sea,,,2100,40,,,2102,,,,,
+# Contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Norwegian Offshore Directorate.
+# Licence: NLOD 1.0, https://data.norge.no/nlod/en/1.0 - this file stays under NLOD 1.0.
+# Source: table "prognosis and result" at https://www.sodir.no/en/facts/wells/wildcat-wells-more-than-20-years-old/ - version of 9 September 2026.
+# Changed: 50 of 197 targets with a P90 to P10 depth range and a result; the latest by spud date, 2017-12-03 to 2023-09-27.
+# One prediction and one result per target ID in a well, with the central value inside the range.
+# Changed: top = depth of the top reservoir; the range is the wider half of P90 to P10; the group is the sea, from the well number.
+# The reporting form of the Directorate asks for depth in metres below mean sea level, true vertical. P90 is the shallow limit and P10 the deep one.
+# The operators reported the numbers. Oswig East Tarbert: plus or minus 896 m is their own range, a fifth of the depth. The rule keeps the row.
+# The 50 targets come from 37 wells. Misses in one well go together, so take the chance band of 35 to 44 as a guide.
+# This file compares depths only: no fluids and no causes.

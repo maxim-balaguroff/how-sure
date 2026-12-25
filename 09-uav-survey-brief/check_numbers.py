@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Check of every computed number in the filled example of the UAV survey brief (position 09).
+"""Check of every computed number in the filled example of the UAV survey brief (tool 09).
 
-Source of truth: tool 02 page `magnetic-survey-check.html` on its made-up example, as rendered
+Source of truth: tool 02 page `magnetic-survey-check.html` on its built-in example, as rendered
 in a browser on 21.11.2026 (values copied below as PAGE). This script recomputes them with the
 closed form the page documents (anomaly of a vertical dyke in a vertical field is proportional to
 the angle its top subtends at the sensor) and the independent dipole sum in tool 02
-`_sborka/physics_ref.py` (ref value at h = 360 m). Then it derives the few numbers the brief adds
+`physics_ref.py` (value at h = 360 m). Then it derives the few numbers the brief adds
 (thresholds, line-km) and prints them. Exit code 1 if any check fails.
 """
 import math
@@ -33,8 +33,10 @@ PAGE_MAX_HEIGHT = 1100       # "highest sensor height for a clear signal, m"
 PAGE_SPLIT_AT_80 = 440       # "they split beyond about 1.15 x h, here 440 m"
 PAGE_GROWTH_150_TO_2 = 1.49
 
-fails = []
+fails, count = [], 0
 def check(name, got, want, tol):
+    global count
+    count += 1
     ok = abs(got - want) <= tol
     print(f"{'PASS' if ok else 'FAIL'}  {name}: {got:.4g} vs {want} (+/-{tol})")
     if not ok:
@@ -81,7 +83,7 @@ b = 330 + 1000
 print(f"  dyke ending 1 km below its top: x{1 - 330 / b:.3f} -> {p30 * (1 - 330 / b):.1f} nT, {p30 * (1 - 330 / b) / noise:.0f} x noise")
 check("dyke ending 1 km deep stays clear (>= 5 x noise)", p30 * (1 - 330 / b) / noise >= 5, True, 0)
 
-# after the two readings (21.11): the pair of dykes, the low case, other heights, inclination
+# the pair of dykes, the low case, other heights, inclination
 def pair(x, h=330.0):
     return prof(x - sep / 2, h) + prof(x + sep / 2, h)
 xs = [i * 1.0 for i in range(-1000, 1001)]
@@ -118,7 +120,7 @@ dip = 1 - vd_pair[xs.index(0.0)] / max(vd_pair)
 print(f"  first vertical derivative of the pair: dip at the midpoint {dip * 100:.1f} % of the peak")
 check("derivative dip is small (under 3 %)", dip < 0.03, True, 0)
 
-# survey quantities (made-up block added for the brief)
+# survey quantities (the block is assumed for the brief)
 L_ew, L_ns, spacing, tie = 6000.0, 4000.0, 200.0, 1000.0
 n_trav = int(L_ns / spacing) + 1
 n_tie = int(L_ew / tie) + 1
@@ -137,8 +139,8 @@ for s, want in ((200, 40), (400, 80)):
     check(f"grid cell 1/5 of {s} m spacing, m", s / 5, want, 0)
 # fourth difference at 10 samples per second: under 1 m between samples at 7-8 m/s
 check("sample distance at 10 Hz and 8 m/s under 1 m", 8 / 10 < 1, True, 0)
-# 25.11: fourth difference divided by 16 (the sum of its coefficients): a saw-tooth of 0.1 nT reads 0.1 nT,
-# and the dyke itself stays far under the limit at 0.8 m between samples
+# 25.11: fourth difference divided by 16 (the sum of its coefficients): a saw-tooth of 0.1 nT reads 0.1 nT;
+# the dyke itself stays far under the limit at 0.8 m between samples
 def d4(v):
     return [(v[i] - 4 * v[i + 1] + 6 * v[i + 2] - 4 * v[i + 3] + v[i + 4]) / 16 for i in range(len(v) - 4)]
 check("fourth difference / 16 of a 0.1 nT saw-tooth, nT", max(abs(x) for x in d4([0.1 * (-1) ** i for i in range(40)])), 0.1, 1e-9)
@@ -167,7 +169,7 @@ print(f"  a dyke 8 m wide: {p8:.1f} nT, 2n at n = 2.1 nT is 4.2 nT -> row (3) sp
 print(f"  15 s at 7.5 m/s: {15 * 7.5:.0f} m of line; crossing time {2 * 330 / 7.5:.0f} s")
 check("15 s window is under a fifth of the crossing time", 15 < (2 * 330 / 7.5) / 5, True, 0)
 
-# v3 (operator's final reading): rate with off-track access vs edge tracks only.
+# Rate with vehicles off the tracks vs edge tracks only.
 # 10-day window: mobilisation, test day, demobilisation leave 7 survey days; a 4 km repeat line each day.
 survey_days = 10 - 3
 print(f"\nRate check: {survey_days} survey days, 4 km repeat line each day")
@@ -182,7 +184,26 @@ check("reserve at 45 line-km/day about 3 days", reserve[45], 3.2, 0.3)
 check("reserve at 30 line-km/day about 1 day", reserve[30], 1.1, 0.3)
 check("option does not fit at 30 line-km/day", float(60 / 26 > reserve[30]), 1.0, 0)
 
+# the remaining numbers of the brief, each against its text
+print()
+check("two dykes at 30 m split beyond, m", split30, 380, 5)
+check("on the ground they still do not split", 2 / math.sqrt(3) * 302 > sep, True, 0)
+check("width of one dyke at half peak, m", width(prof), 660, 5)
+check("width of the pair at half peak, m", width(pair), 860, 5)
+check("altered dyke, nT", p_low, 1.1, 0.05)
+check("altered dyke, times the noise", round(p_low / noise), 2, 0)
+check("dyke ending 1 km below its top, nT", short_dyke(0.0), 8.0, 0.05)
+check("dyke ending 1 km below its top, times the noise", round(short_dyke(0.0) / noise), 16, 0)
+check("peak at sensor 50 m, nT", peak(50), 10.0, 0.05)
+check("peak at sensor 50 m, times the noise", round(peak(50) / noise), 20, 0)
+check("loss at inclination 80 deg, %", 100 * (1 - math.sin(I) ** 2), 3, 0.5)
+# a dyke that is not vertical: shift between its top at 300 m and the reservoir at 1,800 m
+check("shift at a dip of 80 deg, m", (1800 - depth) / math.tan(math.radians(80)), 265, 1)
+# the same north-south dyke at a low latitude: Abu Dhabi, IGRF-14, 22.12.2026: 44055 nT, inclination 38.5 deg
+p_low_lat = p30 * 44055 / F * math.sin(math.radians(38.5)) ** 2
+check("the same dyke over Abu Dhabi, nT", p_low_lat, 3.3, 0.05)
+check("the same dyke over Abu Dhabi, times the noise", p_low_lat / noise, 6.6, 0.05)
 n = len(fails)
-print("\nALL PASS" if n == 0 else f"\n{n} FAIL: {fails}")
+print(f"\nALL {count} PASS" if n == 0 else f"\n{n} of {count} FAIL: {fails}")
 sys.exit(1 if n else 0)
 

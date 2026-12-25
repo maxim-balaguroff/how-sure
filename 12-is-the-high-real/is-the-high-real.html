@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- how-sure 12 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/12 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 12 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/12 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
-<title>Is the high real?</title>
-<meta name="description" content="A fast dolerite sill sits above a mapped high. How much of the high can the sill make by pulling the time up, how that changes with the host rock, and how sure the sill velocity has to be.">
+<title>Is the structure on the seismic map real?</title>
+<meta name="description" content="A velocity pull-up check: how much of a mapped high the dolerite sill above it can make, how the host rock changes that and how sure the sill velocity has to be.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Is the high real?">
-<meta property="og:description" content="A fast dolerite sill sits above a mapped high. How much of the high can the sill make by pulling the time up, how that changes with the host rock, and how sure the sill velocity has to be.">
+<meta property="og:title" content="Is the structure on the seismic map real?">
+<meta property="og:description" content="A velocity pull-up check: how much of a mapped high the dolerite sill above it can make, how the host rock changes that and how sure the sill velocity has to be.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/cover.png">
 <meta property="og:image:width" content="2400">
@@ -44,6 +44,7 @@
   .kicker { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
   h1 { font-size: 32px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.015em; }
   .lead { font-size: 17px; max-width: 780px; margin: 0 0 12px; }
+  .try, .after { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; }
   .why { font-size: 14.5px; color: var(--ink-2); max-width: 780px; margin: 0 0 24px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; }
   h3 { font-size: 15px; margin: 0 0 8px; }
@@ -53,10 +54,11 @@
   .inputs { position: sticky; top: 12px; margin-bottom: 0; }
   fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
   legend { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); padding: 0; margin-bottom: 8px; }
-  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg label { text-align: center; padding: 7px 4px; font-size: 14px; cursor: pointer; border-right: 1px solid var(--rule); background: var(--surface); }
-  .seg label:last-of-type { border-right: 0; }
+  .seg label:nth-of-type(2n) { border-right: 0; }
+  .seg label:nth-of-type(-n+2) { border-bottom: 1px solid var(--rule); }
   .seg input:checked + label { background: var(--accent); color: #fff; }
   .seg input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -3px; }
   .field { display: grid; grid-template-columns: 1fr 100px; gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -116,6 +118,7 @@
   .legend i.d { border-top-style: dashed; }
   .legend i.b { height: 10px; border: 0; background: var(--sill); }
   .err { color: var(--bad); font-size: 13px; margin: 0 0 8px; }
+  main.stale .stats, main.stale figure, main.stale .card { opacity: .35; }
   .mini { display: none; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
@@ -152,18 +155,18 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 12 · before drilling a high under a sill · proposed check · v1.8</p>
-  <h1>Is the high real?</h1>
-  <p class="lead">A dolerite sill lies above a high on the depth map. Seismic waves cross the sill faster than the rock around it, so everything below arrives early and looks higher than it is. The page tells you how much of the high the sill alone can make, how that changes with the host rock, and how sure the sill velocity has to be.</p>
-  <p class="why">Why it matters in petroleum work: a high under a sill can be a trap, or it can be the sill seen through a velocity model that does not know it is there. Drilling a high that is half velocity costs a well. Sills in trap provinces are common and can be hundreds of metres thick.</p>
+  <p class="kicker">how-sure · tool 12 · before drilling a high under a sill · proposed check · v1.9</p>
+  <h1>Is the structure on the seismic map real?</h1>
+  <p class="lead">A velocity pull-up check for geologists who map structures under dolerite sills. Seismic waves cross a sill faster than the rock around it, so everything below arrives early and looks higher than it is. The page tells you how much of a mapped high the sill alone can make and how well its velocity must be known.</p>
+  <p class="why">Why it matters in petroleum work: a high under a sill can be a trap, or it can be the sill seen through a velocity model that does not know it is there. Drilling a high that is half velocity costs a well. No sills in your basin? The same sum holds for a flat layer of anhydrite, salt or tight carbonate: see How it works.</p>
 
   <div class="grid">
     <form class="card inputs" id="form" autocomplete="off" onsubmit="return false">
       <fieldset>
         <legend>The sill</legend>
         <div class="field"><label for="top">Depth to top, m</label><input type="number" id="top" min="0" step="50" value="1500"></div>
-        <div class="field"><label for="t">Thickness, m</label><input type="number" id="t" min="1" step="10" value="150">
-          <div class="hint">Tunguska Basin: sills 350 m thick and more, locally up to 65 % of the section (Svensen et al., 2018).</div></div>
+        <div class="field"><label for="t">Thickness, m</label><input type="number" id="t" min="0" step="10" value="150">
+          <div class="hint">If the sill continues over the flanks, enter only the difference: its thickness over the crest minus its thickness over the flanks. Tunguska Basin: sills 350 m thick and more, locally up to 65 % of the section (Svensen et al., 2018).</div></div>
         <div class="field"><label for="vs">Sill velocity, m/s</label><input type="number" id="vs" min="100" step="100" value="5200">
           <div class="hint">One sill on a sonic log: 5.2 ± 0.3 km/s; for a whole sill 4.5 to 6.0 km/s is used (Magee et al., 2019, after Smallwood and Maresh, 2002).</div></div>
       </fieldset>
@@ -172,7 +175,7 @@
         <div class="seg" role="radiogroup" aria-label="Host rock">
           <input type="radio" name="host" id="h-clastic" value="clastic" checked><label for="h-clastic">Clastic</label>
           <input type="radio" name="host" id="h-salt" value="salt"><label for="h-salt">Rock salt</label>
-          <input type="radio" name="host" id="h-dolomite" value="dolomite"><label for="h-dolomite">Dolomite (5,500 m/s; dolomites span 2.5 to 6.5 km/s)</label>
+          <input type="radio" name="host" id="h-dolomite" value="dolomite"><label for="h-dolomite">Dolomite</label>
           <input type="radio" name="host" id="h-anhydrite" value="anhydrite"><label for="h-anhydrite">Anhydrite</label>
         </div>
         <div class="field"><label for="vh">Host velocity, m/s</label><input type="number" id="vh" min="100" step="100" value="3000">
@@ -197,6 +200,7 @@
 
     <main>
       <div class="verdict" id="verdict" aria-live="polite"><div class="v" id="v-main"></div><div class="s" id="v-sub"></div></div>
+      <p class="try"><b>Try this:</b> on the built-in example, change the depth of the mapped high from 2500 to 5000 m. You may expect a smaller pull-up, but it stays 63.5 m, 79 % of the high. The wave gains its time inside the sill, not below it.</p>
       <div class="stats">
         <div class="stat"><div class="n" id="s-dt"></div><div class="l">pull-up, ms two-way time</div></div>
         <div class="stat"><div class="n" id="s-dz"></div><div class="l">pull-up at the target, m</div></div>
@@ -206,7 +210,7 @@
       <figure>
         <svg id="chart" viewBox="0 0 680 470" role="img" aria-labelledby="chart-title chart-desc">
           <title id="chart-title">Cross-section and the mapped high, split into what the sill can make and what is left</title>
-          <desc id="chart-desc">Upper panel: the sill and the target in depth, to scale. Lower panel: the top of the target across the sill after depth conversion without the sill, the part the sill can make, and the part left over, with the vertical scale stretched.</desc>
+          <desc id="chart-desc">Upper panel: the sill and the target in depth, to scale. Lower panel: the top of the target across the sill after depth conversion without the sill, the part the sill can make and the part left over, with the vertical scale stretched.</desc>
         </svg>
         <div class="legend"><span><i class="b"></i>sill</span><span><i style="border-color:var(--mapped)"></i>mapped high</span><span><i class="d" style="border-color:var(--made)"></i>made by the sill</span><span><i style="border-color:var(--left)"></i>left after the correction</span></div>
       </figure>
@@ -234,7 +238,8 @@
         <h3>3. What would settle it</h3>
         <p id="settle" style="margin:0"></p>
       </div>
-      <p style="margin:0;font-size:14px;color:var(--ink-2)">Can gravity or magnetics constrain the sill? <a href="https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html">Tool 11, Gravity, magnetics or both?</a></p>
+      <p class="after"><b>On your own high,</b> about an hour. Have ready the thickness of the sill over the crest and over the flanks, the range of its velocity, the velocity of the rock around it, the depth and the height of the high. You take away one row for a reliability map: how much of the high could be velocity, why and which data would change that.</p>
+      <p class="after"><b>Next:</b> if the thickness of the sill is the weak point, <a href="https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html">tool 11</a> shows whether gravity, magnetics or both can narrow it. If part of the high remains, <a href="https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html">tool 04</a> turns its area into a range of volume.</p>
     </main>
   </div>
 
@@ -246,6 +251,7 @@
         <li>A depth map made without the sill converts that early time with the host velocity, so the target comes out higher by the pull-up × Vh / 2 = t (1 − Vh / Vs). The overburden above the sill cancels: it is the same with and without the sill.</li>
         <li>Seismic gives the sill in time, τ = 2t / Vs. Read with another velocity V, its thickness becomes τ V / 2 and the estimated pull-up (τ / 2)(V − Vh).</li>
         <li>With the sill in the velocity model at the wrong velocity, the target moves by (τ / 2) × the velocity error: a well with a sonic log narrows that error.</li>
+        <li><b>Another fast layer:</b> the same sum holds for any wide, flat layer that is thicker over the crest, such as anhydrite, salt or tight carbonate. Enter it as the sill: the difference in thickness, its own velocity and range, then the velocity of the rock around it. The four buttons name the rock around the layer, not the layer.</li>
       </ul>
     </section>
     <section>
@@ -253,38 +259,38 @@
       <ul>
         <li><b>Share of the high:</b> the pull-up at the target ÷ the height of the high.</li>
         <li><b>Verdict:</b> at least 50 % of the high could be the sill: red; 20 to 50 %: amber; under 20 %: green. A sill slower than its host pushes the horizon below it down and makes no pull-up: green. The flanks beside it can then look relatively high; the page does not judge them.</li>
-        <li><b>Host presets:</b> clastic 3,000 m/s, the strata above one logged sill (Magee et al., 2019); rock salt 4,750 m/s, the middle of 4.5 to 5.0 km/s; dolomite 5,500 m/s, an estimate chosen close to the sill velocity, since dolerite and dolostone look alike on seismic (Svensen et al., 2018), inside 2.5 to 6.5 km/s (UBC EOSC 350 table); anhydrite 6,000 m/s, rounded from about 6.1 km/s on average (US EPA table) and about 5.7 km/s in the Kial anhydrite of the Midyan Peninsula (Mougenot and Al-Shakhis, 1999).</li>
+        <li><b>Host presets:</b> the four velocities and their sources stand under table 1.</li>
         <li>The 50 % and 20 % thresholds are my conventions.</li>
       </ul>
     </section>
     <section>
       <h2>Limits</h2>
       <ul>
-        <li>Straight vertical rays and flat layers. Under a sill narrower than the seismic Fresnel zone, the pull-up is smeared and smaller; at the sill edges, ray bending distorts the image. The page gives the full pull-up under the middle of a wide sill; a narrower sill and the smoothing of seismic imaging give less.</li>
-        <li>A sill of even thickness under the whole map lifts everything below it by the same amount and makes no high. The pull-up becomes relief only where the sill lies under the crest and is thinner, slower or absent under the flanks; the page takes the case of no sill under the flanks.</li>
+        <li>Straight vertical rays and flat layers, so the page does not replace a velocity model or depth migration. Under a sill narrower than the seismic Fresnel zone, the pull-up is smeared and smaller; at the sill edges, ray bending distorts the image. The page gives the full pull-up under the middle of a wide sill; a narrower sill and the smoothing of seismic imaging give less.</li>
+        <li>A sill of even thickness under the whole map lifts everything below it by the same amount and makes no high. The pull-up becomes relief only where the sill lies over the crest and is thinner, slower or absent over the flanks; the page takes the case of no sill over the flanks.</li>
         <li>Velocity models from stacking velocities or tomography often hold part of the sill, smeared over a thicker interval. The page assumes none of it is in the model, so for the velocity you enter its figure is the largest.</li>
         <li>One sill, one host velocity. Stacked sills add up; a host that changes velocity with depth needs its own interval velocities.</li>
         <li>The drawing in the lower panel puts the high under the sill on purpose: that is the case the page tests. A high offset from the sill is not made by it.</li>
-        <li>The page checks one cause of a false high. Other causes (salt, shallow channels, statics) need their own checks.</li>
+        <li>The page checks one cause of a false high. A salt dome with steep sides bends the rays and needs depth imaging; shallow channels and statics need their own checks.</li>
       </ul>
     </section>
   </div>
 
-  <p class="role">The check is based on my experience reducing geological uncertainty in structurally complex systems by integrating seismic, well, gravity–magnetic, core, laboratory and field data into consistent geological models. The pull-up as a share of the high is an estimate, not a figure from a source.</p>
+  <p class="role">The check is based on my experience reducing geological uncertainty in structurally complex systems by integrating seismic, well, gravity–magnetic, core, laboratory and field data into consistent geological models. The pull-up as a share of the high is an estimate, not a figure from a source. Related work: my paper on a region shaped by salt tectonics and magmatism in Eastern Siberia, Springer, IFEDC 2025, <a href="https://doi.org/10.1007/978-981-95-9869-4_83">doi:10.1007/978-981-95-9869-4_83</a>.</p>
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
-    <p>Each check compares the page with an answer worked out another way: by hand from the relations above, or by an independent calculation that adds up two-way time cell by cell through a velocity log with a slow overburden and converts time back to depth by bisection, instead of the page's closed forms (<code>physics_ref.py</code> in the repository). Change the code and break a formula, and a row turns FAIL.</p>
+    <p>Each check compares the page with an answer worked out another way: by hand from the relations above, or by an independent calculation that adds up two-way time cell by cell through a velocity log with a slow overburden and converts time back to depth by bisection, instead of the page's closed forms (<code>physics_ref.py</code> in the repository). Change the code and break a formula: a row turns FAIL.</p>
     <div class="tablewrap"><table id="checks"><thead><tr><th>Check</th><th>Expected</th><th>Page</th><th class="tol">Tolerance</th><th class="src">Source</th><th></th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=12" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=12" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no project data. Its sill is not the one in tool 11.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>References: Svensen et al. (2018), <i>Phil. Trans. R. Soc. A</i> 376, 20170080, doi:10.1098/rsta.2017.0080; Magee et al. (2019), <i>Frontiers in Earth Science</i> 7:37, doi:10.3389/feart.2019.00037; Smallwood and Maresh (2002), as cited by Magee et al.; UBC EOSC 350, Seismic velocities and materials, eoas.ubc.ca.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>References: Svensen et al. (2018), <i>Phil. Trans. R. Soc. A</i> 376, 20170080, doi:10.1098/rsta.2017.0080; Magee et al. (2019), <i>Frontiers in Earth Science</i> 7:37, doi:10.3389/feart.2019.00037; Smallwood and Maresh (2002), as cited by Magee et al.; UBC EOSC 350, Seismic velocities and materials, eoas.ubc.ca; US EPA, Acoustic logging, Table 1, epa.gov; Mougenot and Al-Shakhis (1999), <i>GeoArabia</i> 4(4), doi:10.2113/geoarabia0404445.</span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -311,17 +317,27 @@ function pullupFromTime(tau, v, vh) { return pullupDepth(thicknessAt(tau, v), v,
 function modelError(tau, dv) { return tau * dv / 2; }                              // m, target moves by this much
 function share(dz, high) { return 100 * dz / high; }
 function classOf(dz, s) { return dz <= 0 ? "clear" : s >= RED ? "below" : s >= AMBER ? "marginal" : "clear"; }
+const flat = dz => Math.abs(dz) < 0.05;                                            // less than the page can show
 const CWORD = { clear: "the high stands", marginal: "part could be the sill", below: "most of the high could be this sill (author's 50 % cut)" };
 
 /* ---------- reading the form ---------- */
 const NUM_IDS = ["top", "t", "vs", "vh", "target", "high", "vlo", "vhi", "wellv"];
-const MINS = { top: 0, t: 1, vs: 100, vh: 100, target: 1, high: 1, vlo: 100, vhi: 100, wellv: 0 };
+const MINS = { top: 0, t: 0, vs: 100, vh: 100, target: 1, high: 1, vlo: 100, vhi: 100, wellv: 0 };
 function setModel(m) { for (const id of NUM_IDS) $(id).value = m[id]; $("h-" + m.host).checked = true; hostHint(); }
 function readModel() {
-  let ok = true; const m = {}, msg = [];
-  for (const id of NUM_IDS) { const v = parseFloat($(id).value), bad = !isFinite(v) || v < MINS[id]; $(id).setAttribute("aria-invalid", bad ? "true" : "false"); if (bad) ok = false; m[id] = v; }
+  let ok = true, low = false; const m = {}, msg = [], comma = [];
+  for (const id of NUM_IDS) {
+    const raw = $(id).value, v = parseFloat(raw);
+    const odd = /^[1-9]\d{0,2}\.\d{3}$/.test(raw);                                // 1,900 arrives as 1.900 in some browser languages
+    const bad = odd || !isFinite(v) || v < MINS[id];
+    if (odd) comma.push(raw); else if (bad) low = true;
+    $(id).setAttribute("aria-invalid", bad ? "true" : "false"); if (bad) ok = false; m[id] = v;
+  }
+  if (comma.length) msg.push(`Type ${comma[0].replace(".", "")} without a comma: this browser reads the comma as a decimal point.`);
+  if (low) msg.push("A marked field is empty or its number is too low.");
   if (ok && m.target <= m.top + m.t) { ok = false; $("target").setAttribute("aria-invalid", "true"); msg.push("The target must lie below the base of the sill."); }
   if (ok && !(m.vlo < m.vhi)) { ok = false; $("vlo").setAttribute("aria-invalid", "true"); $("vhi").setAttribute("aria-invalid", "true"); msg.push("Low velocity must be below high."); }
+  if (ok && (m.vs < m.vlo || m.vs > m.vhi)) msg.push("The sill velocity is outside Low to High, so the range in the answer does not cover it.");
   m.host = (document.querySelector("input[name=host]:checked") || {}).value || "";
   $("err").hidden = !msg.length; $("err").textContent = msg.join(" ");
   return ok ? m : null;
@@ -329,7 +345,7 @@ function readModel() {
 function hostHint() { const h = document.querySelector("input[name=host]:checked"); $("host-hint").textContent = h ? HOSTS[h.value].src : "Your own value."; }
 
 /* ---------- formatting ---------- */
-function fmt(v, d) { if (!isFinite(v)) return "–"; const a = Math.abs(v); const p = d !== undefined ? d : a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3; return v.toLocaleString("en-US", { minimumFractionDigits: p, maximumFractionDigits: p }); }
+function fmt(v, d) { if (!isFinite(v)) return "–"; const a = Math.abs(v); const p = d !== undefined ? d : a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3; return (a < 0.5 * Math.pow(10, -p) ? 0 : v).toLocaleString("en-US", { minimumFractionDigits: p, maximumFractionDigits: p }); }
 function pct(v) { return Math.abs(v) >= 10 ? fmt(v, 0) : fmt(v, 1); }
 
 /* ---------- drawing ---------- */
@@ -373,7 +389,11 @@ function draw(m, dz) {
 function render() {
   hostHint();
   const m = readModel();
-  if (!m) { $("verdict").className = "verdict"; $("v-main").textContent = "Check the marked fields."; $("v-sub").textContent = ""; return; }
+  document.querySelector("main").classList.toggle("stale", !m);
+  if (!m) {
+    $("verdict").className = "verdict"; $("v-main").textContent = "Check the marked fields."; $("v-sub").textContent = "The numbers and the drawing below are from the last complete input.";
+    const mini = $("mini"); mini.textContent = "Check the marked fields"; mini.className = "mini" + (mini.classList.contains("show") ? " show" : ""); return;
+  }
   const dt = pullupTime(m.t, m.vs, m.vh), dz = pullupDepth(m.t, m.vs, m.vh), s = share(dz, m.high), tau = sillTime(m.t, m.vs), cls = classOf(dz, s);
   $("s-dt").textContent = fmt(dt * 1000, 1); $("s-dz").textContent = fmt(dz, 1); $("s-share").textContent = dz > 0 ? pct(s) + " %" : "none"; $("s-tau").textContent = fmt(tau * 1000, 1);
 
@@ -382,7 +402,7 @@ function render() {
   if (!rows.some(r => r.v === m.vh)) rows.push({ key: "own", name: "Your value", v: m.vh });
   $("hosts").querySelector("tbody").innerHTML = rows.map(r => {
     const d = pullupDepth(m.t, m.vs, r.v), sh = share(d, m.high), c = classOf(d, sh);
-    return `<tr class="${r.v === m.vh ? "here" : ""}"><td>${r.name}</td><td>${fmt(r.v, 0)}</td><td class="hcol">${fmt(pullupTime(m.t, m.vs, r.v) * 1000, 1)}</td><td>${fmt(d, 1)}</td><td>${d > 0 ? pct(sh) + " %" : "none"}</td><td><span class="tag ${c}">${d > 0 ? CWORD[c] : "pushes it down"}</span></td></tr>`;
+    return `<tr class="${r.v === m.vh ? "here" : ""}"><td>${r.name}</td><td>${fmt(r.v, 0)}</td><td class="hcol">${fmt(pullupTime(m.t, m.vs, r.v) * 1000, 1)}</td><td>${fmt(d, 1)}</td><td>${d > 0 ? pct(sh) + " %" : "none"}</td><td><span class="tag ${c}">${flat(d) ? "no pull-up" : d > 0 ? CWORD[c] : "pushes it down"}</span></td></tr>`;
   }).join("");
   $("host-src").textContent = "Sources: " + Object.values(HOSTS).map(hh => hh.name + ": " + hh.src).join(" ");
 
@@ -390,22 +410,25 @@ function render() {
   const sens = [["Low", m.vlo], ["As entered", m.vs], ["High", m.vhi]].map(([n, v]) => ({ n, v, th: thicknessAt(tau, v), d: pullupFromTime(tau, v, m.vh) }));
   $("sens").querySelector("tbody").innerHTML = sens.map(r => `<tr class="${r.n === "As entered" ? "here" : ""}"><td>${r.n}</td><td>${fmt(r.v, 0)}</td><td>${fmt(r.th, 0)}</td><td>${fmt(r.d, 1)}</td><td>${r.d > 0 ? pct(share(r.d, m.high)) + " %" : "none"}</td></tr>`).join("");
   const me = modelError(tau, m.wellv);
-  $("sens-text").innerHTML = `The sill is ${fmt(tau * 1000, 1)} ms thick in time. Between ${fmt(m.vlo, 0)} and ${fmt(m.vhi, 0)} m/s it is ${fmt(sens[0].th, 0)} to ${fmt(sens[2].th, 0)} m thick, and the pull-up at the target is ${fmt(sens[0].d, 1)} to ${fmt(sens[2].d, 1)} m. Put the sill into the velocity model with a velocity known to ±${fmt(m.wellv, 0)} m/s from a well, and the target can still move ±${fmt(me, 1)} m.`;
+  $("sens-text").innerHTML = `The sill is ${fmt(tau * 1000, 1)} ms thick in time. Between ${fmt(m.vlo, 0)} and ${fmt(m.vhi, 0)} m/s it is ${fmt(sens[0].th, 0)} to ${fmt(sens[2].th, 0)} m thick and the pull-up at the target is ${fmt(sens[0].d, 1)} to ${fmt(sens[2].d, 1)} m. Put the sill into the velocity model with a velocity known to ±${fmt(m.wellv, 0)} m/s from a well: the target can still move ±${fmt(me, 1)} m.`;
 
   // 3. what would settle it
   const after = m.high - dz;
-  $("settle").innerHTML = dz <= 0
+  $("settle").innerHTML = flat(dz)
+    ? (m.t === 0 ? "A sill of the same thickness over the crest and over the flanks lifts everything below it by the same amount." : "This sill is as fast as its host, so the map below it does not change.") + " Check other causes of a false high."
+    : dz <= 0
     ? `This sill is slower than its host: it pushes the horizon below it down by ${fmt(-dz, 1)} m and makes no pull-up. The flanks beside it can look relatively high; check other causes of a false high.`
-    : `Put the sill into the velocity model. If the high is ${fmt(m.high, 0)} m and the sill can make ${fmt(dz, 1)} m, ${after > 0 ? `about ${fmt(after, 0)} m would be left` : "nothing would be left"}. That rests on the sill velocity and on where its base is. A well through the sill gives both at one point: the sonic log gives the velocity, here worth ±${fmt(me, 1)} m at the target. Away from the well, the thickness of the sill is the open question; that is what tool 11 asks of gravity and magnetics.`;
+    : `Put the sill into the velocity model. If the high is ${fmt(m.high, 0)} m and the sill can make ${fmt(dz, 1)} m, ${after > 0 ? `about ${fmt(after, 0)} m would be left` : "nothing would be left"}. That rests on the sill velocity and on where its base is. A well through the sill gives both at one point: the sonic log gives the velocity, here worth ±${fmt(me, 1)} m at the target. Away from the well, the thickness of the sill is the open question.`;
 
   const V = $("verdict"); V.className = "verdict " + cls;
-  $("v-main").textContent = dz <= 0 ? `The sill does not make this high: it pushes the horizon down by ${fmt(-dz, 1)} m.`
+  $("v-main").textContent = flat(dz) ? (m.t === 0 ? "The sill does not make this high: there is no difference in thickness." : "The sill does not make this high: it is as fast as its host.")
+    : dz <= 0 ? `The sill does not make this high: it pushes the horizon down by ${fmt(-dz, 1)} m.`
     : s >= 100 ? `The whole ${fmt(m.high, 0)} m high could be the sill.`
-    : s >= RED ? `Most of the high could be the sill: up to ${fmt(dz, 0)} of ${fmt(m.high, 0)} m.`
-    : s >= AMBER ? `Part of the high could be the sill: up to ${fmt(dz, 0)} of ${fmt(m.high, 0)} m.`
-    : `The high stands: the sill makes at most ${fmt(dz, 0)} of ${fmt(m.high, 0)} m.`;
+    : s >= RED ? `Most of the high could be the sill: ${fmt(dz, 0)} of ${fmt(m.high, 0)} m at ${fmt(m.vs, 0)} m/s.`
+    : s >= AMBER ? `Part of the high could be the sill: ${fmt(dz, 0)} of ${fmt(m.high, 0)} m at ${fmt(m.vs, 0)} m/s.`
+    : `The high stands: the sill makes ${fmt(dz, 0)} of ${fmt(m.high, 0)} m at ${fmt(m.vs, 0)} m/s.`;
   $("v-sub").textContent = `Pull-up ${fmt(dt * 1000, 1)} ms; converted with the host velocity, ${fmt(dz, 1)} m at the target, ${fmt(100 * dz / m.target, 1)} % of its depth. With the sill velocity between ${fmt(m.vlo, 0)} and ${fmt(m.vhi, 0)} m/s: ${fmt(sens[0].d, 1)} to ${fmt(sens[2].d, 1)} m.`;
-  const mini = $("mini"); mini.textContent = dz > 0 ? `Sill can make ${pct(s)} % of the high` : "Sill pushes the horizon down"; mini.className = "mini " + cls + (mini.classList.contains("show") ? " show" : "");
+  const mini = $("mini"); mini.textContent = flat(dz) ? "Sill makes no pull-up" : dz > 0 ? `Sill can make ${pct(s)} % of the high` : "Sill pushes the horizon down"; mini.className = "mini " + cls + (mini.classList.contains("show") ? " show" : "");
   draw(m, dz);
 }
 
@@ -490,9 +513,17 @@ try { if (new URLSearchParams(location.search).has("probe")) document.documentEl
   b.addEventListener("click", function () {
     var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
     try { history.replaceState(null, "", u); } catch (x) {}
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+    var live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/12-is-the-high-real/is-the-high-real.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+    (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(function () { note.textContent = "Link copied." + (live ? " It opens this page online." : "") + HOLDS; }, function () { note.textContent = "The link is in the address bar." + (live ? " It works on this computer only." : "") + HOLDS; });
   });
+  var HOLDS = " It holds your numbers: do not share it if they are confidential.";
   var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+  /* once a number changes, the note and the address no longer describe the form */
+  function stale() { note.textContent = ""; if (/^#in=/.test(location.hash)) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (x) {} } }
+  f.addEventListener("input", stale);
+  f.addEventListener("click", function (ev) { var t = ev.target.closest("button"); if (t && t !== b) stale(); });
+  /* a link pasted into a tab where the page is already open */
+  window.addEventListener("hashchange", function () { if (/^#in=/.test(location.hash)) location.reload(); });
 })();
 </script>
 </body>

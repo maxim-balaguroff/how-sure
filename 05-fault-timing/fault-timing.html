@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- how-sure 05 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/05 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 05 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/05 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,10 +7,10 @@
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>When did the fault move?</title>
-<meta name="description" content="One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.">
+<meta name="description" content="One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, their growth index (expansion index), whether the growth exceeds the pick uncertainty and whether the reservoir faces its seal across the fault.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="When did the fault move?">
-<meta property="og:description" content="One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.">
+<meta property="og:description" content="One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, their growth index (expansion index), whether the growth exceeds the pick uncertainty and whether the reservoir faces its seal across the fault.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/05-fault-timing/fault-timing.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/05-fault-timing/cover.png">
 <meta property="og:image:width" content="2400">
@@ -79,7 +79,7 @@
   .inrow { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; margin-bottom: 16px; }
   .inrow > * { min-width: 0; }
   .legend { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 8px; display: block; }
-  .exnote { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+  .exnote { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; max-width: 780px; }
   .rhead, .row { display: grid; grid-template-columns: minmax(130px, 1fr) 96px 96px 132px; gap: 6px; align-items: center; }
   .rhead { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; align-items: end; }
   .rhead .r { text-align: right; }
@@ -218,36 +218,36 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.8</p>
+  <p class="kicker">how-sure · tool 05 · before signing a fault framework · v1.9</p>
   <h1>When did the fault move?</h1>
-  <p class="lead">One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, which of those calls are larger than the pick uncertainty, and whether the reservoir faces its seal across the fault.</p>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. My own work includes 3D seismic interpretation, fault framework models and co-signing the exploration reports that rest on them. This page works through one check on a fault before it goes into the framework, from the depths of the same horizons on the two sides of a normal fault.</p>
-  <p class="why">Published work on building a geological model of a structurally complex area: Balagurov et al., 2026, <a href="https://doi.org/10.1007/978-981-95-9869-4_83">Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)</a>, Proceedings of IFEDC 2025, Springer. The example on this page is not taken from that paper.</p>
+  <p class="lead">One fault on a depth section, checked before it goes into the fault framework: which intervals it grew through, their growth index (expansion index), whether the growth exceeds the pick uncertainty and whether the reservoir faces its seal across the fault.</p>
+  <p class="why">For geologists who build a fault model and for those who sign it. The input is the depth of the same horizons on the two sides of a normal fault. Maxim Balagurov, Senior Geologist. My own work includes 3D seismic interpretation, fault framework models and co-signing the exploration reports that rest on them.</p>
 
   <div id="errs" class="errs" hidden></div>
 
+  <p class="legend" id="whose"></p>
   <div class="chips" id="chips" aria-label="The section in three numbers"></div>
 
-  <section class="finds" aria-label="Three findings on the built-in example">
+  <section class="finds" aria-label="Three findings">
     <article class="find" id="find-a">
       <h2><span class="fl">A</span>The thicker side tells when the fault moved</h2>
       <p class="ft" id="fa-text"></p>
       <figure>
         <svg id="section" viewBox="0 0 680 330" role="img" aria-labelledby="sec-title sec-desc">
           <title id="sec-title">The section across the fault</title>
-          <desc id="sec-desc">The same horizons on the footwall, left, and on the hanging wall, right, drawn to depth, with the throw at each horizon, the extra thickness of each interval on the hanging wall, and a strip at the right edge that marks the intervals during which the fault moved.</desc>
+          <desc id="sec-desc">The same horizons on the footwall (left) and on the hanging wall (right), drawn to depth, with the throw at each horizon, the extra thickness of each interval on the hanging wall and a strip at the right edge that marks the intervals during which the fault moved.</desc>
         </svg>
         <figcaption id="sec-cap"></figcaption>
       </figure>
-      <p class="rule">An interval that is thicker on the downthrown side was laid down while the fault was moving. The extra thickness is the throw added in that time, provided sediment filled the space and nothing was eroded off the footwall. An interval of the same thickness on both sides shows no growth: any offset it has was added after it.</p>
+      <p class="rule">An interval that is thicker on the downthrown side was laid down while the fault was moving. The extra thickness is the throw added in that time, provided sediment filled the space and nothing was eroded off the footwall. An interval of the same thickness on both sides shows no growth. Equal thickness does not prove that the fault was quiet: mud can settle evenly across a moving fault.</p>
     </article>
     <article class="find" id="find-b">
-      <h2><span class="fl">B</span>Some of those calls are inside the pick uncertainty</h2>
+      <h2><span class="fl">B</span><span id="fb-head">Some of those calls are inside the pick uncertainty</span></h2>
       <p class="ft" id="fb-text"></p>
       <figure>
         <svg id="growth" viewBox="0 0 680 330" role="img" aria-labelledby="gr-title gr-desc">
           <title id="gr-title">Extra thickness on the hanging wall, interval by interval</title>
-          <desc id="gr-desc">One bar per interval, youngest at the top: how much thicker the interval is on the hanging wall, with the range the true value lies in eight times in ten, and the chance that it is above zero.</desc>
+          <desc id="gr-desc">One bar per interval, youngest at the top: how much thicker the interval is on the hanging wall, with the range the true value lies in eight times in ten and the chance that it is above zero.</desc>
         </svg>
         <figcaption id="gr-cap"></figcaption>
       </figure>
@@ -260,13 +260,13 @@
         <figure>
           <svg id="facing" viewBox="0 0 680 300" role="img" aria-labelledby="fc-title fc-desc">
             <title id="fc-title">What the footwall reservoir is juxtaposed against</title>
-            <desc id="fc-desc">Two columns to the same depth scale: the footwall with its reservoir, and the hanging wall beside it. A strip between them shows what each part of the footwall reservoir lies against: the seal, beds above the seal, or the reservoir itself.</desc>
+            <desc id="fc-desc">Two columns to the same depth scale: the footwall with its reservoir and the hanging wall beside it. A strip between them shows what each part of the footwall reservoir lies against: the seal, beds above the seal, or the reservoir itself.</desc>
           </svg>
           <figcaption id="fc-cap"></figcaption>
         </figure>
         <div id="facing-body"></div>
       </div>
-      <p class="rule">This is juxtaposition only: which beds lie against which at the fault. Whether the fault rock itself seals is a separate question, and so is the trap away from this section. A fault that moved after the seal was laid down has offset that seal, and the framework should say by how much. Whether it moved after charge is the sharper question, and needs the timing of charge.</p>
+      <p class="rule">This is juxtaposition only: which beds lie against which at the fault. Whether the fault rock itself seals is a separate question and so is the trap away from this section. A fault that moved after the seal was laid down has offset that seal and the framework should say by how much. Whether it moved after charge is the sharper question and needs the timing of charge.</p>
     </article>
   </section>
 
@@ -278,22 +278,28 @@
   <h2 class="sec">Try your own fault</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
     <p class="exnote">The form holds the built-in example: six horizons across a normal fault. Change any number and the findings above and the numbers below update.</p>
+    <p class="exnote"><b>Try this:</b> say the H4 pick on the hanging wall is one loop too deep: change 1725 to 1690 and scroll up to A and C. In A the count stays at 3 of 5, but the shale takes the place of the siltstone, which is now too close to call. In C the top of the reservoir faced the siltstone; now it probably faces its seal, with a 24 % chance that it does not. One pick changed both answers, because H4 is the base of one interval and the top of the next.</p>
+    <p class="exnote"><b>Your own fault, about an hour:</b> bring one depth section across a normal fault, with three to eight horizons picked on both sides. You take away one statement for the report: when the fault clearly moved, which intervals the picks cannot date and what the top of the reservoir lies against. The numbers stay in the browser unless you copy them into a link.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-in">
         <span class="legend" id="lg-in">Horizons, youngest first</span>
         <div class="hhead"><span>Horizon</span><span class="r">Footwall, m</span><span class="r">Hanging wall, m</span><span class="r">Pick ±, m (max, not 1σ)</span><span>Interval below it</span><span>Its role</span><span></span></div>
         <div id="rows"></div>
         <div class="btns" style="margin-top:8px"><button type="button" id="add">Add a horizon</button><button type="button" id="reset">Back to the example</button></div>
-        <p class="hint">Depths are the cutoffs: where each horizon meets the fault on the upthrown side (footwall) and on the downthrown side (hanging wall). Pick ± is the most the true depth can differ from your pick on one side, not the typical miss. A constant shift of both sides cancels in the throw; anything that differs across the fault, a velocity difference included, belongs in ±.</p>
+        <p class="hint">Depths in metres: convert feet first, because the page judges in metres what a seismic pick can give. Depths are the cutoffs: where each horizon meets the fault on the upthrown side (footwall) and on the downthrown side (hanging wall). Pick ± is the most the true depth can differ from your pick on one side, not the typical miss. A constant shift of both sides cancels in the throw; anything that differs across the fault, a velocity difference included, belongs in ±.</p>
       </section>
       <section class="card" aria-labelledby="lg-dec">
         <span class="legend" id="lg-dec">How sure is sure enough</span>
         <div class="field"><label for="sure">Call a difference real when its chance is at least</label><select id="sure"><option value="80">80 %</option><option value="90">90 %</option><option value="95">95 %</option></select></div>
-        <p class="hint">Below that the page says "too close to call" and leaves it to more data: a better pick, another section along the fault, a well.</p>
+        <p class="hint">Below that the page says "too close to call". This does not mean that the fault was quiet. More data decides: a better pick, another section along the fault or a well.</p>
+        <span class="legend" style="margin-top:14px">How large is ±</span>
+        <p class="hint" style="margin-top:0">Take it from the misfit to a well or from the difference between two interpreters. When 78 students interpreted the same noisy cube, the middle half of their throws on one fault was 36 m wide at about 40 m of throw and 144 m at about 180 m (<a href="https://doi.org/10.5194/se-10-1049-2019">Schaaf and Bond, 2019</a>). Read it as a warning, not as your ±.</p>
         <span class="legend" style="margin-top:14px">Roles</span>
         <p class="hint" style="margin-top:0">Mark one interval as the reservoir and the interval directly above it as its seal to get finding C. Leave the roles empty to read the timing only.</p>
       </section>
     </div>
+    <p><button type="button" id="txt">Copy the result as text</button> <span class="hint" id="txt-note" style="margin-left:4px">For the report or a message: the names you typed and the findings, no depths.</span></p>
+    <p class="exnote" id="txt-out" style="white-space:pre-line" hidden></p>
   </form>
 
   <main id="out">
@@ -303,21 +309,22 @@
     <div class="tablewrap" style="margin-top:14px"><table id="tbl-i"></table></div>
     <p class="tablenote" id="tbl-note"></p>
     <div class="answers" id="answers"></div>
+    <p class="exnote"><b>Next:</b> this page shows what the reservoir faces across the fault, not how much oil depends on it. Run <a href="https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html">tool 04</a> twice: with the area if the fault seals and with the area if it leaks.</p>
   </main>
 
   <section class="card lim plain" aria-labelledby="lim-h">
     <h2 id="lim-h">Limits</h2>
     <ul>
-      <li><b>One section through the fault.</b> Throw changes along strike. Repeat the check on several sections: throw should vary smoothly, and a sudden change that is not at a branch line or a relay is a pick or a correlation to check again.</li>
-      <li><b>Juxtaposition, and nothing about the fault rock.</b> Smear, gouge and cementation can seal a reservoir-on-reservoir contact; fractures and later movement can make a sealing contact leak. The page does not model them.</li>
+      <li><b>One section through the fault.</b> Keep it within 20° of perpendicular to the fault strike (<a href="https://doi.org/10.1016/j.jsg.2024.105158">Andrews et al., 2024</a>): an oblique line adds error beyond your ±. Throw changes along strike. Repeat the check on several sections: throw should vary smoothly. A sudden change that is not at a branch line or a relay is a pick or a correlation to check again.</li>
+      <li><b>Juxtaposition only, nothing about the fault rock.</b> Smear, gouge and cementation can seal a reservoir-on-reservoir contact; fractures and later movement can make a sealing contact leak. The page does not model them.</li>
     </ul>
     <details>
       <summary>More limits</summary>
       <ul>
-        <li>Normal faults only. A hanging wall that is thinner than the footwall is flagged, and may mean a wrong correlation across the fault, a fault that dies out downward, inversion, or strike-slip offset of a unit that changes thickness laterally.</li>
+        <li>Normal faults only. A hanging wall that is thinner than the footwall is flagged and may mean a wrong correlation across the fault, a fault that dies out downward, inversion, or strike-slip offset of a unit that changes thickness laterally.</li>
         <li>Depths in metres after depth conversion. In two-way time the thickness ratios also carry the velocity change across the fault.</li>
         <li>Thicknesses are vertical. Beds that dip 10 to 15° into the fault look 2 to 4 % thicker than they are, which is the size of a small expansion index.</li>
-        <li>Pick ± is taken as a hard limit, equally likely anywhere inside it and independent between picks. A pick on the wrong loop, one cycle out, is a different kind of error, 30 to 50 m, and is not covered. Near a fault the footwall pick is often the worse one.</li>
+        <li>Pick ± is taken as a hard limit, equally likely anywhere inside it and independent between picks. A pick on the wrong loop, one cycle out, is a different kind of error (30 to 50 m) and is not covered. Near a fault the footwall pick is often the worse one.</li>
         <li>A throw smaller than the data can resolve should be read as too close to call, whatever the arithmetic says.</li>
         <li>Compaction and erosion are not restored. An interval thinned by erosion on the footwall looks like growth.</li>
         <li>Each interval and each horizon is judged on its own. Neighbouring intervals share a pick, so their errors are linked; the page does not combine them.</li>
@@ -354,12 +361,14 @@
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
+  <p class="why" style="margin:24px 0 0">Published work on building a geological model of a structurally complex area: Balagurov et al., 2026, <a href="https://doi.org/10.1007/978-981-95-9869-4_83">Integrated Geophysical Interpretation for Geological Modeling of a Structurally Complex Region Influenced by Salt Tectonics and Magmatism (Eastern Siberia, Russia)</a>, Proceedings of IFEDC 2025, Springer. The example on this page is not taken from that paper.</p>
+
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=05" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=05" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no survey, well or company data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -480,6 +489,10 @@ function read() {
     if (!isFinite(zf)) { errs.push(nm + ": enter the depth on the footwall."); g("zf").setAttribute("aria-invalid", "true"); }
     if (!isFinite(zh)) { errs.push(nm + ": enter the depth on the hanging wall."); g("zh").setAttribute("aria-invalid", "true"); }
     if (!isFinite(e) || e < 0) { errs.push(nm + ": the pick uncertainty must be zero or more."); g("e").setAttribute("aria-invalid", "true"); }
+    [["zf", "footwall"], ["zh", "hanging wall"]].forEach(function (c) {      // 1,725 typed where the comma is the decimal point arrives as 1.725
+      const v = g(c[0]).value; if (!/^\d{1,2}\.\d{3}$/.test(v)) return;
+      errs.push(nm + ": " + v + " m on the " + c[1] + ". If you typed " + v.replace(".", ",") + ", type " + v.replace(".", "") + ": some browsers read the comma as a decimal point."); g(c[0]).setAttribute("aria-invalid", "true");
+    });
     hz.push({ name: nm, zf: zf, zh: zh, e: e, iname: i < rows.length - 1 ? g("in").value.trim() : "", role: i < rows.length - 1 ? g("role").value : "" });
   });
   if (!errs.length) {
@@ -497,13 +510,18 @@ function read() {
 }
 
 // ---------- words and numbers ----------
-function fm(x) { return (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString("en-US") + " m"; }
-function fn(x) { return (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString("en-US"); }
-function fp(x) { return (x > 99.5 ? "over 99" : x < 0.5 ? "under 1" : Math.round(x).toString()) + " %"; }
+function fm(x) { return ((Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10) + 0).toLocaleString("en-US") + " m"; }
+function fn(x) { return ((Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 10) / 10) + 0).toLocaleString("en-US"); }
+function fp(x, s) {                       // a chance short of the level asked for must not be rounded up to it
+  s = s || parseFloat($("sure").value); const r = Math.round(x);
+  if (x < s && r >= s) return (Math.floor(x * 10) / 10).toFixed(1) + " %";
+  if (x > 100 - s && r <= 100 - s) return (Math.ceil(x * 10) / 10).toFixed(1) + " %";
+  return (x > 99.5 ? "over 99" : x < 0.5 ? "under 1" : Math.round(x).toString()) + " %"; }
 function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 function shade(i, n) { return "fill:color-mix(in srgb, var(--u-old) " + Math.round(n > 1 ? i / (n - 1) * 100 : 50) + "%, var(--u-young))"; }
+function short(v, n) { return v.name.length > n ? v.top + " to " + v.base : v.name; }
 function tagged(v) { return v.name + (v.role ? " (" + v.role + ")" : ""); }
 
 // ---------- pictures ----------
@@ -522,7 +540,7 @@ function drawSection(m, R) {
   s += block("f", zMin - pad, h[0].zf) + block("h", zMin - pad, h[0].zh);
   R.iv.forEach(function (v, i) {
     s += block("f", h[i].zf, h[i + 1].zf, shade(i, n - 1)) + block("h", h[i].zh, h[i + 1].zh, shade(i, n - 1));
-    const room = Y(h[i + 1].zf) - Y(h[i].zf), tag = W < 500 ? (v.role || "") : (room > 15 ? tagged(v) : v.role);
+    const room = Y(h[i + 1].zf) - Y(h[i].zf), tag = W < 500 ? (v.role || "") : (room > 15 && tagged(v).length <= 36 ? tagged(v) : v.role);
     if (tag && room > 11) s += '<text class="halo' + (v.role ? " b" : "") + '" x="' + (xL + 10) + '" y="' + ((Y(h[i].zf) + Y(h[i + 1].zf)) / 2 + 4) + '">' + esc(tag) + "</text>";
     const ya = Y(h[i].zh), yb = Y(h[i + 1].zh), ym = (ya + yb) / 2, word = v.call === "yes" ? "the fault moved" : v.call === "unsure" ? "too close to call" : "clearly thinner on the hanging wall: check the correlation";
     s += '<rect class="' + (v.call === "yes" ? "bar" : v.call === "unsure" ? "barm" : "barw") + '" x="' + (xR + 8) + '" y="' + (ya + 1) + '" width="14" height="' + Math.max(1, yb - ya - 2) + '" rx="2"><title>' + esc(cap(v.name)) + ": " + word + "</title></rect>";
@@ -538,8 +556,8 @@ function drawSection(m, R) {
   s += '<line class="flt" x1="' + XF(top) + '" x2="' + XF(bot) + '" y1="' + top + '" y2="' + bot + '"/>';
   s += '<text x="' + (xL + 4) + '" y="14">footwall</text><text x="' + (xR - 34) + '" y="14" text-anchor="end">hanging wall, throw at each horizon</text><text class="b" x="' + (xR + 22) + '" y="14" text-anchor="end">moved?</text>';
   $("section").setAttribute("viewBox", "0 0 " + W + " 312");
-  $("section").innerHTML = '<title id="sec-title">The section across the fault</title><desc id="sec-desc">The same horizons on the footwall, left, and on the hanging wall, right, drawn to depth, with the throw at each horizon, the extra thickness of each interval on the hanging wall, and a strip at the right edge that marks the intervals during which the fault moved.</desc>' + s;
-  $("sec-cap").textContent = "Depth is to scale; width is schematic. On each horizon: its throw. Inside each hanging-wall interval: how much thicker it is there. The strip on the right answers the title: blue where the fault moved, grey where the difference is too close to call (it carries a question mark), orange where the interval is clearly thinner on the hanging wall. Orange is a warning about the correlation, not a quiet fault. Movement after the youngest horizon is in the text above, not on the strip.";
+  $("section").innerHTML = '<title id="sec-title">The section across the fault</title><desc id="sec-desc">The same horizons on the footwall (left) and on the hanging wall (right), drawn to depth, with the throw at each horizon, the extra thickness of each interval on the hanging wall and a strip at the right edge that marks the intervals during which the fault moved.</desc>' + s;
+  $("sec-cap").textContent = "Depth is to scale; width is schematic. On each horizon: its throw. Inside each hanging-wall interval: how much thicker it is there. The strip on the right answers the title: blue or teal where the fault moved, grey where the difference is too close to call (it carries a question mark), orange where the interval is clearly thinner on the hanging wall. Orange is a warning about the correlation, not a quiet fault. Movement after the youngest horizon is in the text above, not on the strip.";
 }
 function drawGrowth(m, R) {
   const W = vw(), iv = R.iv, x0 = W < 500 ? 118 : 150, x1 = W - (W < 500 ? 74 : 78), top = 30, rowH = Math.min(46, 250 / iv.length), y0 = top + rowH * iv.length;
@@ -552,7 +570,7 @@ function drawGrowth(m, R) {
   s += '<line class="ax" x1="' + X(0) + '" x2="' + X(0) + '" y1="' + (top - 4) + '" y2="' + y0 + '"/>';
   iv.forEach(function (v, i) {
     const y = top + rowH * i + rowH / 2, cls = v.call === "yes" ? "bar" : v.call === "no" ? "barw" : "barm";
-    s += '<text class="b" x="' + (x0 - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(W < 500 && v.name.length > 16 ? v.top + " to " + v.base : v.name) + "</text>";
+    s += '<text class="b" x="' + (x0 - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(short(v, W < 500 ? 16 : 20)) + "</text>";
     s += '<rect class="' + cls + '" x="' + Math.min(X(0), X(v.g)) + '" y="' + (y - 8) + '" width="' + Math.max(2, Math.abs(X(v.g) - X(0))) + '" height="16" rx="3"><title>' + esc(cap(v.name)) + ": " + fn(v.g) + " m thicker on the hanging wall as picked; eight times in ten the true difference lies between " + fn(v.lo) + " and " + fn(v.hi) + " m</title></rect>";
     s += '<path class="wh" d="M' + X(v.lo) + "," + (y - 5) + " V" + (y + 5) + " M" + X(v.lo) + "," + y + " H" + X(v.hi) + " M" + X(v.hi) + "," + (y - 5) + " V" + (y + 5) + '"/>';
     s += '<text class="' + (v.call === "unsure" ? "" : "b") + '" x="' + (x1 + 8) + '" y="' + (y + 4) + '">' + fp(v.p) + "</text>";
@@ -576,7 +594,7 @@ function drawFacing(m, R) {
       const ya = Y(h[i][key]), yb = Y(h[i + 1][key]);
       if (yb - ya < 0.5) return;
       o += '<rect x="' + x + '" y="' + ya + '" width="' + cw + '" height="' + (yb - ya) + '" style="' + shade(i, n - 1) + '"/>';
-      if (yb - ya > 14) o += '<text class="halo' + (v.role ? " b" : "") + '" x="' + (x + cw / 2) + '" y="' + ((ya + yb) / 2 + 4) + '" text-anchor="middle">' + esc(W < 500 ? (v.role || v.name) : tagged(v)) + "</text>";
+      if (yb - ya > 14) o += '<text class="halo' + (v.role ? " b" : "") + '" x="' + (x + cw / 2) + '" y="' + ((ya + yb) / 2 + 4) + '" text-anchor="middle">' + esc(W < 500 || tagged(v).length > 28 ? (v.role || short(v, 16)) : tagged(v)) + "</text>";
     });
     return o;
   };
@@ -585,7 +603,7 @@ function drawFacing(m, R) {
   T.face.forEach(function (f) {
     const cls = f.kind === "seal" ? "f-seal" : f.kind === "reservoir" ? "f-res" : f.kind === "above" ? "f-leak" : "f-other";
     s += '<rect class="' + cls + '" x="' + (xa + cw + 4) + '" y="' + Y(f.from) + '" width="' + (gap - 8) + '" height="' + Math.max(2.5, Y(f.to) - Y(f.from)) + '"><title>' + fn(f.len) + " m of the footwall reservoir lie against " + esc(f.label) + "</title></rect>";
-    if (W >= 500) s += '<text class="' + (f.kind === "above" ? "b" : "") + '" x="' + (xb + cw + 12) + '" y="' + ((Y(f.from) + Y(f.to)) / 2 + 4) + '">' + fn(f.len) + " m against " + esc(f.label) + "</text>";
+    if (W >= 500) s += '<text class="' + (f.kind === "above" ? "b" : "") + '" x="' + (xb + cw + 12) + '" y="' + ((Y(f.from) + Y(f.to)) / 2 + 4) + '">' + fn(f.len) + " m against " + esc(f.label.length > (f.kind === "above" ? 18 : 22) ? (f.kind === "seal" ? "the seal" : f.kind === "reservoir" ? "the same reservoir" : f.kind === "above" ? "beds above the seal" : "other beds") : f.label) + "</text>";
   });
   s += '<text x="' + (xa + cw / 2) + '" y="' + (top - 9) + '" text-anchor="middle">footwall</text><text x="' + (xb + cw / 2) + '" y="' + (top - 9) + '" text-anchor="middle">hanging wall</text>';
   s += '<text x="' + (xa - 6) + '" y="' + (Y(T.top) + 4) + '" text-anchor="end">' + fn(T.top) + '</text><text x="' + (xa - 6) + '" y="' + (Y(T.base) + 4) + '" text-anchor="end">' + fn(T.base) + " m</text>";
@@ -594,10 +612,24 @@ function drawFacing(m, R) {
   $("fc-cap").textContent = "The two sides at the fault, to the same depth scale; the footwall reservoir is outlined. The strip between them shows what each part of it lies against. Green: the seal. Red: beds above the seal. Amber: the same reservoir on the other side.";
 }
 
+// ---------- the result as text: no depths ----------
+function reportText(m, R) {
+  const nm = function (a) { return list(a.map(function (v) { return v.name; })); }, T = R.trap, e = m.hz.map(function (x) { return x.e; }), lo = Math.min.apply(null, e), hi = Math.max.apply(null, e);
+  const out = ["One fault, one section."];
+  if (R.thin.length) out.push("Check the correlation across the fault first. Clearly thinner on the hanging wall: " + nm(R.thin) + ".");
+  out.push(R.grew.length ? "The fault clearly moved while these intervals were laid down: " + nm(R.grew) + "." : "No interval shows clear growth.");
+  if (R.unsure.length) out.push("The picks cannot show whether it moved during these: " + nm(R.unsure) + ". This does not mean that it was quiet.");
+  if (T) out.push(T.win > 0 ? (T.call === "yes" ? (T.whole ? "The whole footwall reservoir lies" : "The top " + fm(T.win) + " of the footwall reservoir lies") : "The top of the footwall reservoir may lie") + " against beds above the seal, chance " + fp(T.pWin, R.sure) + "."
+                            : "The top of the footwall reservoir " + (T.call === "no" ? "lies" : "probably lies") + " against the seal with " + fm(-T.win) + " to spare. Chance that it lies against beds above the seal: " + fp(T.pWin, R.sure) + ".");
+  out.push("Called real at " + R.sure + " % or more, pick uncertainty ±" + fn(lo) + (hi > lo ? " to ±" + fn(hi) : "") + " m. Whether the fault rock seals is not covered.");
+  return out.join(" ");
+}
+
 // ---------- the page ----------
 function render() {
-  const got = read(), m = got.m, box = $("errs");
-  if (got.errs.length) { box.hidden = false; box.innerHTML = "<b>These are not your numbers: the findings below still show the last valid inputs, not what is in the form now.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"; return; }
+  const got = read(), m = got.m, box = $("errs"); $("txt-out").hidden = true;
+  if (got.errs.length) { box.hidden = false; box.innerHTML = "<b>These are not your numbers: the findings below still show the last valid inputs, not what is in the form now.</b><ul>" + got.errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>";
+    $("verdict").className = "verdict below"; $("verdict").innerHTML = '<div class="v">Not your numbers yet</div><div class="s">' + esc(got.errs[0]) + (got.errs.length > 1 ? " The full list is in the red box at the top of the page." : "") + " The tables below still show the last valid inputs.</div>"; return; }
   box.hidden = true;
   const R = solve(m), h = R.hor, n = h.length, deep = h[n - 1], topH = h[0], nI = R.iv.length;
   drawSection(m, R); drawGrowth(m, R); drawFacing(m, R);
@@ -605,19 +637,20 @@ function render() {
   let fa = "<b>" + (R.grew.length ? "The fault moved while " + R.grew.length + " of the " + nI + " intervals " + (R.grew.length === 1 ? "was" : "were") + " laid down." : "No interval is clearly thicker on the hanging wall.") + "</b> ";
   if (R.grew.length) {
     const big = R.grew.slice().sort(function (a, b) { return b.g - a.g; }).slice(0, 3);
-    fa += "Of the " + fm(deep.throw) + " of throw at " + esc(deep.name) + ", " + list(big.map(function (v, j) { return fm(v.g) + (j ? " during the " : " built up during the ") + esc(v.name); })) + ". ";
+    fa += "Of the " + fm(deep.throw).replace(" ", "\u00a0") + " of throw at " + esc(deep.name) + ", " + list(big.map(function (v, j) { return fm(v.g) + (j ? " during the " : " built up during the ") + esc(v.name); })) + ". ";
   }
   if (R.lastOff === 0) fa += "Even the youngest horizon, " + esc(topH.name) + ", is clearly offset, by " + fm(topH.throw) + ": the fault moved after everything picked here.";
   else if (R.lastOff > 0) {
     fa += "The youngest horizon clearly offset is " + esc(h[R.lastOff].name) + ", by " + fm(h[R.lastOff].throw) + ", so the fault was still moving after it. ";
-    fa += topH.call === "no" ? esc(topH.name) + " is " + fm(-topH.throw) + " shallower on the hanging wall: check the correlation." : "Whether it outlived " + esc(topH.name) + " is too close to call: " + fm(Math.abs(topH.throw)) + " of throw there, " + fp(topH.p) + ".";
+    fa += topH.call === "no" ? esc(topH.name) + " is " + fm(-topH.throw) + " shallower on the hanging wall: check the correlation." : "Whether it outlived " + esc(topH.name) + " is too close to call: " + (topH.throw < 0 ? esc(topH.name) + " is " + fm(-topH.throw) + " shallower on the hanging wall" : fm(topH.throw) + " of throw there") + ", " + fp(topH.p) + ".";
   } else fa += "No horizon is clearly offset at the level of sureness chosen.";
   $("fa-text").innerHTML = fa;
   // B
   const k4 = quantSum(R.sure / 100, [1, 1, 1, 1]);
+  $("fb-head").textContent = !R.unsure.length ? "Those calls stand clear of the pick uncertainty" : R.unsure.length === nI ? "Those calls are inside the pick uncertainty" : "Some of those calls are inside the pick uncertainty";
   let fb = "<b>" + (R.unsure.length ? R.unsure.length + " of the " + nI + " differences " + (R.unsure.length === 1 ? "is" : "are") + " inside the pick uncertainty." : "All " + nI + " differences stand clear of the pick uncertainty.") + "</b> ";
   R.unsure.forEach(function (v) {
-    fb += cap(esc(v.name)) + ": " + fm(Math.abs(v.g)) + (v.g >= 0 ? " thicker" : " thinner") + " as picked, " + fp(v.p) + " chance that it is really thicker, and no more than " + fm(v.hi) + " nine times in ten. ";
+    fb += cap(esc(v.name)) + ": " + fm(Math.abs(v.g)) + (v.g >= 0 ? " thicker" : " thinner") + " as picked, " + fp(v.p) + " chance that it is really thicker; no more than " + fm(v.hi) + " nine times in ten. ";
   });
   if (R.thin.length) fb += cap(list(R.thin.map(function (v) { return "the " + esc(v.name); }))) + (R.thin.length === 1 ? " is" : " are") + " clearly thinner on the hanging wall: check the correlation across the fault before anything else. ";
   fb += "The page asks for " + R.sure + " % before it calls a difference real.";
@@ -630,11 +663,11 @@ function render() {
   else {
     const res = R.iv[T.r], seal = R.iv[T.s];
     if (T.win > 0) fc = "<b>" + (T.call === "yes" ? (T.whole ? "The whole footwall reservoir lies" : "The top " + fm(T.win) + " of the footwall reservoir lies") + " against beds above the seal." : "The top of the footwall reservoir may lie against beds above the seal.") + "</b> The throw at the top of the reservoir is " + fm(T.throwRes) + ", more than the " + fm(T.sealTh) + " of " + esc(seal.name) + " on the hanging wall, so the top of the " + esc(res.name) + " lies above the seal there. The chance that this window is real is " + fp(T.pWin) + ".";
-    else fc = "<b>" + (T.call === "no" ? "The top of the footwall reservoir lies against the seal." : "The top of the footwall reservoir probably lies against the seal.") + "</b> The throw at the top of the reservoir is " + fm(T.throwRes) + ", less than the " + fm(T.sealTh) + " of " + esc(seal.name) + " on the hanging wall, with " + fm(-T.win) + " to spare. The chance of a window above the seal is " + fp(T.pWin) + ".";
+    else fc = "<b>" + (T.call === "no" ? "The top of the footwall reservoir lies against the seal." : "The top of the footwall reservoir probably lies against the seal.") + "</b> The throw at the top of the reservoir is " + fm(T.throwRes) + (T.win < 0 ? ", less than the " : ", the same as the ") + fm(T.sealTh) + " of " + esc(seal.name) + " on the hanging wall, with " + fm(-T.win) + " to spare. The chance of a window above the seal is " + fp(T.pWin) + ".";
     kb += "<p><b>From the top.</b> " + cap(list(T.face.map(function (f) { return fm(f.len) + " against " + esc(f.label); }))) + ".</p>";
     if (T.sand) kb += "<p><b>Reservoir against reservoir.</b> From " + fm(T.sandFrom - T.top) + " below its top the footwall reservoir lies against the same reservoir on the hanging wall.</p>";
     kb += "<p><b>How tall a column.</b> The contact cannot lie deeper than the shallowest juxtaposition that does not seal: " + (T.win > 0 ? "the window at the crest, if those beds do not seal" + (T.sand ? "; otherwise where reservoir meets reservoir, " + fm(T.sandFrom - T.top) + " down" : "") : (T.sand ? "where reservoir meets reservoir, " + fm(T.sandFrom - T.top) + " down, unless the fault rock seals" : "none is seen on this section")) + ".</p>";
-    kb += "<p><b>After the seal.</b> " + (T.after.length ? "The fault moved during the " + list(T.after.map(function (v) { return esc(v.name); })) + ", after the " + esc(seal.name) + " was laid down, and offsets its top by " + fm(T.throwSeal) + "." : (T.topSealOffset ? "No younger interval clearly grew, but the top of the " + esc(seal.name) + " is offset by " + fm(T.throwSeal) + ": the fault cut it later." : "Nothing shows that the fault moved after the " + esc(seal.name) + " was laid down.")) + "</p>";
+    kb += "<p><b>After the seal.</b> " + (T.after.length ? "The fault moved during the " + list(T.after.map(function (v) { return esc(v.name); })) + ", after the " + esc(seal.name) + " was laid down; it offsets the top of the " + esc(seal.name) + " by " + fm(T.throwSeal) + "." : (T.topSealOffset ? "No younger interval clearly grew, but the top of the " + esc(seal.name) + " is offset by " + fm(T.throwSeal) + ": the fault cut it later." : "Nothing shows that the fault moved after the " + esc(seal.name) + " was laid down.")) + "</p>";
   }
   $("fc-text").innerHTML = fc; $("facing-body").innerHTML = kb;
   // in full
@@ -654,16 +687,17 @@ function render() {
   const scaled = function (f) { const c = JSON.parse(JSON.stringify(m)); c.hz.forEach(function (x) { x.e *= f; }); return solve(c); };
   const half = scaled(0.5), dbl = scaled(2);
   const moved = function (S) { const out = []; S.iv.forEach(function (v, i) { if (v.call !== R.iv[i].call) out.push("the " + esc(v.name) + " becomes " + (v.call === "yes" ? "a clear call" : v.call === "no" ? "a clear thinning" : "too close to call") + " (" + fp(v.p) + ")"); }); return out; };
-  const winSay = function (S) { return T && S.trap ? " The chance of a window above the seal would be " + fp(S.trap.pWin) + (S.trap.pWin >= R.sure ? ", still clear." : S.trap.pWin <= 100 - R.sure ? ", clearly none." : ", short of the " + R.sure + " % asked for.") : ""; };
+  const winSay = function (S) { return T && S.trap ? " The chance of a window above the seal would be " + fp(S.trap.pWin) + (S.trap.pWin >= R.sure ? (T.call === "yes" ? ", still clear." : ", clear.") : S.trap.pWin <= 100 - R.sure ? ", clearly none." : ", short of the " + R.sure + " % asked for.") : ""; };
   const mh = moved(half), md = moved(dbl);
   let an = '<div class="answer"><h3>If the picks were twice as good</h3><p>' + (mh.length ? cap(list(mh)) + "." : "No interval call changes.") + winSay(half) + '</p><p class="rule">This is what a reprocessed line, a tighter well tie or a pick on a better reflector buys.</p></div>';
   an += '<div class="answer"><h3>If the picks were twice as bad</h3><p>' + (md.length ? cap(list(md)) + "." : "No interval call changes.") + winSay(dbl) + '</p><p class="rule">Worth asking of any pick made in the fault shadow.</p></div>';
-  const eiTop = R.iv.slice().sort(function (a, b) { return b.ei - a.ei; })[0], eiUns = R.unsure.filter(function (v) { return v.g > 0; }).sort(function (a, b) { return b.ei - a.ei; })[0];
-  an += '<div class="answer"><h3>What the expansion index says, and hides</h3><p>The largest ratio is ' + eiTop.ei.toFixed(2) + " in the " + esc(eiTop.name) + "." + (eiUns ? " The " + esc(eiUns.name) + " shows " + eiUns.ei.toFixed(2) + ", which reads as growth, yet its " + fm(eiUns.g) + " cannot be told from zero." : "") + '</p><p class="rule">A ratio carries no range. The metres do.</p></div>';
+  const eiTop = R.iv.slice().sort(function (a, b) { return b.ei - a.ei; })[0], eiUns = R.unsure.filter(function (v) { return v.g > 0 && v.ei >= 1.005; }).sort(function (a, b) { return b.ei - a.ei; })[0];
+  an += '<div class="answer"><h3>What the expansion index says and hides</h3><p>The largest ratio is ' + eiTop.ei.toFixed(2) + " in the " + esc(eiTop.name) + "." + (eiUns ? " The " + esc(eiUns.name) + " shows " + eiUns.ei.toFixed(2) + ", which reads as growth, yet its " + fm(eiUns.g) + " cannot be told from zero." : "") + '</p><p class="rule">A ratio carries no range. The metres do.</p></div>';
   const sumG = R.grew.reduce(function (a, v) { return a + v.g; }, 0);
   an += '<div class="answer"><h3>How much of the throw is accounted for</h3><p>' + (R.grew.length ? "The " + (R.grew.length === 1 ? "interval that clearly grew accounts for " : "intervals that clearly grew account for ") + fm(sumG) + " of the " + fm(deep.throw) + " of throw at " + esc(deep.name) : "No interval clearly grew, so none of the " + fm(deep.throw) + " of throw at " + esc(deep.name) + " is dated") + "; " + fm(topH.throw) + " sits at the youngest horizon" + (R.unsure.length ? " and the rest in intervals too close to call" : "") + '.</p><p class="rule">Throw below the deepest horizon picked is not in this sum.</p></div>';
   $("answers").innerHTML = an;
-  // the example in three numbers
+  // whose numbers these are; the section in three numbers
+  $("whose").textContent = JSON.stringify(m.hz) === JSON.stringify(EXAMPLE.hz) && m.sure === EXAMPLE.sure ? "Answer for the built-in example" : "Answer for the numbers in the form";
   const chip = function (big, small, cls) { return '<div class="chip ' + cls + '"><b>' + big + "</b><span>" + small + "</span></div>"; };
   $("chips").innerHTML = chip(R.grew.length + " of " + nI, (nI === 1 ? "interval" : "intervals") + " laid down while the fault moved", "c-yes") +
     (R.thin.length ? chip(R.thin.length + " of " + nI, "clearly thinner on the hanging wall: check the correlation first", "c-bad")
@@ -684,14 +718,14 @@ function render() {
   if (R.thin.length) st += cap(list(R.thin.map(function (v) { return "the " + esc(v.name); }))) + (R.thin.length === 1 ? " is" : " are") + " clearly thinner on the hanging wall as picked. Growth on a normal fault does not do that; nothing below stands until the correlation is checked. ";
   if (need.length) st += need.map(function (x) {
     const to = x.a === x.b ? pmd(x.a * x.f) : pmd(x.a * x.f) + " and " + pmd(x.b * x.f), now = x.a === x.b ? pm(x.a) : pm(x.a) + " and " + pm(x.b);
-    return x.f >= 0.35 ? "The " + fm(x.v.g) + " in the " + esc(x.v.name) + " would count as growth only if it held up with " + esc(x.v.top) + " and " + esc(x.v.base) + " picked to " + to + " on both sides (" + now + " now)."
-                       : "The " + fm(x.v.g) + " in the " + esc(x.v.name) + " would need " + to + " (" + now + " now), which seismic picks alone will not give: treat it as no resolvable growth unless well ties on both sides say otherwise.";
+    return x.f >= 0.35 && Math.min(x.a || x.b, x.b || x.a) * x.f >= 3 ? "The " + fm(x.v.g) + " in the " + esc(x.v.name) + " would count as growth only if it held up with " + esc(x.v.top) + " and " + esc(x.v.base) + " picked to " + to + " on both sides (" + now + " now)."
+                       : "The " + fm(x.v.g) + " in the " + esc(x.v.name) + " would need " + to + " (" + now + " now), " + (x.f <= 0.5 ? Math.round(1 / x.f) + " times tighter, " : "") + "which seismic picks alone will not give: treat it as no resolvable growth unless well ties on both sides say otherwise.";
   }).join(" ") + " A better pick can settle a call either way. Until then, leave " + (need.length === 1 ? "it" : "them") + " out of the timing.";
   if (flat.length) st += (need.length ? " " : "") + "As picked, " + list(flat.map(function (v) { return "the " + esc(v.name); })) + (flat.length === 1 ? " is" : " are") + " not thicker on the hanging wall, so tighter picks alone will not make " + (flat.length === 1 ? "it" : "them") + " growth.";
   if (!R.unsure.length && !R.thin.length) st += "Every difference is clear at " + R.sure + " %. Say so in the report, with the pick uncertainty you assumed.";
   st += "</li><li><b>Repeat the check on the neighbouring sections.</b> The throw at " + esc(deep.name) + " is " + fm(deep.throw) + " here and should change smoothly along the fault; a sudden change that is not at a branch line or a relay is a pick or a correlation to check again. The same intervals should show growth on the neighbouring sections." + (T ? " The top of the reservoir lies against beds above the seal wherever the throw at the top of the reservoir (" + esc(h[T.r].name) + ") exceeds the thickness of the seal on the hanging wall, " + fm(T.sealTh) + " here." : "") + "</li>";
   if (!T) st += "<li><b>Mark the reservoir and its seal.</b> The third step needs them.</li>";
-  else if (T.win > 0) st += "<li><b>Name the beds above the seal.</b> " + (T.whole ? "The whole reservoir" : "The top " + fm(T.win) + " of the reservoir") + " lies against " + (T.above.length === 1 ? esc(T.above[0].label) : list(T.above.map(function (f) { return fm(f.len) + " of " + esc(f.label); }))) + ". Say whether those beds seal. If they do not, and the fault rock does not seal either, juxtaposition holds no column against the fault on this section" + (T.sand ? "; if they do, the next possible leak is where reservoir meets reservoir, " + fm(T.sandFrom - T.top) + " below the top of the reservoir." : ".") + (T.call === "yes" ? "" : " The window itself is in doubt, " + fp(T.pWin) + ": check the two picks it rests on first.") + "</li>";
+  else if (T.win > 0) st += "<li><b>Name the beds above the seal.</b> " + (T.whole ? "The whole reservoir" : "The top " + fm(T.win) + " of the reservoir") + " lies against " + (T.above.length === 1 ? esc(T.above[0].label) : list(T.above.map(function (f) { return fm(f.len) + " of " + esc(f.label); }))) + ". Say whether those beds seal. If they do not and the fault rock does not seal either, juxtaposition holds no column against the fault on this section" + (T.sand ? "; if they do, the next possible leak is where reservoir meets reservoir, " + fm(T.sandFrom - T.top) + " below the top of the reservoir." : ".") + (T.call === "yes" ? "" : " The window itself is in doubt, " + fp(T.pWin) + ": check the two picks it rests on first.") + "</li>";
   else st += "<li><b>State the margin.</b> The top of the reservoir lies against the seal with " + fm(-T.win) + " to spare. The margin rests on two picks: if together they are off by more than " + fm(-T.win) + ", the top of the reservoir lies against beds above the seal. The chance of that is " + fp(T.pWin) + "." + (T.sand ? " Reservoir meets reservoir from " + fm(T.sandFrom - T.top) + " below the top of the reservoir: say so in the report." : "") + "</li>";
   $("sign-list").innerHTML = st;
   if (PROBE) probe();
@@ -755,6 +789,9 @@ function runChecks() {
   add("Upper mudstone, 7 m on four picks of ±9: the ± at which it becomes 90 % sure, 7 ÷ 1.5076, m", 4.6431, needScale(7, [9, 9, 9, 9], 90) * 9, 0.02, REF);
   add("A difference that is already clear needs no better pick: the factor is 1", 1, needScale(48, [9, 9, 12, 12], 90), 1e-9, HAND);
   add("A thinning cannot be made into growth by better picks", 0, needScale(-5, [9, 9, 9, 9], 90) === null ? 0 : 1, 0, HAND);
+  const TXT = reportText(E, R), SAY = "One fault, one section. The fault clearly moved while these intervals were laid down: upper sandstone, siltstone and sandstone. The picks cannot show whether it moved during these: upper mudstone and shale. This does not mean that it was quiet. The top 25 m of the footwall reservoir lies against beds above the seal, chance 97 %. Called real at 90 % or more, pick uncertainty ±9 to ±22 m. Whether the fault rock seals is not covered.";
+  add("The result as text, word for word as written out by hand: 1 if the same", 1, TXT === SAY ? 1 : 0, 0, HAND);
+  add("The result as text: how many of the twelve depths it gives away", 0, E.hz.reduce(function (a, x) { return a + [x.zf, x.zh].filter(function (z) { return TXT.replace(/,/g, "").indexOf(String(z)) >= 0; }).length; }, 0), 0, HAND);
   const okN = rows.filter(function (r) { return r.ok; }).length, all = okN === rows.length;
   const fmt = function (x) { return Math.abs(x) >= 100 ? x.toFixed(1) : Math.abs(x) >= 10 ? x.toFixed(2) : x.toFixed(3); };
   let t = '<thead><tr><th>Check</th><th>Expected</th><th>Page</th><th class="tol">Allowed ±</th><th class="src">Answer from</th><th></th></tr></thead><tbody>';
@@ -785,6 +822,13 @@ $("add").addEventListener("click", function () {
   tidy(); render();
 });
 $("reset").addEventListener("click", function () { fill(EXAMPLE); render(); });
+$("txt").addEventListener("click", function () {
+  const got = read(), out = $("txt-out"), note = $("txt-note");
+  if (got.errs.length) { note.textContent = "First correct the inputs. " + got.errs[0]; return; }
+  const t = reportText(got.m, solve(got.m)) + "\nhow-sure, tool 05, " + document.querySelector(".kicker").textContent.split("·").pop().trim() + ": https://balaguroff.com/05";
+  out.textContent = t; out.hidden = false;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { note.textContent = "Copied. Read it before you send it: it holds the names you typed."; }, function () { note.textContent = "Select the text below and copy it."; });
+});
 let lastW = vw();
 window.addEventListener("resize", function () { if (vw() !== lastW) { lastW = vw(); render(); } });
 render(); runChecks();
@@ -796,15 +840,23 @@ render(); runChecks();
   function els() { return Array.prototype.slice.call(f.querySelectorAll("input,select,textarea")).filter(function (e) { return e.type !== "file" && e.type !== "button"; }); }
   function fire(e) { e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }
   var note = document.createElement("span"); note.className = "hint"; note.style.marginLeft = "8px";
+  function load() {
   var h = /^#in=(.*)$/.exec(location.hash);
   if (h) { try { var v = JSON.parse(decodeURIComponent(h[1])), E = els();
+    var n = (v.length - 1) / 6, row = function () { return f.querySelectorAll(".hrow"); };          // six fields a horizon and the level of sureness
+    if (n >= 3 && n <= 8 && n % 1 === 0) { while (row().length < n) $("add").click(); while (row().length > n) row()[n].querySelector(".del").click(); E = els(); }
     if (v.length === E.length) { E.forEach(function (e, i) { if (e.type === "radio" || e.type === "checkbox") e.checked = v[i] === "1"; else e.value = v[i]; }); E.forEach(fire); note.textContent = "Inputs taken from the link."; }
-    else note.textContent = "The link holds a different number of rows: the page shows the example."; } catch (x) { note.textContent = "The link could not be read: the page shows the example."; } }
+    else note.textContent = "The link could not be read: its numbers are not on the page."; } catch (x) { note.textContent = "The link could not be read: its numbers are not on the page."; } }
+  }
+  load(); window.addEventListener("hashchange", load);
   var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy a link to these inputs";
+  f.addEventListener("input", function () { note.textContent = ""; });
+  f.addEventListener("click", function (e) { if (e.target !== b && e.target.tagName === "BUTTON" && e.target.id !== "txt") note.textContent = ""; });
   b.addEventListener("click", function () {
     var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
     try { history.replaceState(null, "", u); } catch (x) {}
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+    var live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/05-fault-timing/fault-timing.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+    (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(function () { note.textContent = "Link copied." + (live ? " It opens this page online." : "") + " It holds your numbers: do not share it if they are confidential."; }, function () { note.textContent = "The link is in the address bar." + (live ? " It works on this computer only." : "") + " It holds your numbers: do not share it if they are confidential."; });
   });
   var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
 })();

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Independent reference for tool 11 (Gravity, magnetics or both?).
+"""Independent reference for tool 11 (Gravity data, magnetic data or both?).
 
 The page uses closed forms for a 2D horizontal slab (the sill): the gravity of a rectangle and the
 angles its top and base subtend for the magnetic field. This file does NOT use them. It adds up
@@ -212,6 +212,7 @@ def reference():
     out["res_m_z"], out["res_m_edge"], out["res_m_t"] = r["z"], r["edge"], r["t"]
     out["res_mw_t"] = analyse(m, "ground", "uav", False, True, False, True)["t"]
     out["res_all_t"] = analyse(m, "ground", "uav", True, True, True, True)["t"]
+    out["res_gms_t"] = analyse(m, "ground", "uav", True, True, True, False)["t"]
     out["res_uavg_mass"] = analyse(m, "uav", "uav", True, False, False, False)["mass"]
     # hand answers
     out["hand_bouguer_per_m_gcc"] = 2 * math.pi * G * 1000 * MGAL               # 0.041935 mGal per m per g/cm3
@@ -236,7 +237,7 @@ PAGE = {
     "alt_g_deeper_resid": (0.0420609, 5e-3), "alt_m_deeper_resid": (1.42695, 5e-3),
     "res_g_mass": (2.33654, 1e-2), "res_gsw_t": (10.0533, 1e-2), "res_m_z": (30.9068, 1e-2),
     "res_m_edge": (13.5729, 1e-2), "res_mw_t": (18.5903, 1e-2), "res_all_t": (8.76480, 1e-2),
-    "res_uavg_mass": (53.6902, 1e-2),
+    "res_gms_t": (26.0701, 1e-2), "res_uavg_mass": (53.6902, 1e-2),
 }
 
 

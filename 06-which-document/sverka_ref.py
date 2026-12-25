@@ -2,8 +2,8 @@
 """Independent check of tool 06 "Which document is right?".
 
 Reads example.json (the documents the page shows) and answer_key.json (what was planted, from make_example.py),
-finds the discrepancies with its own code (written apart from the page's JavaScript, sharing none of it),
-and compares: every planted discrepancy found, of the right type, in the right document, and nothing else.
+finds the discrepancies with its own code (written apart from the page's JavaScript, sharing none of it)
+and compares: every planted discrepancy found, of the right type, in the right document; nothing else.
 Also runs the clean copy (no planted errors: must give nothing) and writes ref_values.json for the page's checks.
 TVD here is integrated numerically along the arc (numpy, 1 cm steps), not by the minimum-curvature formula.
 Usage: python -I sverka_ref.py
@@ -198,21 +198,6 @@ def check_well(docs, S):
             hit(k, "typo", "x"); continue
         hit(k, "other", "x"); hit(k, "other", "y")
 
-    # ---- KB and GL: reference now, the odd ones judged at the end (feet? own KB? second bore?)
-    elev_ref, elev_odd = {}, []
-    for f in ("kb", "gl"):
-        ent = [(k, d[f]) for k, d in enumerate(docs) if d.get(f) is not None]
-        same = lambda p, q: abs(p - q) <= S.tol_elev
-        r, odd, el_pair = majority(ent, same, lambda k: rk[k])
-        keep(f, ent, r, odd, el_pair)
-        elev_ref[f] = r[1] if r else (ent[0][1] if ent else None)
-        for k, v in ent:
-            if r and (k, v) not in odd and 0 < abs(v - r[1]) <= S.tol_elev:
-                small += 1
-        elev_odd += [(k, f, v, r[1]) for k, v in odd]
-    h = (elev_ref["kb"] - elev_ref["gl"]) if elev_ref["kb"] is not None and elev_ref["gl"] is not None else 0.0
-    kb = elev_ref["kb"]
-
     # ---- depth values of each document (TD, tops, core; stations are lined up by depth further down)
     def flat(d):
         out = {} if d["td"] is None else {"td": d["td"]}
@@ -223,6 +208,32 @@ def check_well(docs, S):
             out[f"core{i}t"], out[f"core{i}b"] = a, b
         return out
     raw = [flat(d) for d in docs]
+
+    def feet_of(j, i):
+        """True where the depths of document j, times 0.3048, are those of document i."""
+        keys = [q for q in raw[j] if q in raw[i] and raw[i][q] >= 0 and raw[j][q] >= 0]
+        return len(keys) >= 3 and sum(abs(raw[j][q] * FT - raw[i][q]) <= S.tol_depth for q in keys) / len(keys) >= 0.8
+    in_ft = {j for j in range(n) if any(feet_of(j, i) for i in range(n) if i != j)}
+
+    # ---- KB and GL: reference now, the odd ones judged at the end (feet? own KB? second bore?)
+    elev_ref, elev_odd = {}, []
+    for f in ("kb", "gl"):
+        ent = [(k, d[f]) for k, d in enumerate(docs) if d.get(f) is not None]
+        same = lambda p, q: abs(p - q) <= S.tol_elev
+        r, odd, el_pair = majority(ent, same, lambda k: rk[k])
+        metric = [x for x in ent if r and r[0] in in_ft and x[0] not in in_ft and abs(r[1] * FT - x[1]) <= S.tol_elev]
+        if metric:                    # the reference is in feet and the same elevation is given in metres
+            r, el_pair = metric[0], False
+            odd = [x for x in ent if not same(x[1], r[1])]
+        keep(f, ent, r, odd, el_pair)
+        elev_ref[f] = r[1] if r else (ent[0][1] if ent else None)
+        for k, v in ent:
+            if r and (k, v) not in odd and 0 < abs(v - r[1]) <= S.tol_elev:
+                small += 1
+        elev_odd += [(k, f, v, r[1]) for k, v in odd]
+    h = (elev_ref["kb"] - elev_ref["gl"]) if elev_ref["kb"] is not None and elev_ref["gl"] is not None else 0.0
+    kb = elev_ref["kb"]
+
     shift = [None] * n                # "GL", "GLs" (stated), "ft", "shift" (one other amount) or "KBk" (the document's own KB)
     by = [0.0] * n                    # the amount of a shift: document value minus the other document's
     for k, d in enumerate(docs):
@@ -246,8 +257,7 @@ def check_well(docs, S):
                 ft_ok = True
             if h > S.tol_depth and sum(abs(raw[j][q] + h - base[i][q]) <= S.tol_depth for q in keys) / m >= 0.8:
                 gl_ok = True
-        if not agrees:
-            shift[j] = "ft" if ft_ok else ("GL" if gl_ok else None)
+        shift[j] = "ft" if ft_ok else ("GL" if gl_ok and not agrees else None)
     # second pass, with feet and ground level converted: one other amount for every depth of a document
     conv0 = [{q: (v * FT if shift[k] == "ft" else v + h if shift[k] in ("GL", "GLs") else v) for q, v in raw[k].items()} for k in range(n)]
     for j in range(n):
@@ -334,7 +344,7 @@ def check_well(docs, S):
                 mag_ok = True
         mag[j] = (not agrees) and mag_ok
     # second pass, with magnetic surveys corrected: one other angle at every station.
-    # Lower-priority documents first, and a survey already turned is compared turned (two surveys: only the lower is flagged)
+    # Lower-priority documents first; a survey already turned is compared turned (two surveys: only the lower is flagged)
     wrap = lambda t: (t + 180.0) % 360.0 - 180.0
     for j in sorted(range(n), key=lambda q: (-rk[q], q)):
         if not sv[j] or mag[j]:
@@ -465,6 +475,8 @@ def check_well(docs, S):
         if r is None or len(entries) + len(elev) < 2:
             return
         odd_k = {k for k, _ in odd}
+        if not pair and shift[r[0]]:         # a document that holds the value as written is the better reference
+            r = next((x for x in entries if x[0] not in odd_k and not shift[x[0]]), r)
         if not pair:
             for k, v in entries:
                 if k == r[0] or k in odd_k:
@@ -510,7 +522,7 @@ def check_well(docs, S):
                 else:
                     hit(k, "other", key)
             elif kind == "core":
-                lim = td_ref if td_ref is not None else to_m(k, docs[k]["td"])
+                lim = td_ref if td_ref is not None else to_m(k, docs[k]["td"]) if docs[k]["td"] is not None else math.inf
                 if v[1] > lim + S.tol_depth or v[0] > lim + S.tol_depth:
                     hit(k, "core", key)
                 else:
@@ -837,7 +849,7 @@ def main():
         d["core"] = [[a + by, b + by] for a, b in d["core"]]
     check("small well: every depth 3 m deeper is a constant shift", tiny(lambda ds: deeper(ds[1], 3.0)) == [(1, "shift")])
     check("small well: TD 3 m deeper is no rule, not a typing error", tiny(lambda ds: ds[2].update(td=1003.0)) == [(2, "other")])
-    check("small well: a document without a TD is read, and nothing is found",
+    check("small well: a document without a TD is read and nothing is found",
           tiny(lambda ds: ds[2].update(td=None)) == [] and tiny(lambda ds: ds[1].update(td=None), n=2) == [])
     check("small well: TD 1985 against 985 written with a digit missing is a typing error",
           tiny(lambda ds: [d.update(td=1985.0) for d in ds[:2]] and ds[2].update(td=985.0)) == [(2, "typo")])
@@ -872,12 +884,24 @@ def main():
 
     def in_feet(d):
         for f in ("kb", "gl", "td"):
-            d[f] = round(d[f] / FT, 1)
+            d[f] = None if d[f] is None else round(d[f] / FT, 1)
         d["survey"] = [[round(m / FT, 1), i, a] for m, i, a in d["survey"]]
         d["tops"] = [round(v / FT, 1) for v in d["tops"]]
         d["core"] = [[round(a / FT, 1), round(b / FT, 1)] for a, b in d["core"]]
     check("small well: KB and GL in feet with the depths are one discrepancy, feet",
           tiny(lambda ds: in_feet(ds[1])) == [(1, "feet")])
+    two_ft = tiny(lambda ds: [in_feet(ds[0]), in_feet(ds[1])])
+    check("small well: two documents in feet do not outvote one in metres, both are flagged", two_ft == [(0, "feet"), (1, "feet")], str(two_ft))
+    check("two documents, the drilling report in feet: it is the one flagged, KB and GL too",
+          tiny(lambda ds: in_feet(ds[1]), n=2, kinds=["Well file", "Drilling report"]) == [(1, "feet")])
+
+    def no_td(ds):
+        in_feet(ds[1])
+        ds[1]["core"] = [[2657.5, 2719.8]]
+        for d in ds:
+            d["td"] = None
+    check("small well: no TD in any document, one in feet with another core: no rule fits, not a core below TD",
+          tiny(no_td, n=2) == [(1, "feet"), (1, "other")], str(tiny(no_td, n=2)))
     el = lambda ds, k: ds[k].update(tops=[round(100.0 - tvd_numeric(ds[0]["survey"], v), 1) for v in ds[0]["tops"]])
     check("small well: two documents with tops as elevations, one in measured depth: both elevations flagged",
           tiny(lambda ds: [el(ds, 1), el(ds, 2)]) == [(1, "elev"), (2, "elev")])

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Independent reference for tool 12 (Is the high real?).
+"""Independent reference for tool 12 (Is the structure on the seismic map real?).
 
 The page uses closed forms for vertical rays through a fast sill:
     pull-up in two-way time      dT = 2 t (1/Vh - 1/Vs)
     pull-up in depth             dZ = t (1 - Vh/Vs)       (time converted with the host velocity)
     thickness from time          t(V) = V tau / 2
 This file does NOT use them. It builds a velocity log on a fine depth grid, adds up two-way time
-cell by cell, and converts time back to depth by bisection on that running sum. To test the page's
+cell by cell and converts time back to depth by bisection on that running sum. To test the page's
 claim that the overburden cancels, the log here carries a slow overburden layer that the page does
 not have.
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- how-sure 03 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/03 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 03 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/03 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,10 +7,10 @@
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Five wells: which five?</title>
-<meta name="description" content="Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date, and what the first cores change.">
+<meta name="description" content="Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date and what the first cores change.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Five wells: which five?">
-<meta property="og:description" content="Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date, and what the first cores change.">
+<meta property="og:description" content="Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date and what the first cores change.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/cover.png">
 <meta property="og:image:width" content="2400">
@@ -49,6 +49,8 @@
   h1 { font-size: 32px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.015em; }
   .lead { font-size: 17px; max-width: 780px; margin: 0 0 24px; }
   .why { font-size: 14.5px; color: var(--ink-2); max-width: 780px; margin: -12px 0 24px; }
+  .ans { font-size: 16px; max-width: 780px; margin: -10px 0 26px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); }
+  .try, .next { font-size: 14.5px; max-width: 780px; margin: 0 0 12px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; }
   h3 { font-size: 15px; margin: 0 0 6px; }
   .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
@@ -155,6 +157,7 @@
   td.p { min-width: 46px; }
   tr.bnd td:first-child { padding-left: 22px; color: var(--ink-2); }
   .tablenote { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  #site-note { color: var(--warn); margin: 0 0 8px; } #site-note:empty { display: none; }
   #facts .item { margin: 0 0 8px; }
   #facts .item b { white-space: nowrap; }
   details { margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; background: var(--surface); }
@@ -204,6 +207,7 @@
     .s-grid .c-z { grid-column: 1; grid-row: 2; } .s-grid .c-q { grid-column: 2; grid-row: 2; } .s-grid .c-dip { grid-column: 3; grid-row: 2; } .s-grid .del { grid-column: 4; grid-row: 2; }
     .s-grid .c-hr { grid-column: 1; grid-row: 3; } .s-grid .c-fact { grid-column: 2 / 5; grid-row: 3; } .s-grid .c-met { grid-column: 1 / 3; grid-row: 4; }
     .lead { font-size: 17px; }
+    .find, #site-note { scroll-margin-top: 62px; }
   }
   @media (max-width: 600px) { #checks .tol, #checks .src { display: none; } .hide-s { display: none; } }
   @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: 13.5px; } .stat .n { font-size: 19px; } }
@@ -225,11 +229,12 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 03 · shallow stratigraphic drilling · v1.8</p>
+  <p class="kicker">how-sure · tool 03 · shallow stratigraphic drilling · v1.9</p>
   <h1>Five wells: which five?</h1>
-  <p class="hint">A plan for shallow cored holes drilled from a vessel. The number of wells is an input; five is the example.</p>
-  <p class="lead">Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date, and what the first cores change.</p>
-  <p class="why">Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells. My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (<a href="https://doi.org/10.2113/RGG20224459">Malyshev et al., 2023</a>, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; those figures are published. The page walks through that reasoning on a built-in example; the last line under each finding says what the published paper reports.</p>
+  <p class="hint">For geologists who plan shallow cored holes from a vessel. The number of wells is an input; five is the example.</p>
+  <p class="lead">Planning a shallow stratigraphic drilling campaign when only a few wells are allowed: which sites to drill, what their cores can date and what the first cores change.</p>
+  <p class="ans" id="ans"></p>
+  <p class="why">Where older units come up beneath the seabed, short cored holes give the first hard data on source rock, reservoir and seal in a basin with no wells. My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (<a href="https://doi.org/10.2113/RGG20224459">Malyshev et al., 2023</a>, which I co-authored): 10 wells, 300 m of core, 13 stratigraphic units; those figures are published.</p>
 
   <section class="finds" aria-label="Three findings on the built-in example">
     <article class="find" id="find-a">
@@ -242,7 +247,7 @@
         </svg>
         <figcaption id="curve-cap"></figcaption>
       </figure>
-      <p class="rule">In most drilling, fewer wells is the aim. Here it is the other way round: the product is core, and the scarce resource is the weather window and the vessel's time, so each extra hole in the same season is another try at the targets. A curve like this is the case for a number of wells.</p>
+      <p class="rule">In most drilling, fewer wells is the aim. Here it is the other way round: the product is core and the scarce resource is the weather window and the vessel's time, so each extra hole in the same season is another try at the targets. A curve like this is the case for a number of wells. The best set need not be the best sites taken one by one: each site counts for what it adds to the others.</p>
       <p class="pub"><b>In the published campaign.</b> Sites were chosen as principal and reserve ones, aiming at the widest stratigraphic range with wells shallower than 100 m. One of the ten wells was a reserve site, drilled during a storm mooring; it penetrated the same Upper Devonian unit as one of the principal wells.</p>
     </article>
     <article class="find" id="find-b">
@@ -256,11 +261,12 @@
         <figcaption>Not to scale. Each hole is drilled through the cover without coring, then cored. Hole 1 sits in the middle of a unit. Hole 2 crosses a boundary and can date it, if the pick puts the boundary inside the core; the bar is the pick error.</figcaption>
       </figure>
       <p class="rule">A core in the middle of a unit is safe on a rough pick. A core across a boundary is worth more, but needs a sharp pick and rock that gives ages on both sides. The same choice comes up when core points are set in an exploration or appraisal well from a seismic depth with an error.</p>
-      <p class="pub"><b>In the published campaign.</b> Ages came from conodonts, fish remains, spores and other fossils; in well SSD 23 no macrofauna was encountered and the age came from palynology. The fossil ages moved two boundaries on the seismic: the Ordovician–Silurian boundary to an unconformity earlier taken to separate Silurian and Devonian, and the Silurian–Devonian boundary to near a horizon earlier read as lying inside the Lower Devonian.</p>
+      <p class="pub"><b>In the published campaign.</b> Ages came from conodonts, fish remains, spores and other fossils; in well SSD 23 no macrofauna was encountered and the age came from palynology. The fossil ages moved two boundaries on the seismic: the Ordovician–Silurian boundary to an unconformity earlier taken to separate Silurian and Devonian; the Silurian–Devonian boundary to near a horizon earlier read as lying inside the Lower Devonian.</p>
     </article>
     <article class="find wide" id="find-c">
       <h2><span class="fl">C</span>The first cores change the plan</h2>
       <p class="ft" id="fc-text"></p>
+      <p class="try"><b>Try this:</b> the first two cores fit the plan, but at J the horizon comes in 13 m deeper than picked. Does the plan stay as it was? Guess, then press the first button. The answer changes to "drill L, I and G next, not L, I and B": J has brought back its core, so B, planned as its back-up, would now add 0.2 and G adds 0.4.</p>
       <div class="btns"><button type="button" id="demo-facts">Example with two cores: a horizon comes in deeper</button><button type="button" id="demo-facts2">Example with two cores: one does not tie</button><button type="button" class="clear-facts">Clear the drilling results</button></div>
       <div class="cgrid">
         <figure>
@@ -278,7 +284,7 @@
 
   <h2 class="sec">Try your own section</h2>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">The form holds the built-in example. Change any number and the findings above and the plan below update as you type.</p>
+    <p class="exnote">The form holds the built-in example. Change any number and the findings above and the plan below update as you type. For your own section have ready the thickness of each unit and, for each site, the depth of one mapped horizon, the cover and the dip. You take away the set, the drilling order and a stand-in for each site. Your numbers stay in the browser and are not stored: copy the link under the sites or print the page before you close it.</p>
     <div class="inrow">
       <section class="card" aria-labelledby="lg-sec">
         <span class="legend" id="lg-sec">The section, youngest unit first</span>
@@ -286,7 +292,7 @@
         <div class="rows" id="units"></div>
         <div class="btns"><button type="button" id="add-unit">Add a unit</button></div>
         <p class="total" id="total"></p>
-        <p class="hint">Each unit lies between two mapped seismic horizons; H1 is the base of unit 1, H2 the base of unit 2, and so on. Thicknesses are true stratigraphic thickness, normal to bedding. Priority says what a core of the unit is worth. Gives an age: the chance that core from the unit comes back and yields a usable age from fossils, spores or pollen; high in marine mudstone and shale, low in red beds and clean sand. A core with dated rock on both sides of a horizon brackets its age, and the horizon carries it as far as it can be followed.</p>
+        <p class="hint">Each unit lies between two mapped seismic horizons; H1 is the base of unit 1, H2 the base of unit 2 and so on. Thicknesses are true stratigraphic thickness, normal to bedding. Priority says what a core of the unit is worth. Gives an age: the chance that core from the unit comes back and yields a usable age from fossils, spores or pollen; high in marine mudstone and shale, low in red beds and clean sand. A core with dated rock on both sides of a horizon brackets its age and the horizon carries it as far as it can be followed.</p>
       </section>
       <section class="card" aria-labelledby="lg-w">
         <span class="legend" id="lg-w">Wells and errors</span>
@@ -308,6 +314,7 @@
           <div class="hint">One factor for all units at a site. It stretches or squeezes the section away from the anchor horizon: the farther the horizon from the core, the more it matters.</div></div>
         <div class="field"><label for="share">What the picks of one horizon share</label><select id="share"><option value="0">nothing</option><option value="50" selected>the side</option><option value="75">a quarter</option><option value="90">a tenth</option></select>
           <div class="hint">Sites anchored on one horizon and picked on the same kind of seismic err together: the velocity of the layers above, a pick carried on the wrong leg of a doublet, a mis-tie between lines. They agree on which part of the ± range the true depth lies in: its side (deeper or shallower than picked), its quarter or its tenth. Inside that part each site errs on its own.</div></div>
+        <p class="hint">Working in feet? Enter every length in feet, with the errors and the core lengths: the plan, its score and its chances stay the same, only the labels say m.</p>
         <p class="hint">Take each ± as the largest plausible error, spread evenly over its range. The pick error grows with the anchor's depth through the velocity; a site off the seismic line adds the offset times the tangent of the dip.</p>
       </section>
     </div>
@@ -315,8 +322,10 @@
       <span class="legend" id="lg-s">Candidate sites</span>
       <div class="rhead s-grid"><span>Site</span><span>Anchor horizon</span><span class="r">Horizon depth, m</span><span class="r">Cover, m</span><span class="r">Dip, °</span><span class="c">High-res line</span><span>After drilling: unit identified in the core</span><span class="r">Horizon met at, m</span><span></span></div>
       <div class="rows" id="sites"></div>
-      <div class="btns"><button type="button" id="add-site">Add a site</button><button type="button" class="clear-facts">Clear the drilling results</button><button type="button" id="reset">Back to the example</button></div>
-      <p class="hint">Anchor: the mapped horizon nearest the planned core, and its depth below the seabed at the site, from seismic. Cover: younger sediment over the section, drilled without coring. Pick the horizon even if it lies below the hole; the page carries the section from it. After drilling, choose the unit identified in the core and, if the core crossed the anchor horizon, enter the depth below the seabed at which it was met; leave both empty for a site not drilled.</p>
+      <p class="hint" id="site-note" role="status"></p>
+      <div class="btns"><button type="button" id="add-site">Add a site</button><button type="button" class="clear-facts">Clear the drilling results</button><button type="button" id="reset">Back to the example</button><button type="button" id="copy-link">Copy a link to these inputs</button></div>
+      <p class="hint" id="link-note" role="status"></p>
+      <p class="hint">Anchor: the mapped horizon nearest the planned core, with its depth below the seabed at the site, from seismic. Cover: younger sediment over the section, drilled without coring. Pick the horizon even if it lies below the hole; the page carries the section from it. After drilling, choose the unit identified in the core and, if the core crossed the anchor horizon, enter the depth below the seabed at which it was met; leave both empty for a site not drilled. To score a set of your own, remove the other sites with × and keep as many sites as wells.</p>
     </section>
   </form>
 
@@ -361,10 +370,13 @@
     </details>
   </main>
 
+  <p class="next"><b>Next:</b> this page plans shallow cored wells, not exploration wells. The pick error is your own estimate: <a href="https://maxim-balaguroff.github.io/how-sure/01-prediction-vs-result/prediction-vs-result.html">tool 01</a> shows how far past predictions missed. For the volume and chance of an exploration target use <a href="https://maxim-balaguroff.github.io/how-sure/04-volume-range/volume-range.html">tool 04</a>.</p>
+
   <section class="plain lim">
     <h2>Limits</h2>
     <ul>
-      <li>At each site the page takes one dip, no faults between the core and its anchor horizon, and a flat base to the cover.</li>
+      <li>The method needs beds that dip or are cut by erosion. Where they lie almost flat, every short hole meets the same one or two units and a better choice of sites does not help.</li>
+      <li>At each site the page takes one dip, a flat base to the cover and no faults between the core and its anchor horizon.</li>
       <li>Errors are spread evenly over their ± ranges, so "always" and "never" mean within the ranges entered. Picking the wrong reflector lies outside any range: the page sees it only after drilling, as a core that does not tie.</li>
       <li>After drilling the page knows only the unit identified and the depth of one horizon at each site. It cannot re-pick a horizon: that takes the seismic and the whole core description.</li>
     </ul>
@@ -372,11 +384,11 @@
       <summary>More limits</summary>
       <ul>
         <li>Faults repeat or cut out section; anchor on a horizon on the same side of any fault.</li>
-        <li>What the picks of one horizon share is a rough model. Only the part of the range carries over from a core to the other sites, not the size of the miss: a 1 m miss and a 25 m miss narrow them alike. Sites on a high-res line and sites on 2D only do not inform each other, and an error common to all horizons, one velocity model for the whole area, is not in it.</li>
+        <li>What the picks of one horizon share is a rough model. Only the part of the range carries over from a core to the other sites, not the size of the miss: a 1 m miss and a 25 m miss narrow them alike. Sites on a high-res line and sites on 2D only do not inform each other. An error common to all horizons, one velocity model for the whole area, is not in it.</li>
         <li>A core that does not tie may put the neighbouring horizons in doubt too; the page holds only the sites on that one.</li>
-        <li>A hole either delivers or not. In practice holes also stop early on boulders or refusal, deeper targets and thick glacial cover carry more of that risk, and core is lost most at contacts, where dating needs rock; lower the age chances where that matters.</li>
+        <li>A hole either delivers or not. In practice holes also stop early on boulders or refusal; deeper targets and thick glacial cover carry more of that risk. Core is lost most at contacts, where dating needs rock; lower the age chances where that matters.</li>
         <li>Every site gets a high-resolution site survey for shallow hazards before drilling: use 2D picks to rank sites for the survey, then re-run with the new picks. The example cores under finding C keep the 2D picks so that the numbers are large enough to see; on site-survey picks the same logic runs on a few metres.</li>
-        <li>Unit thicknesses come from the regional map. Rock 30–100 m below the seabed can be weathered, glacially deformed or a rafted block, and its porosity, seal quality and maturity differ from the same unit at depth.</li>
+        <li>Unit thicknesses come from the regional map. Rock 30–100 m below the seabed can be weathered, glacially deformed or a rafted block. Its porosity, seal quality and maturity differ from the same unit at depth.</li>
         <li>The ages that tie a core to the section come from the laboratory, often months after the campaign; on the vessel the unit is first told from the rock itself. The page checks the unit against the pick, not the dating.</li>
         <li>The dip, cover and thickness errors are stepped on a grid that stops a few percent short of the ends of their ranges, so "nothing within the errors" can miss the outermost corner.</li>
         <li>Each site must clear a shallow gas and seabed hazard check and keep off mapped closures; steep dips can also push a hole off vertical. Nothing here on cost, vessels, weather or permits.</li>
@@ -388,38 +400,38 @@
     <summary>How it works</summary>
     <ul>
       <li>At each site the beds dip at one angle under a flat cover. A point z metres below the seabed lies (z<sub>H</sub> − z)·cos θ above the anchor horizon in the section, z<sub>H</sub> being the horizon's depth at the site and θ the dip. So the core, from the base of the cover q to the bottom of the hole D, spans (D − q)·cos θ of section, placed by the pick.</li>
-      <li>For each site the page takes every combination of the errors: the pick error is integrated exactly, and the dip, the cover and the thickness are stepped on a grid of 21 × 21 × 11. It counts how often the core holds the set length of each unit and the set rock on both sides of each horizon, then multiplies by the share of holes that deliver.</li>
+      <li>For each site the page takes every combination of the errors: the pick error is integrated exactly; the dip, the cover and the thickness are stepped on a grid of 21 × 21 × 11. It counts how often the core holds the set length of each unit and the set rock on both sides of each horizon, then multiplies by the share of holes that deliver.</li>
       <li>A horizon is dated only if the rock on both sides gives an age: the chance of crossing it is multiplied by the two units' chances of giving one. Below the deepest unit, the older rock is taken to give ages like that unit.</li>
       <li>Sites anchored on one horizon and picked on the same kind of seismic share part of the pick error. The ± range is cut into equal parts, two when they share the side: which part the true depth lies in is the same for all of them, where it lies inside the part is each site's own. Each site's error stays spread evenly, but two such wells hit and miss together more often than two wells on different horizons.</li>
-      <li>The score of a set of wells adds, for each unit, its priority (high 3, medium 2, low 1) times the chance that at least one well cores it, and for each horizon its value (key 2, useful 1) times the chance that at least one well dates it. Wells on different horizons count as independent; holes fail and rocks give ages independently everywhere.</li>
+      <li>The score of a set of wells adds, for each unit, its priority (high 3, medium 2, low 1) times the chance that at least one well cores it and, for each horizon, its value (key 2, useful 1) times the chance that at least one well dates it. Wells on different horizons count as independent; holes fail and rocks give ages independently everywhere.</li>
     </ul>
   </details>
   <details class="more plain">
     <summary>Rules it uses</summary>
     <ul>
-      <li><b>Best set:</b> every set of the chosen size is scored and the best kept; on equal scores, the set that cores more metres, then the first found. With up to 12 sites that is at most 4,095 sets.</li>
+      <li><b>Best set:</b> every set of the chosen size is scored and the best kept; on equal scores, the set that cores more metres, then the first found. With up to 12 sites that is at most 4,095 sets. When the page varies an input to test the choice, a tie goes to the set nearest to the plan, so it does not read as a change.</li>
       <li><b>Order:</b> each next well is the one that adds most to the wells already drilled. The note under the plan then says whether stopping after any well leaves the best set for that number, or how close it comes.</li>
       <li><b>Stand-ins and reserves:</b> for each planned site, the stand-in is the site that best keeps the score if that one cannot be drilled; reserves are ranked by what each would add to the full plan.</li>
       <li><b>Verdict:</b> sure when every high-priority unit and key boundary is at least 90&nbsp;% likely; thin when one of them is under 90&nbsp;%; short when a high-priority unit is under 60&nbsp;%, a medium one under 30&nbsp;%, or a key boundary under 30&nbsp;%. One hole alone gives a target at most the share of holes that deliver, so 90&nbsp;% usually takes two holes on it.</li>
       <li><b>After drilling:</b> a unit identified in a core fits the plan if the errors can put it in the core at least one time in five; unlikely if less; no fit if never. A horizon met in the core fits if its depth lies within the pick error. The unit is the one the rock or the age matches in the model you planned with, which is the model being tested.</li>
-      <li><b>What to drill next:</b> where the errors allow what a core showed, each part of the pick range is weighted by how well it allows it; that narrows where the horizon can lie at the other sites that share its pick error. An unlikely core is still used, and marked. Where nothing allows it, the horizon does not tie: its sites still to drill are held until it is re-picked, and the drilled well counts the unit identified only. The wells still to drill are then chosen again on top of the wells drilled; a drilled hole has delivered, and the unit identified in it counts as cored.</li>
+      <li><b>What to drill next:</b> where the errors allow what a core showed, each part of the pick range is weighted by how well it allows it; that narrows where the horizon can lie at the other sites that share its pick error. An unlikely core is still used and marked. Where nothing allows it, the horizon does not tie: its sites still to drill are held until it is re-picked; the drilled well counts the unit identified only. The wells still to drill are then chosen again on top of the wells drilled; a drilled hole has delivered and the unit identified in it counts as cored.</li>
     </ul>
   </details>
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
-    <p>Each check compares the page with an answer worked out another way: by hand from the geometry, or by an independent count that draws two million random combinations of the errors for the sites on each horizon, searches every set of wells, and chooses the next wells again after the example cores (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/03-shallow-wells-plan/sites_ref.py"><code>sites_ref.py</code></a> in the repository). The checks test the arithmetic, not the geology or the error ranges. Change the code and break a formula, and a row turns FAIL.</p>
+    <p>Each check compares the page with an answer worked out another way: by hand from the geometry, or by an independent count that draws two million random combinations of the errors for the sites on each horizon, searches every set of wells and chooses the next wells again after the example cores (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/03-shallow-wells-plan/sites_ref.py"><code>sites_ref.py</code></a> in the repository). The checks test the arithmetic, not the geology or the error ranges. Change the code and break a formula: a row turns FAIL.</p>
     <div class="tablewrap"><table id="checks"><thead><tr><th>Check</th><th>Expected</th><th>Page</th><th class="tol">Tolerance</th><th class="src">Source</th><th></th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=03" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=03" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no survey or well data.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
     <span>My part as the geologist: planning and supervision of a shallow stratigraphic drilling campaign on the Russian Arctic shelf (Malyshev et al., 2023, which I co-authored).</span>
     <span>References: Bugge et al. (2002), Shallow stratigraphic drilling applied in hydrocarbon exploration of the Nordkapp Basin, Barents Sea, Marine and Petroleum Geology 19, 13–37; Malyshev et al. (2023), Stratigraphic drilling in the northern Kara Sea: first case and preliminary results, Russian Geology and Geophysics 64, 257–269.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -487,7 +499,7 @@ const parts = m => Math.max(1, Math.round(1 / (1 - m.share / 100)));
 // hole delivers. Inside a part the pick error is integrated exactly: the core top w = U_h − (z − q) cos θ is linear in
 // the pick depth z, so each condition on w is an interval of z. Dip, cover and thickness are stepped on a
 // 21 × 21 × 11 grid. con, after drilling: what the core showed, { k: unit dated in it or −1, d: depth at which the
-// anchor horizon was met or null }; then every chance is given that, and cn[j] is the chance of it in part j.
+// anchor horizon was met or null }; then every chance is given that; cn[j] is the chance of it in part j.
 const GEO = new Map();
 function siteGeom(m, s, con) {
   const e = s.hr ? m.ehr : m.e2d, M = parts(m), n = m.units.length;
@@ -600,7 +612,10 @@ function valueAlone(m, P, S) {
 function reach(m, P, S, W) { const x = misses(m, P, S, W); return m.units.map((u, k) => ({ u: 1 - x.mu[k], b: 1 - x.mb[k] })); }
 const cored = (m, S) => S.reduce((t, i) => t + Math.max(0, m.depth - m.sites[i].q), 0);
 // higher score wins; on a tie, more metres cored; on a tie again, the first found
-const better = (m, v, S, bv, bS) => bS === null || v > bv + 1e-9 || (Math.abs(v - bv) <= 1e-9 && cored(m, S) > cored(m, bS) + 1e-9);
+// near, if given, is the plan an input is varied from: on a tie the set that shares more sites with it comes first, so a tie
+// does not read as a change of choice
+const shared = (S, near) => S.filter(i => near.includes(i)).length;
+const better = (m, v, S, bv, bS, near) => bS === null || v > bv + 1e-9 || (Math.abs(v - bv) <= 1e-9 && ((near ? shared(S, near) - shared(bS, near) : 0) || cored(m, S) - cored(m, bS)) > 1e-9);
 function* combos(n, k) {
   const a = Array.from({ length: k }, (_, i) => i);
   while (true) {
@@ -611,13 +626,13 @@ function* combos(n, k) {
   }
 }
 // the best n sites out of cand (all of them if not given), added to the wells in base
-function bestSet(m, P, n, cand, base, W) {
+function bestSet(m, P, n, cand, base, W, near) {
   cand = cand || P.map((_, i) => i); base = base || [];
   if (n <= 0) return { S: [], v: value(m, P, base, W) };
   let bS = null, bv = -1;
   for (const c of combos(cand.length, n)) {
     const S = c.map(x => cand[x]), full = base.concat(S), v = value(m, P, full, W);
-    if (better(m, v, full, bv, bS === null ? null : base.concat(bS))) { bS = S; bv = v; }
+    if (better(m, v, full, bv, bS === null ? null : base.concat(bS), near)) { bS = S; bv = v; }
   }
   return { S: bS, v: bv };
 }
@@ -642,7 +657,8 @@ function solve(m) {
   const P = m.sites.map(s => siteProbs(m, s));
   const M = P.length, vmax = m.units.reduce((t, u) => t + u.pri + u.base, 0);
   const curve = []; for (let n = 1; n <= M; n++) curve.push(bestSet(m, P, n));
-  const best = curve[m.wells - 1], order = drillOrder(m, P, best.S);
+  const best = curve[m.wells - 1], order = drillOrder(m, P, best.S), ties = [];
+  for (const c of combos(M, m.wells)) if (c.join() !== best.S.join() && Math.abs(value(m, P, c) - best.v) <= 1e-9) ties.push(c);
   const prefix = order.map((_, j) => value(m, P, order.slice(0, j + 1)));
   const rest = P.map((_, i) => i).filter(i => !best.S.includes(i));
   const reserves = rest.map(i => ({ i, g: value(m, P, best.S.concat([i])) - best.v })).sort((a, b) => b.g - a.g || a.i - b.i);
@@ -652,12 +668,12 @@ function solve(m) {
     for (const j of rest) { const S = others.concat([j]), v = value(m, P, S); if (better(m, v, S, bv, bS)) { bj = j; bS = S; bv = v; } }
     return { i, j: bj, v: bv };
   });
-  return { P, M, vmax, curve, best, order, prefix, reserves, standins, R: reach(m, P, best.S), alone: valueAlone(m, P, best.S) };
+  return { P, M, vmax, curve, best, ties, order, prefix, reserves, standins, R: reach(m, P, best.S), alone: valueAlone(m, P, best.S) };
 }
-// the best set again with every hole delivering, with the 2D pick error halved and half as large again, and with no
+// the best set again with every hole delivering, with the 2D pick error halved or half as large again, or with no
 // part of the pick error shared
-function variants(m, N) {
-  const out = [], run = (mv, what) => out.push({ what, S: bestSet(mv, mv.sites.map(s => siteProbs(mv, s)), N).S });
+function variants(m, N, near) {
+  const out = [], run = (mv, what) => out.push({ what, S: bestSet(mv, mv.sites.map(s => siteProbs(mv, s)), N, null, null, null, near).S });
   if (m.okp < 100) run({ ...m, okp: 100 }, "if every hole delivered");
   if (m.e2d > 0 && m.sites.some(s => !s.hr)) {
     run({ ...m, e2d: m.e2d / 2 }, `with the 2D pick at ±${fmt(m.e2d / 2)} m`);
@@ -670,7 +686,7 @@ function withLines(m, hr) { return { ...m, sites: m.sites.map(s => ({ ...s, hr }
 // After drilling. A site with a unit identified in its core, or with the depth at which its anchor horizon was met,
 // is drilled. Where the errors allow what the core showed, each part of the pick range is weighted by how well it
 // allows it: that narrows where the horizon can lie at the sites of the same group still to drill. Where nothing
-// allows it, the horizon does not tie: its drilled sites count the unit identified only, and all its sites still to
+// allows it, the horizon does not tie: its drilled sites count the unit identified only and all its sites still to
 // drill are held. The wells still to drill are then chosen again, on top of the wells drilled.
 function replan(m, R) {
   const M = parts(m), all = m.sites.map((s, i) => i), rank = i => { const j = R.order.indexOf(i); return j < 0 ? 99 : j; };
@@ -694,7 +710,7 @@ function replan(m, R) {
   const need = Math.max(0, Math.min(m.wells - drilled.length, cand.length));
   const best = bestSet(m, P, need, cand, drilled, W), next = drillOrder(m, P, best.S, drilled, W);
   // where the horizon now sits, on average, at each site still to drill on it: metres deeper (+) than picked
-  // (shifts), and for each horizon the parts of the pick range still open (lo to hi) and the chance that it lies deeper
+  // (shifts) and for each horizon the parts of the pick range still open (lo to hi) and the chance that it lies deeper
   const shifts = [], moved = [];
   for (const g of Object.keys(W)) {
     let ec = 0, lo = M, hi = -1, deep = 0;
@@ -710,7 +726,7 @@ function replan(m, R) {
 }
 
 /* ---------- form ---------- */
-const GLOB = { wells: [1, MAXS, "between 1 and the number of sites"], depth: [1, 1000, "a depth between 1 and 1,000 m"], okp: [1, 100, "a share of good holes between 1 and 100 %"],
+const GLOB = { wells: [1, MAXS, "a number of wells between 1 and the number of sites"], depth: [1, 1000, "a depth between 1 and 1,000 m"], okp: [1, 100, "a share of good holes between 1 and 100 %"],
   minsec: [0.1, 1000, "a core length of 0.1 m or more"], side: [0.1, 500, "a length each side of 0.1 m or more"], ehr: [0, 500, "a high-res pick error of 0 m or more"],
   e2d: [0, 500, "a 2D pick error of 0 m or more"], ddip: [0, 30, "a dip error between 0 and 30°"], dcover: [0, 500, "a cover error of 0 m or more"], dthick: [0, 50, "a thickness error between 0 and 50 %"] };
 let adjusted = [];
@@ -806,6 +822,7 @@ function readModel() {
     const [lo, hi, ask] = GLOB[id];
     m[id] = num($(id), lo, id === "wells" ? Math.min(hi, ns) : hi, id === "wells" ? `${ask} (${ns})` : ask);
   }
+  if (m.wells % 1) { $("wells").setAttribute("aria-invalid", "true"); adjusted.push("a whole number of wells"); }
   m.wells = Math.round(m.wells);
   m.share = +$("share").value;
   m.units =[...$("units").children].map((r, k) => ({
@@ -869,7 +886,18 @@ function drawMethod() {
   g.appendChild(el("text", { x: bx + 7, y: yh + 4, "font-size": fs, fill: "var(--ink)", class: "halo" }, narrow ? "±" : "± pick error"));
 }
 
-// the worst of what a drilled site's core says against the plan: the unit identified, the depth of its anchor horizon,
+// numbers of a site that cannot hold together: said under the sites, the count goes on
+function siteNotes(m) {
+  const out = [], seen = new Set();
+  m.sites.forEach(s => {
+    if (s.q >= m.depth) out.push(`Site ${s.name}: the hole stops in the cover and cores nothing of the section.`);
+    else if (s.z < s.q) out.push(`Site ${s.name}: the anchor horizon at ${metres(s.z)} m lies inside the cover, which is ${metres(s.q)} m thick. Check both numbers or anchor on a deeper horizon.`);
+    if (seen.has(s.name)) out.push(`Two sites are named ${s.name}.`);
+    seen.add(s.name);
+  });
+  return out.slice(0, 3).join(" ") + (out.length > 3 ? ` And ${out.length - 3} more.` : "");
+}
+// the worst of what a drilled site's core says against the plan: the unit identified, the depth of its anchor horizon
 // and the two together
 function drillStatus(m, p, s) {
   const e = s.hr ? m.ehr : m.e2d;
@@ -935,7 +963,7 @@ function drawCols(m, R) {
       if (any) {
         const y0 = sz(0), yq = sz(Math.min(s.q, m.depth)), yd = sz(m.depth);
         if (s.met != null && s.met > 0 && s.met < m.depth) {
-          // the fact: the section as it lies with the anchor horizon where it was met, and a line at that depth
+          // the fact: the section as it lies with the anchor horizon where it was met and a line at that depth
           column(xf, fw, s.met);
           w.appendChild(el("line", { x1: xf - 3, x2: xf + fw + 3, y1: sz(s.met), y2: sz(s.met), stroke: "var(--ink)", "stroke-width": 2.5 }));
         } else {
@@ -959,7 +987,7 @@ function drawCols(m, R) {
   });
   g.appendChild(el("line", { x1: Lm, x2: Rm, y1: sz(0), y2: sz(0), stroke: "var(--ink-2)", "stroke-width": 1.5 }));
   $("cols-cap").innerHTML = `Each column is one planned well, in drilling order, by depth below the seabed: the cover on top, then the units it should core, numbered as in the section. The bars beside a column show where each horizon can sit within the errors. ` +
-    (any ? `These are the wells as planned before drilling. Outlined beside a drilled well is the fact: the section with its anchor horizon where it was met (the line), or the unit identified in the core, and below it whether that fits the plan. A dashed outline is a well not drilled yet${extra.length ? "; a well drilled outside the plan is added on the right, marked +" : ""}. ` :
+    (any ? `These are the wells as planned before drilling. Outlined beside a drilled well is the fact: the section with its anchor horizon where it was met (the line), or the unit identified in the core; below it, whether that fits the plan. A dashed outline is a well not drilled yet${extra.length ? "; a well drilled outside the plan is added on the right, marked +" : ""}. ` :
       anyFact ? `These are the wells as planned before drilling; under a drilled well, whether its core fits the plan. ` : "") +
     `<span class="nw"><i class="lg" style="background:var(--cover)"></i>cover</span> &nbsp;<span class="nw"><i class="lg" style="background:var(--younger)"></i>younger than the section</span> &nbsp;<span class="nw"><i class="lg" style="background:var(--older)"></i>older than the section</span>`;
 }
@@ -1031,17 +1059,20 @@ function clearOut() {
   $("ladder").querySelector("thead").innerHTML = ""; $("plan-note").textContent = ""; $("res-note").textContent = "";
   ["cols", "curve"].forEach(id => clearSvg($(id))); $("cols-cap").textContent = ""; $("curve-cap").textContent = "";
 }
-let last = null;
+let last = null, exKey = null;
+// the inputs without the drilling results, to tell the built-in example from the reader's own numbers
+const modelKey = m => JSON.stringify({ ...m, sites: m.sites.map(s => ({ ...s, fact: 0, met: null })) });
 function render() {
   drawMethod();
   const m = readModel();
   const U = tops(m.units);
+  $("site-note").textContent = siteNotes(m);
   $("total").textContent = `Section ${metres(U[U.length - 1])} m thick in ${m.units.length} units.`;
   if (!m.units.some(u => u.pri > 0 || u.base > 0)) adjusted.push("a priority for at least one unit, or a value for dating its base");
   if (adjusted.length) {
     clearOut(); last = null;
     setVerdict("below", "Check the inputs.", `Enter ${adjusted.slice(0, 3).join("; ")}${adjusted.length > 3 ? "; and the fields marked red" : ""}.`, `Check the inputs: ${adjusted[0]}`);
-    $("fa-text").textContent = "Check the inputs in the form below: the fields marked red.";
+    $("fa-text").textContent = $("ans").textContent = "Check the inputs in the form below: the fields marked red.";
     return;
   }
   const R = solve(m), rp = replan(m, R); last = { m, R };
@@ -1068,7 +1099,7 @@ function render() {
   };
   const nxt = R.reserves[0];
   // once results are entered, the verdict stays the plan as it stood and points to what to drill next
-  const nextTxt = rp ? ` This is the plan as it stood before drilling; results are entered for ${rp.drilled.length} ${plural(rp.drilled.length, "well", "wells")}, and what to drill next is under finding C.` : nxt ? ` The best next well is ${nm(nxt.i)}, adding ${f1(nxt.g)} to the score.` : "";
+  const nextTxt = rp ? ` This is the plan as it stood before drilling; results are entered for ${rp.drilled.length} ${plural(rp.drilled.length, "well", "wells")}. What to drill next is under finding C.` : nxt ? ` The best next well is ${nm(nxt.i)}, adding ${f1(nxt.g)} to the score.` : "";
   const W = `${N} ${plural(N, "well", "wells")}`, names = R.order.map(nm);
   const drill = N > 1 ? `Drill ${listWords(names)}, in that order. ` : `Drill ${names[0]}. `;
   const cap = t => t.replace(/^./, c => c.toUpperCase());
@@ -1082,6 +1113,8 @@ function render() {
   } else {
     setVerdict("clear", `${W}: every high-priority unit and key boundary is at least 90% sure.`, `${drill}Score ${f1(R.best.v)} of ${fmt(R.vmax)}.${nextTxt}`, `${names.join(", ")}: every key target 90%+ sure`);
   }
+  // once results are entered, the bar at the bottom says that its plan is the one before drilling
+  if (rp) $("mini").textContent = $("mini").textContent.replace(names.join(", "), s => s + " before drilling");
   // tiles
   const tu = items.filter(x => x.kind === "u"), tb = items.filter(x => x.kind === "b");
   const avgU = tu.reduce((t, x) => t + x.p, 0), avgB = tb.reduce((t, x) => t + x.p, 0);
@@ -1089,17 +1122,19 @@ function render() {
   $("s-units").innerHTML = `${f1(avgU)} <small>of ${tu.length}</small>`;
   $("s-bnd").innerHTML = tb.length ? `${f1(avgB)} <small>of ${tb.length}</small>` : "–";
   $("s-m").innerHTML = `${metres(cored(m, S))} m <small>of ${metres(N * m.depth)} m</small>`;
-  // finding A: what each next well buys, and which high targets still hang on one hole
+  // finding A: what each next well buys and which high targets still hang on one hole
   const all = R.curve[R.M - 1].v;
   let fa;
   if (N < R.M) {
     const lone = high.filter(x => carriers(x).length === 1), on = [...new Set(lone.map(x => carriers(x)[0]))];
+    const gap = items.filter(x => x.w >= 2 && carriers(x).length === 0);
     const loneLab = x => x.kind === "u" ? `the ${esc(m.units[x.k].name.toLowerCase())} (unit ${x.k + 1})` : `boundary ${x.short}`;
     fa = `<b>${N} ${plural(N, "well", "wells")} out of ${R.M} candidate sites ${plural(N, "takes", "take")} ${pct(R.best.v / all)} of what all ${R.M} could give.</b> ` +
       (N > 1 ? `Well ${N} adds ${f1(R.best.v - R.curve[N - 2].v)} of ${fmt(R.vmax)} points, well ${N + 1} would add ${f1(R.curve[N].v - R.best.v)}` : `Well ${N + 1} would add ${f1(R.curve[N].v - R.best.v)} of ${fmt(R.vmax)} points`) +
       (R.M > N + 1 ? `, well ${R.M} only ${f1(all - R.curve[R.M - 2].v)}.` : `.`) + ` A point is a target unit cored or a boundary dated, weighted by priority.` +
-      (lone.length ? ` What more wells buy is back-up: ${listWords(lone.slice(0, 3).map(loneLab))}${lone.length > 3 ? " and more" : ""} still ${lone.length === 1 ? "rests" : "rest"} on one hole${lone.length > 1 ? " each" : ""}${on.length === 1 ? `, site ${esc(on[0])}` : ""}.` :
-        ` Every high-priority unit and key boundary already has a second hole on it.`);
+      (gap.length ? ` Still out of reach of the planned wells: ${listWords(gap.slice(0, 3).map(loneLab))}${gap.length > 3 ? " and more" : ""}.` :
+        lone.length ? ` What more wells buy is back-up: ${listWords(lone.slice(0, 3).map(loneLab))}${lone.length > 3 ? " and more" : ""} still ${lone.length === 1 ? "rests" : "rest"} on one hole${lone.length > 1 ? " each" : ""}${on.length === 1 ? `, site ${esc(on[0])}` : ""}.` :
+        high.length ? ` Every high-priority unit and key boundary already has a second hole on it.` : ``);
   } else fa = `<b>Every candidate site is in the plan:</b> ${f1(R.best.v)} of ${fmt(R.vmax)} points. Add sites in the form to see what more wells would buy.`;
   $("fa-text").innerHTML = fa;
   // finding B: units are cored far more surely than boundaries are dated
@@ -1107,13 +1142,13 @@ function render() {
   if (tb.length) {
     const keyB = tb.filter(x => x.w === 2).sort((a, b) => a.p - b.p).slice(0, 2), show = keyB.length ? keyB : tb.slice().sort((a, b) => a.p - b.p).slice(0, 2);
     fb = `<b>${f1(avgU)} of ${tu.length} target units are cored on average, but only ${f1(avgB)} of ${tb.length} boundaries dated.</b> ` +
-      `${keyB.length ? "Key boundary" : "Boundary"} ${show.map(x => `${x.short} is dated ${pct(x.p)} of the time`).join(", ")}. A boundary is dated only if the hole brings back core, the core crosses it, and the rock on both sides gives an age.`;
+      `${keyB.length ? "Key boundary" : "Boundary"} ${show.map(x => `${x.short} is dated ${pct(x.p)} of the time`).join(", ")}. A boundary is dated only if the hole brings back core, the core crosses it and the rock on both sides gives an age.`;
   } else fb = `<b>${f1(avgU)} of ${tu.length} target units are cored on average.</b> No boundary is set to be dated: give the base of a unit a value in the form to see how sure its date is.`;
   $("fb-text").innerHTML = fb;
   // key to the numbers
   const ucol = unitColours(m.units.length);
   $("key").innerHTML = m.units.map((u, k) => `<span><i class="sw" style="background:${ucol[k]}"></i>${k + 1} ${esc(u.name)}</span>`).join("") + `<span>H<i>n</i>: base of unit <i>n</i></span>`;
-  // plan table, and the sites left out
+  // plan table and the sites left out
   const row = (tbody, lab, i, adds, cls) => {
     const s = m.sites[i], w0 = window0(m, s), ch = chances(m, R.P[i]);
     const chT = ch.length ? ch.slice(0, 5).map(x => `<span class="nw">${x.kind === "u" ? "unit " : ""}${x.t} ${pct(x.c)}</span>`).join(", ") + (ch.length > 5 ? `, +${ch.length - 5} more` : "") : "no target";
@@ -1127,6 +1162,7 @@ function render() {
   const stop = R.prefix.map((v, j) => v / R.curve[j].v), worstStop = Math.min(...stop);
   $("plan-note").innerHTML = `Adds: what each well adds to the score of the wells before it. ` +
     (worstStop > 0.9999 ? `Stopped after any well, the wells drilled here are the best set for that number. ` : `Stopped early, the wells drilled keep at least ${pct(worstStop)} of the best score for that number. `) +
+    (R.ties.length ? `${R.ties.length === 1 ? "Another set scores the same" : `${R.ties.length} other sets score the same, one of them`}: ${listWords(R.ties[0].map(i => esc(nm(i))))}. On equal scores the page shows the set that cores more metres. ` : "") +
     `Chances in this table assume the hole delivers; a horizon's chance includes the rock on both sides giving an age. The verdict and the tiles also count the holes that fail.`;
   $("res-note").innerHTML = (R.reserves.length ? `Adds: what each site would add to the full plan, best first.` : `Every site is in the plan.`) +
     (R.standins.length && R.standins[0].j !== null ? ` If a planned site cannot be drilled, its best stand-in: ${R.standins.map(x => `for ${esc(nm(x.i))}, ${esc(nm(x.j))} (score ${f1(x.v)})`).join("; ")}.` : "");
@@ -1167,26 +1203,26 @@ function render() {
     const s0 = sure.sort((a, b) => b.a - a.a || (m.sites[b.i].hr - m.sites[a.i].hr) || b.c - a.c)[0], ss = m.sites[s0.i];
     land += ` Site ${esc(ss.name)}, on ${ss.hr ? "a high-res line" : "2D only"}, crosses ${hLabel(s0.k)} ${s0.c > 0.995 ? "within all the error ranges entered" : `in ${pct(s0.c)} of cases`}${s0.a < 0.995 ? `; dating it then rests on the rock giving ages, ${pct(s0.a)}` : ""}.`;
   }
-  land += `</p><p class="rule">A site in the middle of a unit is safe on a rough pick; a site meant to cross a horizon needs a sharp one, and rock on both sides that gives ages. Where the pick is from 2D only, place the core mid-unit or shoot a high-res line first.</p>`;
+  land += `</p><p class="rule">A site in the middle of a unit is safe on a rough pick; a site meant to cross a horizon needs a sharp one and rock on both sides that gives ages. Where the pick is from 2D only, place the core mid-unit or shoot a high-res line first.</p>`;
   $("a-land").innerHTML = land;
   // answers: high-res lines
-  const vh = bestSet(m, withLines(m, true).sites.map(s => siteProbs(m, s)), N), v2 = bestSet(m, m.sites.map(s => siteProbs(m, { ...s, hr: false })), N);
-  const setName = S0 => listWords(S0.map(nm));
+  const vh = bestSet(m, withLines(m, true).sites.map(s => siteProbs(m, s)), N, null, null, null, S), v2 = bestSet(m, m.sites.map(s => siteProbs(m, { ...s, hr: false })), N);
+  const setName = S0 => listWords(S0.map(i => esc(nm(i))));
   const changed = vh.S.join() !== S.join();
   let hrT = `<p><b>High-res lines.</b> A high-res line through every site would lift the best ${N} from ${f1(R.best.v)} to ${f1(vh.v)}${changed ? ` and change the choice to ${setName(vh.S)}` : ""}. `;
   const loss = R.best.v - v2.v;
   hrT += m.sites.some(s => s.hr) ? (loss < 0.05 ? `Without the high-res lines you have, the score would drop by less than 0.1.</p>` : `Without the high-res lines you have, the score would drop by ${f1(loss)}.</p>`) : `</p>`;
   $("a-hr").innerHTML = hrT + `<p class="rule">A sharper pick helps most where a core is meant to cross a horizon and date it. Every site gets a site survey before drilling anyway: use the 2D picks to choose where to shoot, then re-run with the new picks.</p>`;
   // answers: how firm the choice is against the inputs you are least sure of
-  const vs = variants(m, N), key = S0 => S0.slice().sort((a, b) => a - b).join();
+  const vs = variants(m, N, S), key = S0 => S0.slice().sort((a, b) => a - b).join();
   let firm = `<p><b>How firm is the choice.</b> `;
   if (!vs.length) firm += `Nothing to vary: every hole delivers and no site rests on 2D alone.</p>`;
   else if (vs.every(v => key(v.S) === key(S))) {
     const w = vs.map(v => v.what), d = w.filter(x => !x.startsWith("if")), o = w.filter(x => x.startsWith("if"));
-    firm += `The best ${N === 1 ? "well stays" : N + " stay"} the same ${[...o, d.join(" or ")].filter(Boolean).join(", and ")}.</p>`;
+    firm += `The best ${N === 1 ? "well stays" : N + " stay"} the same ${o.join(" or ")}${o.length && d.length ? "; also " : ""}${d.join(" or ")}.</p>`;
   }
   else {
-    const common = S.filter(i => vs.every(v => v.S.includes(i))).map(nm), sorted = S0 => listWords(S0.slice().sort((a, b) => a - b).map(nm));
+    const common = S.filter(i => vs.every(v => v.S.includes(i))).map(i => esc(nm(i))), sorted = S0 => listWords(S0.slice().sort((a, b) => a - b).map(i => esc(nm(i))));
     firm += `The best ${N} are now ${sorted(S)}. ` + cap(vs.map((v, j) => `${v.what}, ${j ? "" : "they would be "}${key(v.S) === key(S) ? "the same" : sorted(v.S)}`).join("; ")) + ". ";
     firm += common.length ? `${listWords(common)} ${plural(common.length, "is", "are")} in every one: the firm ${plural(common.length, "pick", "picks")}.</p>` : `No site is in every one.</p>`;
   }
@@ -1197,7 +1233,7 @@ function render() {
   // finding C: each drilled site against the plan, then what the cores change and what to drill next
   const eOf = s => s.hr ? m.ehr : m.e2d;
   if (!rp) {
-    $("fc-text").innerHTML = `<b>The plan is to drill ${listWords(names.map(esc))}${N > 1 ? ", in that order" : ""}.</b> When a core comes in, the page checks it against the pick, narrows where that horizon can lie at the other sites, and chooses the remaining wells again. Two example cases, each after the first two wells; the buttons put the example back in the form:`;
+    $("fc-text").innerHTML = `<b>The plan is to drill ${listWords(names.map(esc))}${N > 1 ? ", in that order" : ""}.</b> When a core comes in, the page checks it against the pick, narrows where that horizon can lie at the other sites and chooses the remaining wells again. Two example cases, each after the first two wells; the buttons put the example back in the form.`;
     $("facts-body").innerHTML = `<ul class="how"><li>A core that fits the plan narrows where its horizon can lie at the other sites picked on the same seismic.</li><li>A core that does not tie puts the sites still to drill on that horizon on hold until it is re-picked.</li><li>Either way the wells still to drill are chosen again, on top of what the drilled ones gave.</li></ul>` +
       `<p class="hint">Press a button above, or enter your own result in the form: under "After drilling", the unit identified in the core and, if the core crossed its anchor horizon, the depth at which it was met.</p>`;
   } else {
@@ -1230,12 +1266,12 @@ function render() {
     [...rp.broken].sort((a, b) => a - b).forEach(h => {
       const on = rp.held.filter(i => m.sites[i].h === h).map(i => esc(nm(i))), at = rp.drilled.filter(i => m.sites[i].h === h).map(i => esc(nm(i)));
       ch.push(`H${h} does not tie at ${listWords(at)}: nothing within the errors allows what the ${plural(at.length, "core", "cores")} showed. ` +
-        (on.length ? `${plural(on.length, "Site", "Sites")} ${listWords(on)}, still to drill on H${h}, ${plural(on.length, "is", "are")} held. To bring ${plural(on.length, "it", "them")} back, re-pick H${h} and enter its new depth at ${listWords(at)}, where the core must then fit, and at ${listWords(on)}.` : `No site still to drill rests on it.`));
+        (on.length ? `${plural(on.length, "Site", "Sites")} ${listWords(on)}, still to drill on H${h}, ${plural(on.length, "is", "are")} held. To bring ${plural(on.length, "it", "them")} back, re-pick H${h} and enter its new depth at ${listWords(at)} (where the core must then fit) and at ${listWords(on)}.` : `No site still to drill rests on it.`));
     });
     rp.moved.forEach(x => {
       const on = x.on.filter(i => eOf(m.sites[i]) > 0);
       if (M === 1 || !on.length) return;
-      // a core that fits only rarely is used all the same, and marked
+      // a core that fits only rarely is used all the same and marked
       const rare = x.by.map(i => m.sites[i].fact ? factStatus(m, R.P[i], m.sites[i]) : null).filter(st => st && st.cls === "marginal").sort((a, b) => a.pa - b.pa)[0];
       const lead = rare ? `On a core that fits only ${pct(rare.pa)} of the time, ` : "", kind = x.hr ? "high-res" : "2D-only";
       if (x.lo > 0 || x.hi < M - 1) {
@@ -1273,6 +1309,15 @@ function render() {
       ` The columns show the plan as it stood before drilling: ${listWords(names.map(esc))}.`;
     $("facts-body").innerHTML = t + `<p class="item"><b>What the cores change.</b> ${ch.join(" ")}</p><p class="item" style="margin-bottom:0"><b>What to drill next.</b> ${nt}</p>`;
   }
+  // the answer at the top of the page: the plan and the sites that hold when the least known inputs change
+  if (exKey === null) exKey = modelKey(m);
+  const isEx = modelKey(m) === exKey, holds = R.order.filter(i => vs.every(v => v.S.includes(i))), drops = R.order.filter(i => !holds.includes(i)), says = a => listWords(a.map(i => esc(nm(i))));
+  $("ans").innerHTML = (rp ? $("fc-text").querySelector("b").outerHTML :
+    `<b>Answer on ${isEx ? "the built-in example" : "your numbers"}: drill ${says(R.order)}${N > 1 ? ", in that order" : ""}.</b>` + (!vs.length ? "" :
+      !drops.length ? ` The choice stays the same when the least known inputs change.` :
+        !holds.length ? ` No site stays in the best ${N} each time the least known inputs change.` :
+          ` ${says(holds)} ${plural(holds.length, "stays", "stay")} in the best ${N} when the least known inputs change; ${says(drops)} ${plural(drops.length, "does", "do")} not.`)) +
+    (($("site-note") || {}).textContent ? ` <a href="#site-note">Check the note under the sites</a>` : isEx && !rp ? ` <a href="#find-c">Try this ↓</a>` : "");
   drawCols(m, R);
   drawCurve(m, R);
 }
@@ -1333,13 +1378,13 @@ function runChecks() {
   add("First reserve: adds to the score", 0.8305, R.reserves[0].g, 0.02, REF);
   add("Stand-in for J, the first well", "C", ex.sites[R.standins[0].j].name, 0, REF);
   add("Stand-in for J: score", 16.7856, R.standins[0].v, 0.02, REF);
-  const vh = bestSet(ex, ex.sites.map(s => siteProbs(ex, { ...s, hr: true })), 5);
-  add("High-res line at every site: best five", "ACFJL", vh.S.map(i => ex.sites[i].name).join(""), 0, REF);
+  const vh = bestSet(ex, ex.sites.map(s => siteProbs(ex, { ...s, hr: true })), 5, null, null, null, R.best.S);
+  add("High-res line at every site: best five, on a tie the set nearest to the plan", "CFIJL", vh.S.map(i => ex.sites[i].name).join(""), 0, REF);
   add("High-res line at every site: score", 17.5891, vh.v, 0.02, REF);
   add("2D only at every site: score", 16.8884, bestSet(ex, ex.sites.map(s => siteProbs(ex, { ...s, hr: false })), 5).v, 0.02, REF);
-  const vv = variants(ex, 5).map(v => v.S.map(i => ex.sites[i].name).sort().join(""));
+  const vv = variants(ex, 5, R.best.S).map(v => v.S.map(i => ex.sites[i].name).sort().join(""));
   add("Every hole delivers: best five", "CFIJL", vv[0], 0, REF);
-  add("2D pick ±15 m: best five", "ACFJL", vv[1], 0, REF);
+  add("2D pick ±15 m: best five, on a tie the set nearest to the plan", "CFIJL", vv[1], 0, REF);
   add("2D pick ±45 m: best five", "CFIJL", vv[2], 0, REF);
   add("No pick error shared: best five", "BFIJL", vv[3], 0, REF);
   // wells on one horizon, counted together
@@ -1378,6 +1423,7 @@ $("add-site").addEventListener("click", () => {
   $("sites").appendChild(siteRow([name, 1, 50, 10, 5, false, 0])); labelSites(); syncSiteOptions(); render();
 });
 function demo(which, still) {
+  if (!still && (!last || modelKey(last.m) !== exKey) && !confirm("The example will replace your numbers. Go on?")) return;
   fillForm(EXAMPLE);
   [...$("sites").children].forEach(r => {
     const f = DEMO[which][r.querySelector(".nm").value.trim()];
@@ -1405,6 +1451,38 @@ if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListen
 fillForm(EXAMPLE);
 render();
 runChecks();
+// on paper the folded parts of the plan are open: stand-ins, how firm the choice is, the section by well
+window.addEventListener("beforeprint", () => document.querySelectorAll("main details:not([open])").forEach(d => { d.open = true; d.dataset.paper = "1"; }));
+window.addEventListener("afterprint", () => document.querySelectorAll("main details[data-paper]").forEach(d => { d.open = false; delete d.dataset.paper; }));
+// the inputs in the link: "Copy a link to these inputs" reopens the page with the same form (#in=...); nothing is sent
+const LINKG = [...Object.keys(GLOB), "share"];
+function formState() {
+  const v = (r, c) => r.querySelector(c).value;
+  return { g: LINKG.map(id => $(id).value),
+    u: [...$("units").children].map(r => [v(r, ".nm"), v(r, ".t"), v(r, ".role"), +v(r, ".pri"), +v(r, ".base"), v(r, ".age")]),
+    s: [...$("sites").children].map(r => [v(r, ".nm"), +r.dataset.h, v(r, ".z"), v(r, ".q"), v(r, ".dip"), r.querySelector(".hr").checked, +r.dataset.fact, v(r, ".met")]) };
+}
+function fromLink() {
+  const h = /^#in=(.+)$/.exec(location.hash); if (!h) return;
+  let e = EXAMPLE, note = "The link could not be read: the page shows the example.";
+  try {
+    const d = JSON.parse(decodeURIComponent(h[1])), ok = (a, n, lo, hi) => Array.isArray(a) && a.length >= lo && a.length <= hi && a.every(r => Array.isArray(r) && r.length === n);
+    if (Array.isArray(d.g) && d.g.length === LINKG.length && ok(d.u, 6, 2, MAXU) && ok(d.s, 8, 1, MAXS)) {
+      const cut = (a, n) => a.map(r => [String(r[0]).slice(0, n), ...r.slice(1)]);
+      e = { units: cut(d.u, 40), sites: cut(d.s, 6) }; LINKG.forEach((id, i) => { e[id] = d.g[i]; }); note = "Inputs taken from the link.";
+    }
+  } catch (x) {}
+  fillForm(e); render(); $("link-note").textContent = note;
+}
+$("copy-link").addEventListener("click", () => {
+  const u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(formState()));
+  try { history.replaceState(null, "", u); } catch (x) {}
+  const warn = "It holds your numbers: do not share it if they are confidential.";
+  const live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/03-shallow-wells-plan/shallow-wells-plan.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+  (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(() => { $("link-note").textContent = "Link copied." + (live ? " It opens this page online." : "") + " " + warn; }, () => { $("link-note").textContent = "The link is in the address bar." + (live ? " It works on this computer only." : "") + " " + warn; });
+});
+window.addEventListener("hashchange", fromLink);
+fromLink();
 // ?demo=moves or ?demo=breaks opens the page with those made-up results filled in
 if (Object.prototype.hasOwnProperty.call(DEMO, q.get("demo") || "")) demo(q.get("demo"), true);
 // ?probe=1 writes the page width and where the findings sit, for the build checks and the README picture
