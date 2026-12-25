@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- how-sure 06 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/06 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 06 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/06 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,10 +7,10 @@
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>Which document is right?</title>
-<meta name="description" content="Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.">
+<meta name="description" content="Six wells with three documents each: the values do not agree. The page compares them, sorts every difference by its cause and leaves to the geologist the ones that need a choice.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Which document is right?">
-<meta property="og:description" content="Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.">
+<meta property="og:description" content="Six wells with three documents each: the values do not agree. The page compares them, sorts every difference by its cause and leaves to the geologist the ones that need a choice.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/06-which-document/which-document.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/06-which-document/cover.png">
 <meta property="og:image:width" content="2400">
@@ -214,18 +214,18 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.8</p>
+  <p class="kicker">how-sure · tool 06 · before historical well data go into the database · v1.9</p>
   <h1>Which document is right?</h1>
-  <p class="lead">Six wells, three documents each, and the values do not agree. The page compares them, sorts every difference by its cause, and leaves to the geologist the ones that need a choice.</p>
-  <details class="who"><summary>What this page is, and who made it</summary>
-  <p class="why">Maxim Balagurov, senior petroleum geologist. This page shows the logic of the check on a built-in set of documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
+  <p class="lead">Six wells with three documents each: the values do not agree. The page compares them, sorts every difference by its cause and leaves to the geologist the ones that need a choice. For geologists and data specialists who load old wells into a database.</p>
+  <details class="who"><summary>What this page is and who made it</summary>
+  <p class="why">Maxim Balagurov, Senior Geologist. This page shows the logic of the check on a built-in set of documents. It does not read scans and runs no agents or language models: the values are typed in.</p>
   </details>
 
   <div class="chips" id="chips" aria-label="The built-in set in three numbers"></div>
 
   <section class="finds" aria-label="Three findings on the built-in set">
     <article class="find wide" id="find-a">
-      <h2><span class="fl">A</span>How many values disagree, and why</h2>
+      <h2><span class="fl">A</span>How many values disagree and why</h2>
       <p class="ft" id="fa-text"></p>
       <figure>
         <div id="matrix" class="mx" role="table" aria-label="Discrepancies by well and by field: each mark names the document and the type of the discrepancy"></div>
@@ -243,7 +243,7 @@
         </svg>
         <figcaption id="br-cap"></figcaption>
       </figure>
-      <p class="rule">"Systematic" means the page can name the cause: the values agree once converted. A geologist still signs the conversion off, but does not have to choose between values. A survey that parts from the others is not counted here: it may be a second bore or a re-survey of the same hole, and that is the geologist's call.</p>
+      <p class="rule">"Systematic" means the page can name the cause: the values agree once converted. A geologist still signs the conversion off, but does not have to choose between values. A survey that parts from the others is not counted here: it may be a second bore or a re-survey of the same hole. That is the geologist's call.</p>
     </article>
     <article class="find" id="find-c">
       <h2><span class="fl">C</span>What a check of one document would miss</h2>
@@ -256,13 +256,15 @@
         <figcaption id="dc-cap"></figcaption>
       </figure>
       <div class="key"><span><i class="k-seen"></i>flagged by a one-document check</span><span><i class="k-hid"></i>passes it, but disagrees with the others</span><span><i class="k-clean"></i>no discrepancy</span></div>
-      <p class="rule">A one-document check here means each document on its own: depths in order, tops and core above TD, angles in range, KB above GL. It is the usual first step when a document is loaded, and it catches what is impossible inside one document. It cannot see a value that is possible but different: that needs a comparison, with the other documents or with the database.</p>
+      <p class="rule">A one-document check here means each document on its own: depths in order, tops and core above TD, angles in range, KB above GL. It is the usual first step when a document is loaded. It catches what is impossible inside one document. It cannot see a value that is possible but different: that needs a comparison, with the other documents or with the database.</p>
     </article>
   </section>
 
   <h2 class="sec" id="try">Try your own well</h2>
+  <p class="exnote"><b>Try this:</b> choose "W-05 of the example" in the list "Start from". Then set Declination to 0, as if nobody had looked it up: the field is below the documents, under "Tolerances and conversions". The page still finds three discrepancies, but now two need a choice, not one. The azimuths in the well file are 11° off as before, but the page cannot name the cause and asks you to find the north reference. A bad survey is the first guess and it is wrong: 11° is the declination you have just removed. The register of the six wells further down does not change, it keeps 11°.</p>
   <form id="form" autocomplete="off" onsubmit="return false">
-    <p class="exnote">Type the values of one well from two or three documents, or start from one of the example wells. Leave a field empty if a document does not have it. Priority says which document is the record where no two agree; left as "from the name", a drilling report comes first, then the well file, then a summary table. Depths in metres or feet, as written: numbers only, without the unit, and the page finds feet itself. X is north and Y is east (not the GIS order), the geodetic convention of the example; many databases call the easting X, which is one of the things the page checks.</p>
+    <p class="exnote"><b>An hour with your own well:</b> take one well, two or three documents and at least three depths from each. You take away the register of differences and the accepted values as files; what you type stays in this browser.</p>
+    <p class="exnote">Leave a field empty if a document does not have it. Priority says which document is the record where no two agree; left as "from the name", a drilling report comes first, then the well file, then a summary table. Depths in metres or feet, as written: numbers only, without the unit. The page finds feet by comparing with a document in metres. If every document is in feet, convert first: the hints and the export call every depth metres. X is north and Y is east (not the GIS order), the geodetic convention of the example; many databases call the easting X, which is one of the things the page checks.</p>
     <div class="btns" style="margin-bottom:12px">
       <label for="start" class="nw">Start from</label>
       <select id="start"></select>
@@ -275,7 +277,7 @@
     <section class="card" aria-labelledby="lg-set">
       <span class="legend" id="lg-set">Tolerances and conversions</span>
       <div class="sets" id="sets"></div>
-      <p class="hint">Differences up to the tolerance are left alone. The pick window is the largest difference still read as another version of the same pick. Declination is added to a magnetic azimuth to get a true one (east is positive). If a total correction to grid north is entered instead, the azimuths corrected by it are to the grid, and in the export AZI_REF still says TrueNorth: correct that label by hand before loading. The transformation turns coordinates of the first system into the second: shift, rotation and scale, as given by the survey department. The EPSG codes are used only by the export of accepted values.</p>
+      <p class="hint">Differences up to the tolerance are left alone. The pick window is the largest difference still read as another version of the same pick. Declination is added to a magnetic azimuth to get a true one (east is positive). If a total correction to grid north is entered instead, the azimuths corrected by it are to the grid, but in the export AZI_REF still says TrueNorth: correct that label by hand before loading. The transformation turns coordinates of the first system into the second: shift, rotation and scale, as given by the survey department. The EPSG codes are used only by the export of accepted values.</p>
     </section>
   </form>
 
@@ -287,7 +289,7 @@
 
   <h2 class="sec">Many wells at once</h2>
   <section class="batch" aria-label="Many wells at once, from a table">
-    <p class="exnote">Paste a table with one line per document, or open a CSV file: the same rules run over every well and give one summary and one register. Columns: <code>well, document, kind, year, priority, crs, x, y, kb, gl, depths_from, azimuths_to, td</code>, then one <code>top:NAME</code> column per horizon, then <code>core</code> and <code>survey</code>. A core is written <code>top-base</code> and a survey station <code>depth inclination azimuth</code>, several separated by <code>|</code>. <code>x</code> is the northing and <code>y</code> the easting. <code>kind</code> is free text; with no priority, a name with “drill” comes first, then “well file”, then “summary” or “table”. <code>crs</code> is the name of the first or second system under Tolerances and conversions, or an EPSG code. A <code>uwi</code> column, if there is one, goes into the export of accepted values. Commas or semicolons between columns; with semicolons a decimal comma is read too. Well names that differ only in case, spaces, dashes, leading zeros (W-04, w04, W 4) or Cyrillic and Latin letters that look alike (С-12, C-12) are read as one well, and the page says so. Up to three documents per well. The tolerances are those of the form above. The file is read in this browser; nothing is sent anywhere.</p>
+    <p class="exnote">Paste a table with one line per document, or open a CSV file: the same rules run over every well and give one summary and one register. Columns: <code>well, document, kind, year, priority, crs, x, y, kb, gl, depths_from, azimuths_to, td</code>, then one <code>top:NAME</code> column per horizon, then <code>core</code> and <code>survey</code>. A core is written <code>top-base</code> and a survey station <code>depth inclination azimuth</code>, several separated by <code>|</code>. <code>x</code> is the northing and <code>y</code> the easting; columns named <code>northing</code> and <code>easting</code> are read by their names. <code>kind</code> is free text; with no priority, a name with “drill” comes first, then “well file”, then “summary” or “table”. <code>crs</code> is the name of the first or second system under Tolerances and conversions, or an EPSG code. A <code>uwi</code> column, if there is one, goes into the export of accepted values. Commas or semicolons between columns; with semicolons a decimal comma is read too. Well names that differ only in case, spaces, dashes, leading zeros (W-04, w04, W 4) or Cyrillic and Latin letters that look alike (С-12, C-12) are read as one well and the page says so. Up to three documents per well. The tolerances are those of the form above. The file is read in this browser; nothing is sent anywhere.</p>
     <div class="btns" style="margin-bottom:8px">
       <button type="button" id="b-example">Put the example wells here</button>
       <button type="button" id="b-template">Download them as a template</button>
@@ -303,8 +305,8 @@
   </section>
 
   <h2 class="sec">Discrepancy register: the six example wells</h2>
-  <p class="exnote">Every discrepancy the page finds in the built-in set, with the values of the three documents, the type, a hint on what to check and a field for the geologist's decision. The CSV has one line per value: an id for each discrepancy, the value in each document, the value the rule gives, the status and the decision typed here. Decisions are kept in this browser only; nothing is sent anywhere.</p>
-  <p class="exnote"><b>Accepted values, ZIP:</b> what goes next into a database or a GIS. Wellheads, trajectory and tops as plain CSV with the unit in each column name (metres from the reference KB, measured depth, true north where the file says so; TVD, DX and DY by minimum curvature), a GeoPackage layer of the wellheads, the documents behind each value, and the OSDU or WITSML field of each column with a link to its schema. Every row says whether a decision is still pending on it; a decision typed in the register clears it. EPSG codes and system names: EPSG Dataset, owned by IOGP, <a href="https://epsg.org/terms-of-use.html">terms of use</a>; the WKT definitions of the five projected systems the page knows and their TOWGS84 numbers are as epsg.io writes them, not the EPSG Dataset verbatim, and CC BY 4.0 does not cover them. The GeoPackage writer was checked with SQLite against GeoPackage 1.3 on two sample exports, not opened in GDAL, QGIS or ArcGIS. The import windows of Petrel, Kingdom and DecisionSpace were not checked: their documentation is not open.</p>
+  <p class="exnote">Every discrepancy the page finds in the built-in set, with the values of the three documents, the type, a hint on what to check and a field for the geologist's decision. The CSV has one line per value: an id for each discrepancy, the value in each document, the value the rule gives, the status and the decision typed here. Decisions are kept in this browser only; nothing is sent anywhere. New in v1.9: a decision belongs to the values it was made for, so decisions typed before this version have to be typed once more.</p>
+  <p class="exnote"><b>Accepted values, ZIP:</b> what goes next into a database or a GIS. Wellheads, trajectory and tops as plain CSV with the unit in each column name (metres from the reference KB, measured depth, true north where the file says so; TVD, DX and DY by minimum curvature), a GeoPackage layer of the wellheads, the documents behind each value and the OSDU or WITSML field of each column with a link to its schema. Every row says whether a decision is still pending on it; a decision typed in the register clears it but does not change the value. If you keep the value of another document, change it in the file by hand. EPSG codes and system names: EPSG Dataset, owned by IOGP, <a href="https://epsg.org/terms-of-use.html">terms of use</a>; the WKT definitions of the five projected systems the page knows and their TOWGS84 numbers are as epsg.io writes them, not the EPSG Dataset verbatim. CC BY 4.0 does not cover them. The GeoPackage writer was checked with SQLite against GeoPackage 1.3 on two sample exports, not opened in GDAL, QGIS or ArcGIS. The import windows of Petrel, Kingdom and DecisionSpace were not checked: their documentation is not open.</p>
   <div class="regtools"><span id="ex-sum"></span><button type="button" id="csv-ex">Download CSV</button><button type="button" id="zip-ex">Accepted values, ZIP</button></div>
   <div id="reg-ex"></div>
 
@@ -323,10 +325,10 @@
         <li>TVD is worked out by minimum curvature from a vertical start at the KB; below the last station it is continued in a straight line at that station's inclination. With no survey the check takes the well as vertical; the export leaves TVD and TVDSS empty.</li>
         <li>Survey stations are lined up by depth, not by their order in the list. Where one document has a station and another has none at that depth, the other's value is interpolated along the arc between its own stations and shown with ≈; only the document's own stations can be flagged. Above a document's first station nothing is compared, so a sidetrack survey that starts at its tie-in point lines up from there. Azimuths are not compared at stations below 3° inclination, where they mean little.</li>
         <li>The tolerances suit copies of one record. Between real archives a core-to-log shift of 1 to 5 m is normal: raise the depth tolerance, or read such a difference as a shift. A one-digit difference below 10 m is not read as a typing error: it is a re-measurement as often.</li>
-        <li>Driller's against logger's depth, and TD against a plugged-back or current bottom, have no type of their own: they show as a constant shift or as a TD no rule fits, with a hint.</li>
+        <li>Driller's against logger's depth and TD against a plugged-back or current bottom have no type of their own: they show as a constant shift or as a TD no rule fits, with a hint.</li>
         <li>The rules are tried in order and a value gets the first type that fits. Two causes in one value, such as feet and a typing error, are named as one.</li>
         <li>A rule for a whole document (feet, ground level, magnetic north) needs at least three values in common with another document and holds when at least 80 % of them fit.</li>
-        <li>The reference is the value two documents agree on. Where no two agree, as with two documents that differ, the document first in the order of priority is the reference: the priority given in the form or the table, or else the name (drilling report, then well file, then summary table). A summary table typed from the well file repeats its errors, and two copies of one error outvote the original: where the record is the odd one on a typing error, a pick, a core or a difference no rule fits, the hint says so. The order of priority is the geologist's call; the page only applies it.</li>
+        <li>The reference is the value two documents agree on. Where no two agree, as with two documents that differ, the document first in the order of priority is the reference: the priority given in the form or the table, or else the name (drilling report, then well file, then summary table). A summary table typed from the well file repeats its errors. Two copies of one error outvote the original: where the record is the odd one on a typing error, a pick, a core or a difference no rule fits, the hint says so. The order of priority is the geologist's call; the page only applies it.</li>
         <li>One well at a time in the form, up to five survey stations, three horizons and two core intervals. The table takes any number of wells, stations, horizons and core intervals, with up to three documents per well.</li>
       </ul>
     </details>
@@ -340,8 +342,8 @@
       <li>The same for azimuths, at stations of 3° inclination or more: if every station differs by the declination, the survey is to magnetic north; if by another single angle, the north reference is for the geologist to find. Then the surveys are lined up by depth: at each station of any document the others give their own station or a value interpolated between theirs. If they agree at the top and part below, with different TDs, one document may describe a second bore.</li>
       <li>Then value by value. Where two documents agree, the third is compared with them; where none agree, the one first in the order of priority is the reference. The first rule that fits gives the type. What fits no rule is left to the geologist as "no rule fits".</li>
       <li>KB and GL that differ are judged last, once units, datum and bore are known: in feet with the rest of a document in feet, the KB of another rig when the depths differ by just that much, the KB of the rig that drilled a second bore, or else a typing error or no rule.</li>
-      <li>Tops are checked against KB − TVD, TVD − KB (subsea), TVD itself, and elevations worked out wrongly from measured depth or from GL, with TVD from the survey by minimum curvature. Measured depth would be wrong in a deviated well.</li>
-      <li>Every discrepancy is listed once per document and type, with all the values it covers.</li>
+      <li>Tops are checked against KB − TVD, TVD − KB (subsea), TVD itself and elevations worked out wrongly from measured depth or from GL, with TVD from the survey by minimum curvature. Measured depth would be wrong in a deviated well.</li>
+      <li>A systematic cause is listed once per document, with all the values it covers. A typing error, a pick or a value no rule fits has its own line and its own decision; X and Y go together.</li>
     </ol>
   </details>
 
@@ -356,12 +358,14 @@
     <div class="tablewrap"><table id="checks"></table></div>
   </details>
 
+  <p class="exnote" style="margin-top:20px"><b>Next:</b> this page compares documents. It does not check a search system that answers from them. For that, use <a href="https://maxim-balaguroff.github.io/how-sure/07-library-acceptance/library-acceptance.html">tool 07</a>.</p>
+
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=06" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=06" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no data of real wells or fields.</span>
     <span>Built with AI assistance; the geology and the checks are mine.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -398,20 +402,20 @@ const TYPES = {
 const ORDER = ["crs", "swap", "zone", "datum", "feet", "magnetic", "flip", "elev", "typo", "pick", "core", "sidetrack", "shift", "azoff", "crs_unknown", "other"];
 const LOW_INC = 3;   // below this inclination, in degrees, an azimuth means little and is not compared
 const RULES = {
-  crs: ["The systems differ, and once converted the points agree within the tolerance.", "Keep one system in the database; record where the transformation came from."],
-  swap: ["X of one document equals Y of the other, and the other way round.", "Fix the column order at import; check the other wells from the same source."],
-  zone: ["The northing agrees and the easting differs by a whole number of millions of metres: the Gauss–Krüger zone number is written in front of the easting in one document and left out in another.", "Keep one convention in the database, with or without the zone number, and record which."],
+  crs: ["The systems differ; once converted the points agree within the tolerance.", "Keep one system in the database; record where the transformation came from."],
+  swap: ["X of one document equals Y of the other and vice versa.", "Fix the column order at import; check the other wells from the same source."],
+  zone: ["The northing agrees and the easting differs by a whole number of millions of metres: the Gauss–Krüger zone number is written in front of the easting in one document and left out in another.", "Keep one convention in the database (with or without the zone number) and record which."],
   flip: ["At least 80 % of the azimuths at " + LOW_INC + "° inclination or more (three or more compared) differ by 180°.", "Check the header of the original sheet (back bearings, or bearings from south); add 180° once confirmed."],
-  datum: ["At least 80 % of the document's depths are shallower by KB − GL, or the document says GL; or the document gives its own KB and its depths differ by just that much.", "Bring all depths to one datum; check which datum the logs were recorded from, and keep both KBs."],
+  datum: ["At least 80 % of the document's depths are shallower by KB − GL, or the document says GL; or the document gives its own KB and its depths differ by just that much.", "Bring all depths to one datum; check which datum the logs were recorded from and keep both KBs."],
   feet: ["At least 80 % of the document's depths, times 0.3048, equal those of another document. Its KB and GL go with it when they too agree once converted.", "Convert; check whether the elevations of that document are in feet too."],
   magnetic: ["At least 80 % of the azimuths at " + LOW_INC + "° inclination or more (three or more compared) differ from true by the declination (magnetic = true − declination, east positive), or the document says magnetic.", "Correct with the declination for the year and place of the survey."],
   elev: ["The value equals KB − TVD, TVD − KB (subsea, TVDSS), TVD itself, or an elevation worked out from measured depth or from GL; TVD from the survey.", "Store one kind; convert through TVD, not measured depth."],
   typo: ["The values differ in one digit, two neighbouring digits are swapped, or one digit is missing; for depths and coordinates the difference is 10 m or more.", "Confirm against the original page or scan before correcting."],
-  pick: ["A top differs by more than the tolerance but within the pick window, and no rule above fits.", "Choose the correlation; record who picked it and when."],
+  pick: ["A top differs by more than the tolerance but within the pick window; no rule above fits.", "Choose the correlation; record who picked it and when."],
   core: ["The core interval lies below the agreed TD.", "Either the core depth or the TD is wrong: check the core run sheet and the TD records (driller's, logger's, plugged-back, before deepening)."],
-  sidetrack: ["The surveys, lined up by depth, agree at the top and part below, and the TDs differ. A KB of its own goes with it.", "Decide whether it is a second bore or a re-survey of the same hole; if a second bore, split the record and assign tops and core to it."],
-  shift: ["At least 80 % of the document's depths are off by one amount, and it is not KB − GL.", "Find the datum first: driller's or logger's depth, the KB of another rig, the casing flange. Then convert."],
-  azoff: ["At least 80 % of the azimuths at " + LOW_INC + "° inclination or more (three or more compared) are off by one angle, and it is not the declination.", "Check for grid north (convergence) or another declination; correct once the north reference is known."],
+  sidetrack: ["The surveys, lined up by depth, agree at the top and part below; the TDs differ. A KB of its own goes with it.", "Decide whether it is a second bore or a re-survey of the same hole; if a second bore, split the record and assign tops and core to it."],
+  shift: ["At least 80 % of the document's depths are off by one amount and it is not KB − GL.", "Find the datum first: driller's or logger's depth, the KB of another rig, the casing flange. Then convert."],
+  azoff: ["At least 80 % of the azimuths at " + LOW_INC + "° inclination or more (three or more compared) are off by one angle and it is not the declination.", "Check for grid north (convergence) or another declination; correct once the north reference is known."],
   crs_unknown: ["The systems differ and no transformation between them is given.", "Ask the survey department for the transformation."],
   other: ["No rule explains the difference.", "Compare with the original pages; decide which value to keep."]
 };
@@ -572,8 +576,8 @@ function checkWell(docs, S) {
       // the zone number of the Gauss–Krüger zone in front of the easting (Y), or left out: a whole number of millions of metres
       const zd = d.y - r[1], zn = Math.round(zd / 1e6);
       if (near(d.x, r[0], S.tol_xy) && zn !== 0 && Math.abs(zn) <= 60 && near(zd, zn * 1e6, S.tol_xy)) { hit(k, "zone", "y", { zone: zn, from: own, to: rc, right: r[1] }); return; }
-      if (near(d.x, r[0], S.tol_xy) && oneDigit(d.y, Math.round(r[1] * 10) / 10, 10)) { hit(k, "typo", "y", { right: r[1], pair: V.pair }); return; }
-      if (near(d.y, r[1], S.tol_xy) && oneDigit(d.x, Math.round(r[0] * 10) / 10, 10)) { hit(k, "typo", "x", { right: r[0], pair: V.pair }); return; }
+      if (near(d.x, r[0], S.tol_xy) && oneDigit(d.y, Math.round(r[1] * 10) / 10, 10)) { hit(k, "typo", "y", { right: r[1], ref: ref.v[1], sys: own !== rc ? own : "", pair: V.pair }); return; }
+      if (near(d.y, r[1], S.tol_xy) && oneDigit(d.x, Math.round(r[0] * 10) / 10, 10)) { hit(k, "typo", "x", { right: r[0], ref: ref.v[0], sys: own !== rc ? own : "", pair: V.pair }); return; }
       const dd = Math.hypot(d.x - r[0], d.y - r[1]);
       hit(k, "other", "x", { dd: dd, unit: "m" }); hit(k, "other", "y", {});
     });
@@ -582,18 +586,6 @@ function checkWell(docs, S) {
   // elevations of the rotary table (KB) and of the ground (GL): the reference now, the odd ones judged at the end,
   // once it is known whether their document is in feet, from its own KB, or a second bore
   const elevRef = {}, elevOdd = [];
-  ["kb", "gl"].forEach(function (f) {
-    const L = [];
-    docs.forEach(function (d, k) { if (isNum(d[f])) L.push({ k: k, v: d[f] }); });
-    if (!L.length) { elevRef[f] = null; return; }
-    if (L.length === 1) { elevRef[f] = L[0].v; keep(f, L, null); return; }
-    const V = vote(L, function (a, b) { return near(a, b, S.tol_elev); }, function (k) { return rk[k]; });
-    elevRef[f] = V.ref.v; keep(f, L, V);
-    L.forEach(function (e) { if (e.k !== V.ref.k && V.odd.indexOf(e) < 0) { const g = Math.abs(e.v - V.ref.v); if (g > 0 && g <= S.tol_elev) small++; } });
-    V.odd.forEach(function (e) { elevOdd.push({ k: e.k, f: f, v: e.v, ref: V.ref.v, pair: V.pair }); });
-  });
-  const kb = elevRef.kb, h = isNum(elevRef.kb) && isNum(elevRef.gl) ? elevRef.kb - elevRef.gl : 0;
-
   // depths of each document as one list of named values (survey stations are compared by depth further down)
   const depthsOf = function (d) {
     const o = {};
@@ -603,6 +595,28 @@ function checkWell(docs, S) {
     return o;
   };
   const raw = docs.map(depthsOf);
+  // a document in feet: its depths × 0.3048 are those of another one. Known before the vote on KB and GL, so that feet do not become the reference
+  const inFeet = raw.map(function (o, j) {
+    return raw.some(function (p, i) {
+      const q = i === j ? [] : Object.keys(o).filter(function (key) { return key in p && p[key] >= 0 && o[key] >= 0; });
+      return q.length >= 3 && q.filter(function (key) { return near(o[key] * FT, p[key], S.tol_depth); }).length / q.length >= 0.8;
+    });
+  });
+  ["kb", "gl"].forEach(function (f) {
+    const L = [];
+    docs.forEach(function (d, k) { if (isNum(d[f])) L.push({ k: k, v: d[f] }); });
+    if (!L.length) { elevRef[f] = null; return; }
+    if (L.length === 1) { elevRef[f] = L[0].v; keep(f, L, null); return; }
+    let V = vote(L, function (a, b) { return near(a, b, S.tol_elev); }, function (k) { return rk[k]; });
+    // the reference is in feet and another document gives the same elevation in metres: that one is the reference
+    const m = inFeet[V.ref.k] ? L.filter(function (x) { return !inFeet[x.k] && near(V.ref.v * FT, x.v, S.tol_elev); })[0] : null;
+    if (m) V = { ref: m, odd: L.filter(function (x) { return !near(x.v, m.v, S.tol_elev); }), pair: false };
+    elevRef[f] = V.ref.v; keep(f, L, V);
+    L.forEach(function (e) { if (e.k !== V.ref.k && V.odd.indexOf(e) < 0) { const g = Math.abs(e.v - V.ref.v); if (g > 0 && g <= S.tol_elev) small++; } });
+    V.odd.forEach(function (e) { elevOdd.push({ k: e.k, f: f, v: e.v, ref: V.ref.v, pair: V.pair }); });
+  });
+  const kb = elevRef.kb, h = isNum(elevRef.kb) && isNum(elevRef.gl) ? elevRef.kb - elevRef.gl : 0;
+
   const conv1 = docs.map(function (d) { return d.datum === "GL" && h > 0 ? "GLs" : null; });
   const base = raw.map(function (o, k) { const b = {}; for (const q in o) b[q] = conv1[k] ? o[q] + h : o[q]; return b; });
   const depthConv = conv1.slice();
@@ -621,7 +635,8 @@ function checkWell(docs, S) {
       if (sf >= 0.8) { ft = true; info = { n: q.filter(function (key) { return near(raw[j][key] * FT, base[i][key], S.tol_depth); }).length, m: q.length }; }
       if (sg >= 0.8) { gl = true; if (!info) info = { n: q.filter(function (key) { return near(raw[j][key] + h, base[i][key], S.tol_depth); }).length, m: q.length }; }
     }
-    if (!agrees) { depthConv[j] = ft ? "ft" : (gl ? "GL" : null); if (depthConv[j]) fitInfo[j] = info; }
+    depthConv[j] = ft ? "ft" : !agrees && gl ? "GL" : null;      // feet also when two documents in feet agree with each other
+    if (depthConv[j]) fitInfo[j] = info;
   }
   // second pass, with feet and ground level converted: one other amount for every depth of a document.
   // If it equals the difference between the document's own KB and the reference KB, the depths are from that KB (another rig)
@@ -648,7 +663,7 @@ function checkWell(docs, S) {
   const fromM = function (k, v) { const c = depthConv[k]; return c === "ft" ? v / FT : (c === "shift" || c === "KBk") ? v + shiftBy[k] : c ? v - h : v; };
   const convType = function (k) { return depthConv[k] === "ft" ? "feet" : depthConv[k] === "shift" ? "shift" : "datum"; };
 
-  // surveys in metres from the reference KB; magnetic ones, and ones turned by another angle, brought to true north
+  // surveys in metres from the reference KB; magnetic ones and ones turned by another angle, brought to true north
   const sv = docs.map(function (d, k) { return d.survey && d.survey.length ? d.survey.map(function (s) { return [toM(k, s[0]), s[1], s[2]]; }) : null; });
   // the other document's direction at a station's depth: its own station there, or interpolated between its stations
   const at = function (i, md) {
@@ -680,7 +695,7 @@ function checkWell(docs, S) {
     mag[j] = !agrees && fits;
   }
   // second pass, with magnetic surveys corrected: one other angle at every station (grid north, another declination, 180°).
-  // Documents lower in the order of priority are looked at first, and a survey already turned is compared turned,
+  // Documents lower in the order of priority are looked at first and a survey already turned is compared turned,
   // so that with two surveys only the lower one is flagged
   const byRank = docs.map(function (d, k) { return k; }).sort(function (a, b) { return rk[b] - rk[a] || a - b; });
   byRank.forEach(function (j) {
@@ -721,7 +736,7 @@ function checkWell(docs, S) {
   const tdVote = tdList.length >= 2 ? vote(tdList, function (a, b) { return near(a, b, S.tol_depth); }, function (k) { return rk[k]; }) : { ref: tdList[0] || null, odd: [], pair: false };
   const tdRef = tdVote.ref && !tdVote.pair ? tdVote.ref.v : null;
 
-  // a second bore under the same number: two surveys agree from the top, part below, and the TDs differ
+  // a second bore under the same number: two surveys agree from the top and part below; the TDs differ
   const side = {};
   for (let j = 0; j < n; j++) for (let i = 0; i < j; i++) {
     if (!sv[i] || !sv[j] || !isNum(docs[i].td) || !isNum(docs[j].td)) continue;
@@ -801,6 +816,8 @@ function checkWell(docs, S) {
     const V = L.length >= 2 ? vote(L, same, rankOfK) : { ref: L[0], odd: [], pair: true };
     if (!V.ref) return;
     V.odd = V.odd.concat(Le);
+    // the reference is a converted value and another document holds it as written: take that one, so that every converted document is named
+    if (!V.pair && depthConv[V.ref.k]) { const m = L.filter(function (e) { return V.odd.indexOf(e) < 0 && !depthConv[e.k]; })[0]; if (m) V.ref = m; }
     if (kind !== "core") keep(key, L0, V);
     const oddK = V.odd.map(function (e) { return e.k; });
     if (!V.pair) {
@@ -823,7 +840,7 @@ function checkWell(docs, S) {
       if ((k in side) && atV > side[k].low + S.tol_depth) { hit(k, "sidetrack", key, side[k]); return; }
       if (kind === "td") {
         const right = fromM(k, refV);
-        hit(k, oneDigit(docs[k].td, Math.round(right * 10) / 10, 10) ? "typo" : "other", key, { right: right, pair: V.pair, dd: Math.abs(e.v - refV), unit: "m" });
+        hit(k, oneDigit(docs[k].td, Math.round(right * 10) / 10, 10) ? "typo" : "other", key, { right: right, ref: refV, pair: V.pair, dd: Math.abs(e.v - refV), unit: "m" });
       } else if (kind === "top") {
         let rv = docs[k].tops[+key.slice(3)];
         if (V.pair && rawOf(V.ref.k, key) < 0 && rv >= 0) { k = V.ref.k; rv = rawOf(k, key); refV = e.v; }
@@ -836,14 +853,14 @@ function checkWell(docs, S) {
         const kd = kinds.filter(function (x) { return near(rv, x[1], S.tol_depth); })[0];
         if (kd) hit(k, "elev", key, { kind: kd[0], el: isNum(kb) ? kb - t : null, tvd: t, md: refV, naive: isNum(kb) ? kb - refV : null, gl: gl });
         else if (Math.abs(toM(k, rv) - refV) <= S.window + 1e-9) hit(k, "pick", key, { dd: Math.abs(toM(k, rv) - refV), pair: V.pair, ref: refV });
-        else if (oneDigit(rv, Math.round(fromM(k, refV) * 10) / 10, 10)) hit(k, "typo", key, { right: fromM(k, refV), pair: V.pair });
+        else if (oneDigit(rv, Math.round(fromM(k, refV) * 10) / 10, 10)) hit(k, "typo", key, { right: fromM(k, refV), ref: refV, pair: V.pair });
         else hit(k, "other", key, { dd: Math.abs(toM(k, rv) - refV), unit: "m", pair: V.pair });
       } else if (kind === "core") {
-        const lim = tdRef != null ? tdRef : toM(k, docs[k].td);
+        const lim = tdRef != null ? tdRef : isNum(docs[k].td) ? toM(k, docs[k].td) : null;
         if (isNum(lim) && (e.v[1] > lim + S.tol_depth || e.v[0] > lim + S.tol_depth)) { hit(k, "core", key, { td: lim, a: e.v[0], b: e.v[1], pair: V.pair }); return; }
         const ra = fromM(k, refV[0]), rb = fromM(k, refV[1]), o = docs[k].core[+key.slice(4)];
         const ty = (near(o[0], ra, S.tol_depth) && oneDigit(o[1], Math.round(rb * 10) / 10, 10)) || (near(o[1], rb, S.tol_depth) && oneDigit(o[0], Math.round(ra * 10) / 10, 10));
-        hit(k, ty ? "typo" : "other", key, { right: null, pair: V.pair, dd: Math.max(Math.abs(e.v[0] - refV[0]), Math.abs(e.v[1] - refV[1])), unit: "m" });
+        hit(k, ty ? "typo" : "other", key, { right: null, core: [ra, rb], refC: refV, pair: V.pair, dd: Math.max(Math.abs(e.v[0] - refV[0]), Math.abs(e.v[1] - refV[1])), unit: "m" });
       }
     });
   }
@@ -899,11 +916,13 @@ function oneDocFlags(d, tol) {
   return bad;
 }
 
-// group the hits by document and type; one group is one discrepancy
+// group the hits by document and type; one group is one discrepancy. A systematic cause covers every value it explains;
+// a typing error, a pick and a value no rule fits are each a question of their own (X with Y, the stations of a survey together)
+function ownPart(t, f) { return ["typo", "pick", "other"].indexOf(t) < 0 ? "" : f === "x" || f === "y" ? "xy" : t === "other" && f.slice(0, 2) === "st" ? "st" : f; }
 function groupHits(well, docs, res, S) {
-  const G = [], idx = {};
+  const G = [], idx = {}, many = {}, nth = {};
   res.hits.forEach(function (hh) {
-    const key = hh.doc + "|" + hh.type;
+    const key = hh.doc + "|" + hh.type + "|" + ownPart(hh.type, hh.field);
     if (!(key in idx)) { idx[key] = G.length; G.push({ well: well, doc: hh.doc, type: hh.type, fields: [], notes: [] }); }
     const g = G[idx[key]];
     if (g.fields.indexOf(hh.field) < 0) { g.fields.push(hh.field); g.notes.push(hh.note); }
@@ -912,8 +931,13 @@ function groupHits(well, docs, res, S) {
     const fl = oneDocFlags(docs[g.doc], S.tol_depth);
     g.seen = g.fields.some(function (f) { return fl[f]; });
     g.hint = hintOf(g, docs, res.info, S); g.S = S; g.info = res.info;
+    // a decision belongs to these values: other values, another decision
+    g.sig = g.fields.map(function (f) { return docs.map(function (d) { return plain(d, f); }).join("/"); }).join(";");
   });
   G.sort(function (a, b) { return a.doc - b.doc || ORDER.indexOf(a.type) - ORDER.indexOf(b.type); });
+  // several of one type in one document: the id gets a number
+  G.forEach(function (g) { const k = g.doc + "|" + g.type; many[k] = (many[k] || 0) + 1; });
+  G.forEach(function (g) { const k = g.doc + "|" + g.type; if (many[k] > 1) g.nth = nth[k] = (nth[k] || 0) + 1; });
   return G;
 }
 
@@ -945,43 +969,52 @@ function hintOf(g, docs, info, S) {
   const base = (function () {
     switch (g.type) {
       case "crs": return "The same point in " + N.from + " and " + N.to + ". Converted to " + N.to + " it is " + fx(N.cx) + ", " + fx(N.cy) + ", " + N.dd.toFixed(1) + " m from the other documents. Keep one system in the database and record where the transformation came from.";
-      case "crs_unknown": return N.from + " against " + N.to + ", and no transformation between them is given. Ask the survey department for it before comparing.";
+      case "crs_unknown": return N.from + " against " + N.to + ". No transformation between them is given. Ask the survey department for it before comparing.";
       case "swap": return "X and Y are swapped: this document puts easting first. Fix the column order at import and check the other wells from the same source.";
-      case "zone": return "The northing agrees; the easting differs by exactly " + Math.abs(N.zone) + " 000 000 m: " + (N.zone > 0 ? "this document writes the zone number " + N.zone + " in front of the easting, and the others leave it out" : "this document leaves out the zone number " + (-N.zone) + " that the others write in front of the easting") + (N.from !== N.to ? " (" + N.from + " here, converted to " + N.to + " for the comparison)" : "") + ". Without it the easting is " + fx(N.right) + " m. Keep one convention in the database and record which.";
+      case "zone": return "The northing agrees; the easting differs by exactly " + Math.abs(N.zone) + " 000 000 m: " + (N.zone > 0 ? "this document writes the zone number " + N.zone + " in front of the easting and the others leave it out" : "this document leaves out the zone number " + (-N.zone) + " that the others write in front of the easting") + (N.from !== N.to ? " (" + N.from + " here, converted to " + N.to + " for the comparison)" : "") + ". Without it the easting is " + fx(N.right) + "\u00a0m. Keep one convention in the database and record which.";
       case "flip": return "Azimuths differ by 180° at every station from " + LOW_INC + "° inclination down: the survey looks written in the opposite direction (back bearings, or bearings measured from south). Check the header of the original sheet, then add 180°.";
       case "datum": {
         const hh = info.h.toFixed(1);
         if (N.conv === "GLs") return "Depths in this document are measured from ground level, as it says. Add KB − GL = " + hh + " m to bring them to KB. Check which datum the logs were recorded from.";
         if (N.conv === "KBk") {
           const a = Math.abs(N.by).toFixed(1);
-          return "This document gives its own KB, " + f1(N.kbOwn) + " m against " + f1(N.kbRef) + " m in the others, and its depths are " + a + " m " + (N.by > 0 ? "deeper" : "shallower") + (N.fit ? " in " + N.fit.n + " of " + N.fit.m + " values" : "") + ": the same difference. The depths are from the rotary table of another rig. " + (N.by > 0 ? "Subtract " : "Add ") + a + " m to bring them to the KB of the database, and keep both KBs in the record.";
+          return "This document gives its own KB, " + f1(N.kbOwn) + " m against " + f1(N.kbRef) + " m in the others. Its depths are " + a + " m " + (N.by > 0 ? "deeper" : "shallower") + (N.fit ? " in " + N.fit.n + " of " + N.fit.m + " values" : "") + ": the same difference. The depths are from the rotary table of another rig. " + (N.by > 0 ? "Subtract " : "Add ") + a + " m to bring them to the KB of the database and keep both KBs in the record.";
         }
         return "Depths are " + hh + " m (KB − GL) shallower than in the other documents" + (N.fit ? ", in " + N.fit.n + " of " + N.fit.m + " values" : "") + (N.label ? ", although the document says " + N.label : "") + ". They look measured from ground level, or from another datum " + hh + " m lower. Check the datum, then add " + hh + " m.";
       }
       case "shift": {
         const D = N.by, a = Math.abs(D).toFixed(1);
-        return "Depths are " + a + " m " + (D > 0 ? "deeper" : "shallower") + " than in the other documents" + (N.fit ? ", in " + N.fit.n + " of " + N.fit.m + " values" : "") + ", and " + a + " m is not KB − GL. One shift for the whole document: driller's against logger's depth, the KB of another rig, or depths from the casing flange. Find the datum before converting; the values below assume " + (D > 0 ? "subtracting " : "adding ") + a + " m.";
+        return "Depths are " + a + " m " + (D > 0 ? "deeper" : "shallower") + " than in the other documents" + (N.fit ? ", in " + N.fit.n + " of " + N.fit.m + " values" : "") + "; " + a + " m is not KB − GL. One shift for the whole document: driller's against logger's depth, the KB of another rig, or depths from the casing flange. Find the datum before converting; the values below assume " + (D > 0 ? "subtracting " : "adding ") + a + " m.";
       }
       case "feet": {
         const el = g.fields.some(function (f) { return f === "kb" || f === "gl"; });
-        return "Depths are in feet: TD " + f1(d.td) + " ft is " + f1(d.td * FT) + " m. Multiply by 0.3048 and they agree with the other documents." + (el ? " KB and GL are in feet too: " + f1(d.kb) + " ft is " + f1(d.kb * FT) + " m." : " Check whether the elevations of this document are in feet too.");
+        // the example is a depth that does fit: TD when it is one of them, else the first station, top or core
+        const q = g.fields.indexOf("td") >= 0 ? "td" : g.fields.filter(function (f) { return f !== "kb" && f !== "gl"; })[0] || "", at = q.slice(0, 2), F = N.fit;
+        const v = q === "td" ? d.td : at === "st" ? d.survey[+q.slice(2)][0] : at === "to" ? d.tops[+q.slice(3)] : at === "co" ? d.core[+q.slice(4)][0] : null;
+        return "Depths are in feet" + (isNum(v) ? ": " + { td: "TD", st: "the station at", to: "the top at", co: "the core at" }[at] + " " + f1(v) + " ft is " + f1(v * FT) + " m" : "") + ". Multiply by 0.3048 and " +
+          (!F || F.n === F.m ? "they agree with the other documents." : F.n + " of the " + F.m + " values compared agree with another document; the rest are listed apart.") + (el ? " KB and GL are in feet too: " + f1(d.kb) + " ft is " + f1(d.kb * FT) + " m." : " Check whether the elevations of this document are in feet too.");
       }
       case "sidetrack": {
         const kbNote = isNum(N.kbOwn) && isNum(N.kbRef) && Math.abs(N.kbOwn - N.kbRef) > S.tol_elev
-          ? " Its KB is " + f1(N.kbOwn) + " m against " + f1(N.kbRef) + " m: the rig that drilled it stood " + Math.abs(N.kbRef - N.kbOwn).toFixed(1) + " m " + (N.kbOwn < N.kbRef ? "lower" : "higher") + ", and its depths are from that KB. Keep both KBs; bring depths to one before comparing them."
+          ? " Its KB is " + f1(N.kbOwn) + " m against " + f1(N.kbRef) + " m: the rig that drilled it stood " + Math.abs(N.kbRef - N.kbOwn).toFixed(1) + " m " + (N.kbOwn < N.kbRef ? "lower" : "higher") + " and its depths are from that KB. Keep both KBs; bring depths to one before comparing them."
           : " Confirm the KB of the rig that drilled it: it often differs from the first one.";
-        return "Looks like a second bore under the same number: the surveys agree down to " + f1(N.low) + " m and part before " + f1(N.high) + " m, and the TDs differ. The same pattern fits a re-survey of the same hole (a gyro run, say) with a driller's against logger's TD: check before splitting. If it is a second bore, split the record, assign tops and core to the bore they were taken in, and confirm the kick-off depth." + kbNote;
+        return "Looks like a second bore under the same number: the surveys agree down to " + f1(N.low) + " m and part before " + f1(N.high) + " m; the TDs differ. The same pattern fits a re-survey of the same hole (a gyro run, say) with a driller's against logger's TD: check before splitting. If it is a second bore, split the record, confirm the kick-off depth and assign tops and core to the bore they were taken in." + kbNote;
       }
-      case "magnetic": return "Azimuths are " + Math.abs(S.decl).toFixed(1) + "° " + (S.decl >= 0 ? "smaller" : "larger") + " at every station" + (N.stated ? ", and the document says magnetic" : "") + ": this survey looks to magnetic north. True = magnetic + declination (east positive; " + S.decl.toFixed(1) + "° here); use the declination for the year and place of the survey. If the database is in grid north: grid = magnetic + declination − convergence (convergence positive east of the central meridian, northern hemisphere).";
-      case "azoff": return "Azimuths differ by " + Math.abs(N.off).toFixed(1) + "° at every station from " + LOW_INC + "° inclination down, and that is not the declination (" + S.decl.toFixed(1) + "°). The survey may be to grid north (the convergence), or corrected with another declination. Find the north reference before correcting.";
+      case "magnetic": return "Azimuths are " + Math.abs(S.decl).toFixed(1) + "° " + (S.decl >= 0 ? "smaller" : "larger") + " at every station" + (N.stated ? " and the document says magnetic" : "") + ": this survey looks to magnetic north. True = magnetic + declination (east positive; " + S.decl.toFixed(1) + "° here); use the declination for the year and place of the survey. If the database is in grid north: grid = magnetic + declination − convergence (convergence positive east of the central meridian, northern hemisphere).";
+      case "azoff": return "Azimuths differ by " + Math.abs(N.off).toFixed(1) + "° at every station from " + LOW_INC + "° inclination down. That is not the declination (" + S.decl.toFixed(1) + "°). The survey may be to grid north (the convergence), or corrected with another declination. Find the north reference before correcting.";
       case "elev": {
         const what = { el: "elevations (KB − TVD)", sub: "depths below sea level (TVDSS, TVD − KB)", tvd: "true vertical depths (TVD)", naive: "elevations worked out from measured depth (KB − MD), without the correction for the deviation", gl: "elevations from ground level (GL − TVD)" }[N.kind];
-        return "These tops are " + what + ", not measured depths. At " + f1(N.md) + " m measured depth TVD is " + f1(N.tvd) + " m" + (N.el != null ? ", so KB − TVD is " + f1(N.el) : "") + ". Convert through TVD from the survey" + (N.kind === "naive" || N.kind === "gl" ? ", and recompute: these elevations are off by " + Math.abs((N.kind === "naive" ? N.naive : N.gl - N.tvd) - N.el).toFixed(1) + " m" : "") + ".";
+        return "These tops are " + what + ", not measured depths. At " + f1(N.md) + " m measured depth TVD is " + f1(N.tvd) + " m" + (N.el != null ? ", so KB − TVD is " + f1(N.el) : "") + ". Convert through TVD from the survey" + (N.kind === "naive" || N.kind === "gl" ? " and recompute: these elevations are off by " + Math.abs((N.kind === "naive" ? N.naive : N.gl - N.tvd) - N.el).toFixed(1) + " m" : "") + ".";
       }
-      case "typo": return N.pair ? "The values differ in one digit, and no two documents agree. Check them against the original pages." : "The value differs in one digit from " + fx(N.right) + ", on which the other documents agree. Probably a typing error: confirm against the original page before correcting.";
+      case "typo": {
+        if (N.pair) return "The values differ in one digit and no two documents agree. Check them against the original pages.";
+        const f = g.fields[0], c = f === "td" || f.slice(0, 3) === "top" || N.core ? info.conv[g.doc] : null;     // this document counts depths in feet or from another datum
+        const own = N.core ? f1(N.core[0]) + "–" + f1(N.core[1]) : c ? f1(N.right) : fx(N.right), all = N.core ? f1(N.refC[0]) + "–" + f1(N.refC[1]) : f1(N.ref);
+        return (N.core ? "The interval" : "The value") + " differs in one digit from " + own + (c ? (c === "ft" ? " ft" : " m") + " as this document counts depths. That is " + all + " m" : "") + ", on which the other documents agree" + (N.sys ? " once converted to " + N.sys : "") + ". Probably a typing error: confirm against the original page before correcting.";
+      }
       case "pick": {
         const cored = N.ref != null && docs.some(function (x) { return (x.core || []).some(function (c) { return c[0] - S.window <= N.ref && N.ref <= c[1] + S.window; }); });
-        return "Two versions of the same pick, " + N.dd.toFixed(1) + " m apart. Choose the correlation to use, record who picked it and when, and keep the other as history." + (cored ? " Core was taken near this top: the core description shows which pick it calibrates." : "");
+        return "Two versions of the same pick, " + N.dd.toFixed(1) + " m apart. Choose the correlation to use and record who picked it and when. Keep the other as history." + (cored ? " Core was taken near this top: the core description shows which pick it calibrates." : "");
       }
       case "core": return "The core interval " + f1(N.a) + "–" + f1(N.b) + " m lies below the agreed TD of " + f1(N.td) + " m. Either the core depth or the TD is wrong: the TD may be the driller's or the logger's, a plugged-back TD, or one from before the well was deepened. Check the core run sheet and the box labels against the TD records.";
       default: return "No rule explains the difference" + (N.dd != null ? " of " + N.dd.toFixed(1) + " " + (N.unit || "") : "") + "." + (g.fields.indexOf("td") >= 0 ? " TDs often differ for a reason: driller's against logger's depth, a plugged-back or current bottom, or a TD from before deepening. Check which TD each document gives." : "") + " Compare with the original pages and decide which value to keep.";
@@ -996,7 +1029,7 @@ function hintOf(g, docs, info, S) {
     return base + " With no two documents agreeing, the page took " + docName(docs[first], first) + " as the reference: it comes first in the order of priority.";
   }
   if (r[g.doc] === top && others.every(function (k) { return r[k] > top; })) {
-    return base + " This document comes first in the order of priority, and the documents that agree against it rank below it (" + others.map(function (k) { return docName(docs[k], k); }).join(", ") + "). If one was copied from the other, they share its errors: check the original before overruling the record.";
+    return base + " This document comes first in the order of priority. The documents that agree against it rank below it (" + others.map(function (k) { return docName(docs[k], k); }).join(", ") + "). If one was copied from the other, they share its errors: check the original before overruling the record.";
   }
   return base;
 }
@@ -1140,7 +1173,7 @@ function renderRegister(el, G, wells, tag, HZ) {
   let s = '<div class="reg-head"><span>Well</span><span>Document</span><span>Values</span><span>Type</span><span>What to check</span><span>Decision</span></div>';
   G.forEach(function (g, i) {
     const w = wells.filter(function (x) { return x.name === g.well; })[0], H = HZ || DATA.horizons;
-    const id = tag + "|" + g.well + "|" + g.doc + "|" + g.type;
+    const id = tag + "|" + g.well + "|" + g.doc + "|" + g.type + "|" + g.sig;
     const show = g.fields.slice(0, 3);
     let vals = "";
     show.forEach(function (f, i) {
@@ -1198,18 +1231,18 @@ function proposed(g, i, d) {
     case "magnetic": { const s = d.survey[+f.slice(2)]; return p(s[0]) + " / " + p(s[1]) + " / " + p((s[2] + S.decl) % 360); }
     case "azoff": { const s = d.survey[+f.slice(2)]; return p(s[0]) + " / " + p(s[1]) + " / " + p(((s[2] + N.off) % 360 + 360) % 360); }
     case "elev": return p(N.md);
-    case "typo": return N.right != null && !N.pair ? p(N.right) : "";
+    case "typo": if (N.pair) return ""; return N.core ? p(N.refC[0]) + " - " + p(N.refC[1]) : p(isNum(N.ref) ? N.ref : N.right);
     default: return "";
   }
 }
 function csvOf(G, wells, tag, HZ) {
   const q = function (v) { v = String(v == null ? "" : v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const run = "which-document v1.8, " + new Date().toISOString().slice(0, 10);
+  const run = "which-document v1.9, " + new Date().toISOString().slice(0, 10);
   const lines = [["discrepancy id", "run", "well", "document that differs", "field", "unit", "D1", "D2", "D3", "value in that document", "value by the rule", "type", "class", "tolerances", "hint", "status", "decision", "decided by", "decided on"].join(",")];
   G.forEach(function (g) {
     const w = wells.filter(function (x) { return x.name === g.well; })[0], d = w.docs[g.doc];
-    const id = (g.well + "-" + DOCS[g.doc] + "-" + g.type).replace(/\s+/g, "_");
-    const note = NOTES[tag + "|" + g.well + "|" + g.doc + "|" + g.type] || {};
+    const id = gid(g);
+    const note = NOTES[tag + "|" + g.well + "|" + g.doc + "|" + g.type + "|" + g.sig] || {};
     const S = g.S, tol = "xy " + S.tol_xy + " m; KB/GL " + S.tol_elev + " m; depth " + S.tol_depth + " m; inc " + S.tol_inc + "°; az " + S.tol_az + "°; window " + S.window + " m; decl " + S.decl + "°";
     g.fields.forEach(function (f, i) {
       const nt = g.notes[i];
@@ -1252,9 +1285,9 @@ function zoneNote(epsg, e) {
   const z = ZONE_EPSG[epsg];
   if (!z || !isNum(e)) return "";
   const has = Math.abs(e) >= 1e6;
-  if (has && z.prefix && Math.floor(Math.abs(e) / 1e6) !== z.zone) return "EPSG " + epsg + " is zone " + z.zone + ", and this easting starts with the zone number " + Math.floor(Math.abs(e) / 1e6) + ".";
+  if (has && z.prefix && Math.floor(Math.abs(e) / 1e6) !== z.zone) return "EPSG " + epsg + " is zone " + z.zone + " and this easting starts with the zone number " + Math.floor(Math.abs(e) / 1e6) + ".";
   if (has === z.prefix) return "";
-  return "EPSG " + epsg + " is the form " + (z.prefix ? "with" : "without") + " the zone number in front of the easting, and this easting is written " + (has ? "with" : "without") + " it" + (z.pair ? ": the code for this form is " + z.pair : "") + ".";
+  return "EPSG " + epsg + " is the form " + (z.prefix ? "with" : "without") + " the zone number in front of the easting. This easting is written " + (has ? "with" : "without") + " it" + (z.pair ? ": the code for this form is " + z.pair : "") + ".";
 }
 function depthM(info, k, v) { const c = info.conv[k]; return c === "ft" ? v * FT : (c === "shift" || c === "KBk") ? v - info.shiftBy[k] : c ? v + info.h : v; }
 // minimum curvature from a vertical start at the datum: TVD, DX (east) and DY (north) at every station
@@ -1273,7 +1306,7 @@ function mcPath(survey) {
   });
   return out;
 }
-function gid(g) { return (g.well + "-" + DOCS[g.doc] + "-" + g.type).replace(/\s+/g, "_"); }
+function gid(g) { return (g.well + "-" + DOCS[g.doc] + "-" + g.type + (g.nth ? "-" + g.nth : "")).replace(/\s+/g, "_"); }
 // which exported values a discrepancy touches: a station by its depth in metres from the reference KB; core below TD touches the TD
 function touched(g, docs, info) {
   const out = [];
@@ -1288,7 +1321,7 @@ function touched(g, docs, info) {
 // status of one value: agreed, one document, converted (a rule names the cause) or needs a choice; pending until each discrepancy on it has a decision
 function statusOf(gs, n, tag) {
   if (!gs.length) return { status: n >= 2 ? "agreed" : "one document", pending: false, ids: [], dec: [], date: "" };
-  const notes = gs.map(function (g) { return NOTES[tag + "|" + g.well + "|" + g.doc + "|" + g.type] || {}; });
+  const notes = gs.map(function (g) { return NOTES[tag + "|" + g.well + "|" + g.doc + "|" + g.type + "|" + g.sig] || {}; });
   const dec = []; notes.forEach(function (x) { if (x.text && dec.indexOf(x.text) < 0) dec.push(x.text); });
   return { status: gs.some(function (g) { return !TYPES[g.type].rule; }) ? "needs a choice" : "converted", pending: notes.some(function (x) { return !x.text; }),
     ids: gs.map(gid), dec: dec, date: notes.map(function (x) { return x.date || ""; }).sort().pop() };
@@ -1332,7 +1365,7 @@ function acceptedOf(w, G, info, S, tag, HZ) {
   const kb = elev("kb"), gl = elev("gl"), xy = val("xy");
   const F = {};
   ["xy", "kb", "gl", "td"].forEach(function (f) { if (A[f]) F[f] = statusOf(on[f] || [], A[f].n, tag); });
-  const hnote = Object.keys(info.side).map(function (k) { return lab(docs[+k], +k) + " may describe a second bore under this number (or a re-survey of the same hole): its survey is left out, and its other values are used only where no other document gives them. Once the geologist decides, add it by hand as its own bore or as a re-survey."; });
+  const hnote = Object.keys(info.side).map(function (k) { return lab(docs[+k], +k) + " may describe a second bore under this number (or a re-survey of the same hole): its survey is left out and its other values are used only where no other document gives them. Once the geologist decides, add it by hand as its own bore or as a re-survey."; });
   if (!isNum(kb)) hnote.push("No document gives the KB: depths are from the KB, its elevation is not known.");
   const head = { uwi: (docs.filter(function (d) { return d.uwi; })[0] || {}).uwi || w.name, name: w.name, crs: xy ? info.common : "",
     n: xy ? xy[0] : null, e: xy ? xy[1] : null, kb: kb, gl: gl, td: val("td"), F: F,
@@ -1548,7 +1581,7 @@ function gpkgOf(X, stamp) {
   const T = [
     { name: "gpkg_spatial_ref_sys", sql: "CREATE TABLE gpkg_spatial_ref_sys (srs_name TEXT NOT NULL, srs_id INTEGER NOT NULL PRIMARY KEY, organization TEXT NOT NULL, organization_coordsys_id INTEGER NOT NULL, definition TEXT NOT NULL, description TEXT)", rows: srsRows, idx: [] },
     { name: "gpkg_contents", sql: "CREATE TABLE gpkg_contents (table_name TEXT NOT NULL PRIMARY KEY, data_type TEXT NOT NULL, identifier TEXT UNIQUE, description TEXT DEFAULT '', last_change DATETIME NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), min_x DOUBLE, min_y DOUBLE, max_x DOUBLE, max_y DOUBLE, srs_id INTEGER, CONSTRAINT fk_gc_r_srs_id FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys(srs_id))",
-      rows: [{ id: 1, rec: record(["wellheads", "features", "wellheads", "Accepted wellheads from Which document is right? Source: how-sure 06 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06", stamp, has ? ext[0] : null, has ? ext[1] : null, has ? ext[2] : null, has ? ext[3] : null, { i: srs }]) }],
+      rows: [{ id: 1, rec: record(["wellheads", "features", "wellheads", "Accepted wellheads from Which document is right? Source: how-sure 06 v1.9 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06", stamp, has ? ext[0] : null, has ? ext[1] : null, has ? ext[2] : null, has ? ext[3] : null, { i: srs }]) }],
       idx: [record(["wellheads", { i: 1 }]), record(["wellheads", { i: 1 }])] },
     { name: "gpkg_geometry_columns", sql: "CREATE TABLE gpkg_geometry_columns (table_name TEXT NOT NULL, column_name TEXT NOT NULL, geometry_type_name TEXT NOT NULL, srs_id INTEGER NOT NULL, z TINYINT NOT NULL, m TINYINT NOT NULL, CONSTRAINT pk_geom_cols PRIMARY KEY (table_name, column_name), CONSTRAINT uk_gc_table_name UNIQUE (table_name), CONSTRAINT fk_gc_tn FOREIGN KEY (table_name) REFERENCES gpkg_contents(table_name), CONSTRAINT fk_gc_srs FOREIGN KEY (srs_id) REFERENCES gpkg_spatial_ref_sys (srs_id))",
       rows: [{ id: 1, rec: record(["wellheads", "geom", "POINT", { i: srs }, { i: 0 }, { i: 0 }]) }],
@@ -1630,7 +1663,7 @@ const OSDU_MAP = [
   ["tops.csv", "MD_M", "m", "WellboreMarkerSet", "data.Markers[].MarkerMeasuredDepth", V15, OSDU_MARK, ""],
   ["tops.csv", "TVD_M", "m", "WellboreMarkerSet", "data.AvailableMarkerProperties[].MarkerPropertyTypeID, code MarkerTVD", "1.5.1", OSDU_MARK, "The code is in " + OSDU_REF + "MarkerPropertyType.1.json. data.Markers[] itself has no TVD; data.VerticalMeasurement.WellboreTVDTrajectoryID names the survey a TVD comes from."],
   ["tops.csv", "TVDSS_M", "m", "WellboreMarkerSet", "data.Markers[].MarkerSubSeaVerticalDepth", V15, OSDU_MARK, "TVD − KB: positive below sea level, negative above it, as the schema says. Right only where the KB is above mean sea level, which the documents do not say: see VERT_DATUM."],
-  ["tops.csv", "STATUS, PENDING, DISCREPANCY, DECISION, DECIDED_ON, ACCEPTED_BY, SOURCE, PAGE, NOTE", "", "", NOMAP, "", "", "Kept for the audit trail. The nearest in OSDU: data.Markers[].MarkerInterpreter, MarkerDate and MarkerObservationNumber, and the marker property MarkerPickRemark. data.Markers[].InterpretationID is not one of them: it points to an interpretation record."],
+  ["tops.csv", "STATUS, PENDING, DISCREPANCY, DECISION, DECIDED_ON, ACCEPTED_BY, SOURCE, PAGE, NOTE", "", "", NOMAP, "", "", "Kept for the audit trail. The nearest in OSDU: data.Markers[].MarkerInterpreter, MarkerDate and MarkerObservationNumber; also the marker property MarkerPickRemark. data.Markers[].InterpretationID is not one of them: it points to an interpretation record."],
   ["wellheads.csv", "PENDING_FIELDS", "", "", NOMAP, "", "", "Kept for the audit trail."],
   ["trajectory.csv, tops.csv", "UWI, WELL_NAME", "", "", SAME, "", "", "They join the files."],
   ["wellheads.gpkg", "all columns but fid and geom", "", "", SAME, "", "", "The layer has the columns of wellheads.csv under the same names, without VERT_DATUM, DECIDED_ON, ACCEPTED_BY, SOURCE and PAGE; geom is the point of EASTING_M, NORTHING_M, fid its row number."],
@@ -1644,15 +1677,15 @@ function exportReadme(X, tag, stamp) {
   const pend = X.W.filter(function (x) { return x.head.pend.length || x.traj.some(function (t) { return t.S.pending; }) || x.tops.some(function (t) { return t.S.pending; }); }).length;
   return [
     "Which document is right? Accepted values, " + n + " well" + (n === 1 ? "" : "s"),
-    "which-document v1.8, " + stamp.slice(0, 10) + (tag === "ex" ? ", the built-in example" : ""),
-    "Source: how-sure 06 v1.8 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06",
+    "which-document v1.9, " + stamp.slice(0, 10) + (tag === "ex" ? ", the built-in example" : ""),
+    "Source: how-sure 06 v1.9 · Balagurov (2026) · doi:10.5281/zenodo.24242389 · balaguroff.com/06",
     "",
-    "What the check accepts: the value two documents agree on, preferably from a document that needed no conversion, then the first in the order of priority among them; where no two agree, the document first in the order of priority. The trajectory is one document's whole survey, even at a station where the others outvote it: read STATUS there. Values are in metres, depths are measured depths from the KB of the reference document (a top given only by a possible second bore: from that document's own KB), azimuths are to true north where AZI_REF is TrueNorth. A second bore gives no value where another document has one, and a top written as an elevation is never taken.",
+    "What the check accepts: the value two documents agree on, preferably from a document that needed no conversion, then the first in the order of priority among them; where no two agree, the document first in the order of priority. The trajectory is one document's whole survey, even at a station where the others outvote it: read STATUS there. Values are in metres, depths are measured depths from the KB of the reference document (a top given only by a possible second bore: from that document's own KB), azimuths are to true north where AZI_REF is TrueNorth. A second bore gives no value where another document has one. A top written as an elevation is never taken.",
     pend + " of " + n + " wells still " + (pend === 1 ? "has" : "have") + " a decision pending somewhere (PENDING = yes). Before loading: decide in the register of the page, then export again; load the wells that still wait into a separate folder for checking. PENDING = no on a row with a DECISION means a decision was typed, not that the value follows it: read DECISION on every such row first. A top that waits only because of its TVD (NOTE says so, DISCREPANCY empty) has a settled MD and can be loaded by MD, unless its SOURCE is a possible second bore (the NOTE of the wellhead names it): such a depth is from that document's own KB.",
     "",
     "Files (units are in the column names: _M metres, _DEG degrees)",
     "  wellheads.csv     one row per well: EASTING_M, NORTHING_M, CRS, CRS_EPSG, KB_M, GL_M, DEPTH_REF, VERT_DATUM, TD_MD_M",
-    noSv ? "  trajectory.csv    header only: no document of this set has a survey that can be exported. TVD_M and TVDSS_M of the tops are empty for the same reason. Do not let an import draw these bores as vertical." : "  trajectory.csv    the survey of one document that is not a second bore (one that needed no conversion first, then the order of priority): MD_M, INC_DEG, AZI_DEG, AZI_REF, MAG_DECL_DEG; TVD_M, DX_M (east) and DY_M (north) by minimum curvature from a vertical start at the KB. The first row of a well is the tie point at MD 0. TVD_M is from the KB, not from sea level. DX_M and DY_M are to the same north as AZI_DEG, not to the grid: correct for the grid convergence before adding them to EASTING_M and NORTHING_M. MAG_DECL_DEG is already added to AZI_DEG: do not add it again. AZI_REF says TrueNorth also where the correction entered was a total correction to grid north: then the azimuths corrected by it (MAG_DECL_DEG filled) are to the grid, and AZI_REF has to be corrected by hand before loading. One file for all wells: where an import wants one well at a time, split it by UWI, or map MD, INC and AZI only and let the program work out TVD." + (someNo ? " " + someNo + " of " + n + " wells have no row here: no survey that can be exported. Do not let an import draw them as vertical." : ""),
+    noSv ? "  trajectory.csv    header only: no document of this set has a survey that can be exported. TVD_M and TVDSS_M of the tops are empty for the same reason. Do not let an import draw these bores as vertical." : "  trajectory.csv    the survey of one document that is not a second bore (one that needed no conversion first, then the order of priority): MD_M, INC_DEG, AZI_DEG, AZI_REF, MAG_DECL_DEG; TVD_M, DX_M (east) and DY_M (north) by minimum curvature from a vertical start at the KB. The first row of a well is the tie point at MD 0. TVD_M is from the KB, not from sea level. DX_M and DY_M are to the same north as AZI_DEG, not to the grid: correct for the grid convergence before adding them to EASTING_M and NORTHING_M. MAG_DECL_DEG is already added to AZI_DEG: do not add it again. AZI_REF says TrueNorth also where the correction entered was a total correction to grid north: then the azimuths corrected by it (MAG_DECL_DEG filled) are to the grid and AZI_REF has to be corrected by hand before loading. One file for all wells: where an import wants one well at a time, split it by UWI, or map MD, INC and AZI only and let the program work out TVD." + (someNo ? " " + someNo + " of " + n + " wells have no row here: no survey that can be exported. Do not let an import draw them as vertical." : ""),
     "  tops.csv          SURFACE, MD_M, TVD_M (along the exported survey; empty where a well has no survey), TVDSS_M (TVD − KB; positive below sea level if the KB is above mean sea level, which the documents do not say, see VERT_DATUM: where an import takes Z as negative below sea level, change the sign)",
     "  documents.csv     the documents of each well. PRIORITY 1 comes first; SOURCE in the other files names these documents. DEPTHS_FROM and AZIMUTHS_TO are as the document writes them, not as the check found them; a KB in feet is in the register CSV.",
     "  wellheads.gpkg    a GeoPackage layer of the wellheads (points: x easting, y northing), the columns of wellheads.csv but VERT_DATUM, DECIDED_ON, ACCEPTED_BY, SOURCE and PAGE; a text longer than 300 bytes is cut and ends in …",
@@ -1665,9 +1698,9 @@ function exportReadme(X, tag, stamp) {
     "  STATUS        agreed (two documents or more hold it within the tolerances below), one document (nothing to compare with), converted (the documents differ on it and a rule names the cause: feet, ground level, another system...; the exported value may come from a document that needed no conversion), needs a choice (the geologist decides), tie point (the row at MD 0). On wellheads, the least settled of N/E, KB, GL and TD.",
     "  PENDING       yes while a discrepancy on the value has no decision in the register; a conversion is signed off by a decision too. A top also waits while the KB its TVDSS uses, or a station its TVD uses, waits. A top below the TD is not held back by that alone: NOTE says so, check the bore first.",
     "  PENDING_FIELDS (wellheads) which of N/E, KB, GL, TD wait",
-    "  DISCREPANCY   the ids of the discrepancies on it, as in the register CSV; D1, D2, D3 in an id are the documents of the well in the order of documents.csv",
-    "  DECISION, DECIDED_ON   what was typed in the register. The value stays the one the check accepts: where the decision keeps another document's value, change the value in the file by hand and fill ACCEPTED_BY. If you change a KB, an MD or a station, TVD, TVDSS, DX and DY have to be worked out again, and wellheads.gpkg changed too: nothing here follows a hand edit.",
-    "  ACCEPTED_BY, PAGE      left for the geologist: who accepted it, and the page of the original document",
+    "  DISCREPANCY   the ids of the discrepancies on it, as in the register CSV; D1, D2, D3 in an id are the documents of the well in the order of documents.csv, a number at the end parts several of one type in one document",
+    "  DECISION, DECIDED_ON   what was typed in the register. The value stays the one the check accepts: where the decision keeps another document's value, change the value in the file by hand and fill ACCEPTED_BY. If you change a KB, an MD or a station, TVD, TVDSS, DX and DY have to be worked out again and wellheads.gpkg changed too: nothing here follows a hand edit.",
+    "  ACCEPTED_BY, PAGE      left for the geologist: who accepted it and the page of the original document",
     "  SOURCE        all the documents that agree on the value within the tolerances below (a possible second bore is left out), not the one document the figure was read from, so the last digits may differ from some of them; on trajectory, the document whose survey is exported (see documents.csv)",
     "  NOTE          why a top waits for its KB or a station, a possible second bore, a missing system or KB, a zone number that disagrees with the code, a missing survey, a top below the TD, depths converted or azimuths turned by the check",
     "  VERT_DATUM    always empty: the documents do not say what KB and GL are measured from. They are usually elevations above mean sea level; check that before loading.",
@@ -1689,8 +1722,8 @@ function exportReadme(X, tag, stamp) {
     "    DecisionSpace and OpenWorks: Petra's help on Landmark Standard 29 says such files are \"almost always exported from a preexisting Landmark project\"; no open Halliburton page on import was found.",
     "",
     "Tolerances of the run: xy " + S.tol_xy + " m; KB and GL " + S.tol_elev + " m; depth " + S.tol_depth + " m; inclination " + S.tol_inc + "°; azimuth " + S.tol_az + "°; pick window " + S.window + " m; declination " + S.decl + "°.",
-    "The page's GeoPackage writer was checked with SQLite on two sample exports (integrity check, foreign keys, the GeoPackage 1.3 tables and the point bytes); this file was not checked, and the samples were not opened in GDAL, QGIS or ArcGIS.",
-    "Empty cells are empty: where an import wants a null value such as -999, replace them, and do not let it merge repeated commas.",
+    "The page's GeoPackage writer was checked with SQLite on two sample exports (integrity check, foreign keys, the GeoPackage 1.3 tables and the point bytes); this file was not checked and the samples were not opened in GDAL, QGIS or ArcGIS.",
+    "Empty cells are empty: where an import wants a null value such as -999, replace them and do not let it merge repeated commas.",
     ""
   ].filter(function (s) { return s !== null; }).join("\r\n");
 }
@@ -1715,8 +1748,10 @@ function exportOf(tag) {
 
 // ---------- many wells at once: a table with one line per document ----------
 const BCOLS = { well: "well", "well name": "well", uwi: "uwi", document: "label", doc: "label", kind: "kind", name: "kind", year: "year", priority: "rank", rank: "rank",
-  crs: "crs", "coordinate system": "crs", x: "x", y: "y", kb: "kb", gl: "gl", depths_from: "datum", "depths from": "datum", datum: "datum",
+  crs: "crs", "coordinate system": "crs", x: "x", y: "y", northing: "x", easting: "y", northing_m: "x", easting_m: "y", kb: "kb", gl: "gl", depths_from: "datum", "depths from": "datum", datum: "datum",
   azimuths_to: "azref", "azimuths to": "azref", azref: "azref", td: "td", core: "core", survey: "survey" };
+// 1,876 is 1876 to one reader and 1.876 to another: the page asks instead of guessing
+const THOUSANDS = /^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/, NO_COMMA = ": write thousands without a comma, as 1876 and not 1,876";
 // one table line split into cells: quotes as in CSV, the delimiter given
 function splitLine(line, dl) {
   const out = []; let cur = "", q = false;
@@ -1740,7 +1775,7 @@ function parseBatch(text) {
   const head = lines[0], count = function (c) { return head.split(c).length - 1; };
   const dl = count("\t") > 0 ? "\t" : count(";") > count(",") ? ";" : ",";
   const comma = dl !== ",";                                  // a decimal comma is read only when commas do not part the columns
-  const num = function (t) { t = String(t).replace(/[\s ]/g, ""); if (comma) t = t.replace(",", "."); return t === "" ? null : Number(t); };
+  const num = function (t) { t = String(t).replace(/[\s ]/g, ""); if (THOUSANDS.test(t)) return NaN; if (comma) t = t.replace(",", "."); return t === "" ? null : Number(t); };
   const H = splitLine(head, dl).map(function (h) { return h.toLowerCase().replace(/\s+/g, " "); });
   const cols = [], HZ = [], skipped = [];
   H.forEach(function (h, i) {
@@ -1754,7 +1789,7 @@ function parseBatch(text) {
   for (let r = 1; r < lines.length; r++) {
     const cells = splitLine(lines[r], dl), L = "Line " + (r + 1), d = { kind: "", year: null, rank: null, crs: "", x: null, y: null, kb: null, gl: null, datum: "", azref: "", td: null, survey: null, tops: HZ.map(function () { return null; }), core: [] };
     let well = "", bad = false;
-    const val = function (c, what) { const v = num(c); if (v != null && !isFinite(v)) { msgs.push(L + ", " + what + (/^-?[\d.,]+(ft|feet|m|')$/i.test(String(c).replace(/\s/g, "")) ? ": number only, without the unit; feet are found by the rule" : ": not a number")); bad = true; return null; } return v; };
+    const val = function (c, what) { const v = num(c); if (v != null && !isFinite(v)) { msgs.push(L + ", " + what + (THOUSANDS.test(String(c).replace(/\s/g, "")) ? NO_COMMA : /^-?[\d.,]+(ft|feet|m|')$/i.test(String(c).replace(/\s/g, "")) ? ": number only, without the unit; feet are found by the rule" : ": not a number")); bad = true; return null; } return v; };
     cols.forEach(function (c) {
       const t = cells[c.i] == null ? "" : cells[c.i];
       if (c.f === "well") well = t;
@@ -1853,12 +1888,12 @@ function buildForm() {
   DATA.wells.forEach(function (w, i) { o += '<option value="' + i + '">' + w.name + " of the example</option>"; });
   $("start").innerHTML = o;
   let s = "";
-  SETS.forEach(function (x) { s += '<div class="f"><label for="s-' + x[0] + '">' + x[1] + '</label><input type="text" ' + (x[2] ? "" : 'class="num" inputmode="decimal" ') + 'id="s-' + x[0] + '"></div>'; });
+  SETS.forEach(function (x) { s += '<div class="f"><label for="s-' + x[0] + '">' + x[1] + '</label><input type="text" ' + (x[2] ? "" : 'class="num" inputmode="' + (/^(decl|dx|dy|rot)$/.test(x[0]) ? "text" : "decimal") + '" ') + 'id="s-' + x[0] + '"></div>'; });
   $("sets").innerHTML = s;
   let d = "";
   for (let k = 0; k < 3; k++) {
     const p = "d" + k + "-";
-    const num = function (id, lab) { return '<div class="fld"><label for="' + p + id + '">' + lab + '</label><input type="text" class="num" inputmode="decimal" id="' + p + id + '"></div>'; };
+    const num = function (id, lab) { return '<div class="fld"><label for="' + p + id + '">' + lab + '</label><input type="text" class="num" inputmode="' + (/^t\d/.test(id) ? "text" : "decimal") + '" id="' + p + id + '"></div>'; };
     d += '<section class="card doc" id="doc' + k + '" aria-labelledby="' + p + 'h"><h3 id="' + p + 'h">Document ' + (k + 1) + " (" + DOCS[k] + ")</h3>" +
       '<div class="fld"><label for="' + p + 'kind">Name</label><input type="text" id="' + p + 'kind"></div>' +
       '<div class="fld"><label for="' + p + 'rank">Priority</label><select id="' + p + 'rank"><option value="">from the name</option><option value="1">1, the record</option><option value="2">2</option><option value="3">3</option></select></div>' +
@@ -1895,8 +1930,9 @@ function readForm() {
   const errs = [];
   document.querySelectorAll("#form input").forEach(function (e) { e.removeAttribute("aria-invalid"); });
   const num = function (id, what) {
-    const e = $(id), t = e.value.trim().replace(/\s/g, "").replace(",", ".");
+    const e = $(id), w = e.value.trim().replace(/\s/g, ""), t = w.replace(",", ".");
     if (t === "") return null;
+    if (THOUSANDS.test(w)) { e.setAttribute("aria-invalid", "true"); errs.push(what + NO_COMMA); return null; }
     const v = Number(t);
     if (!isFinite(v)) { e.setAttribute("aria-invalid", "true"); errs.push(what + (/^-?[\d.]+(ft|feet|m|')$/i.test(t) ? ": type the number only, without the unit; feet are found by the rule" : ": not a number")); return null; }
     return v;
@@ -1940,13 +1976,17 @@ function renderMine() {
   MINEDOCS = F.docs; MINEINFO = r.info; MINES = F.S;
   MINE = groupHits("Your well", F.docs, r, F.S);
   const V = $("verdict"), geo = MINE.filter(function (g) { return !TYPES[g.type].rule; }).length, vals = MINE.reduce(function (a, g) { return a + g.fields.length; }, 0);
-  if (!MINE.length) { V.className = "verdict clear"; V.innerHTML = '<div class="v">The documents agree within the tolerances</div><div class="s">' + (r.small ? r.small + " smaller differences are inside the tolerance and are left alone." : "No value differs.") + "</div>"; }
+  // a value is compared when two documents give it; an empty form agrees with nothing
+  const two = function (has) { return F.docs.filter(has).length >= 2; }, cmp = Object.keys(r.info.acc).some(function (k) { return r.info.acc[k].n >= 2; }) || two(function (d) { return d.survey; }) || two(function (d) { return d.core.length; });
+  if (!cmp) { V.className = "verdict"; V.innerHTML = '<div class="v">Nothing to compare yet</div><div class="s">Type the same value from two documents.</div>'; }
+  else if (!MINE.length) { V.className = "verdict clear"; V.innerHTML = '<div class="v">The documents agree within the tolerances</div><div class="s">' + (r.small ? r.small + " smaller differences are inside the tolerance and are left alone." : "No value differs.") + "</div>"; }
   else if (!geo) { V.className = "verdict ruled"; V.innerHTML = '<div class="v">' + cap(word(MINE.length)) + " discrepanc" + (MINE.length === 1 ? "y" : "ies") + ", all systematic</div><div class=\"s\">" + vals + " values. Convert them as the hints say and the documents agree.</div>"; }
   else { V.className = "verdict marginal"; V.innerHTML = '<div class="v">' + cap(word(MINE.length)) + " discrepanc" + (MINE.length === 1 ? "y" : "ies") + ", " + word(geo) + " needing a choice</div><div class=\"s\">" + vals + " values. " + (MINE.length - geo ? cap(word(MINE.length - geo)) + " systematic: a rule names the cause. " : "") + (MINE.some(function (g) { return g.seen; }) ? "A check of each document on its own flags " + word(MINE.filter(function (g) { return g.seen; }).length) + " of them." : "None of them shows in a check of one document on its own.") + "</div>"; }
   $("mine-sum").textContent = MINE.length ? "What the page finds in this well:" : "";
   $("csv-mine").hidden = !MINE.length;
   $("zip-mine").hidden = F.docs.length < 2;
   renderRegister($("reg-mine"), MINE, [{ name: "Your well", docs: F.docs }], "mine");
+  if (!cmp) { $("reg-mine").innerHTML = ""; $("zip-mine").hidden = true; }
   if (PROBE) probe();
 }
 
@@ -1958,15 +1998,16 @@ function renderTypes() {
 }
 
 // ---------- checks ----------
-function small(type, mod, nd) {
+function small(type, mod, nd) { return smallG(mod, nd).G.map(function (g) { return g.doc + ":" + g.type; }).sort().join(" "); }
+function smallG(mod, nd) {
   // a small well built for one check: three agreeing documents, then one change
   const base = { kind: "test", year: null, crs: "FLD-75", x: 1000, y: 2000, kb: 100, gl: 94, datum: "KB", azref: "true", td: 1000,
     survey: [[300, 3, 10], [600, 5, 20], [900, 10, 30]], tops: [700, 800, 900], core: [[810, 818]] };
   const docs = [0, 1, 2].slice(0, nd || 3).map(function () { return JSON.parse(JSON.stringify(base)); });
   if (mod) mod(docs);
   const S = S0();
-  const G = groupHits("T", docs, checkWell(docs, S), S);
-  return G.map(function (g) { return g.doc + ":" + g.type; }).sort().join(" ");
+  const C = checkWell(docs, S);
+  return { G: groupHits("T", docs, C, S), info: C.info };
 }
 function runChecks() {
   const rows = [];
@@ -2012,7 +2053,7 @@ function runChecks() {
   add("Third document with H1 213.5 m deeper: no rule fits", "2:other", small("ot", function (d) { d[2].tops[0] = 913.5; }), 0, HAND);
   add("Third document with TD 3 m deeper (driller's against logger's): no rule fits, not a typing error", "2:other", small("td3", function (d) { d[2].td = 1003; }), 0, HAND);
   add("Second document with every depth 3 m deeper: a constant shift", "1:shift", small("sh", function (d) { shiftDoc(d[1], 3); }), 0, HAND);
-  add("Second document with H2 and H3 3 m deeper, the rest the same: two picks, not a shift", "1:pick", small("pk2", function (d) { d[1].tops[1] += 3; d[1].tops[2] += 3; }), 0, HAND);
+  add("Second document with H2 and H3 3 m deeper, the rest the same: two picks with a line each, not a shift", "1:pick 1:pick", small("pk2", function (d) { d[1].tops[1] += 3; d[1].tops[2] += 3; }), 0, HAND);
   add("First document with every azimuth 4° larger: a constant offset", "0:azoff", small("az", function (d) { d[0].survey.forEach(function (s) { s[2] += 4; }); }), 0, HAND);
   add("First document with every azimuth 180° off: written in the opposite direction", "0:flip", small("flip", function (d) { d[0].survey.forEach(function (s) { s[2] = (s[2] + 180) % 360; }); }), 0, HAND);
   add("Two surveys only, the well file 180° off: only the well file is flagged", "0:flip", small("flip2", function (d) { d[0].kind = "Well file"; d[1].kind = "Drilling report"; d[0].survey.forEach(function (s) { s[2] = (s[2] + 180) % 360; }); }, 2), 0, HAND);
@@ -2031,13 +2072,25 @@ function runChecks() {
   add("A survey that starts at its tie-in at 600 m: compared below it only, nothing", "", small("tie", function (d) { d[2].survey = d[2].survey.slice(1); }), 0, HAND);
   add("Second document from its own KB, 2 m higher, every depth 2 m deeper: a datum shift", "1:datum", small("kbk", function (d) { d[1].kb = 102; shiftDoc(d[1], 2); }), 0, HAND);
   add("Second document in feet, KB and GL too: one discrepancy, feet", "1:feet", small("ftkb", function (d) { scaleDoc(d[1], 1 / FT); d[1].kb = Math.round(100 / FT * 10) / 10; d[1].gl = Math.round(94 / FT * 10) / 10; }), 0, HAND);
+  // several questions in one document, feet in more than one, numbers that can be read two ways
+  add("Second document with TD typed 1600.0 for 1000.0 and Y 2500 for 2000: two typing errors, each with its own line", "T-D2-typo-1 T-D2-typo-2", smallG(function (d) { d[1].td = 1600; d[1].y = 2500; }).G.map(gid).join(" "), 0, HAND);
+  const ft = function (x) { scaleDoc(x, 1 / FT); if (isNum(x.td)) x.td = Math.round(x.td * 10) / 10; x.kb = Math.round(x.kb / FT * 10) / 10; x.gl = Math.round(x.gl / FT * 10) / 10; };
+  const F2 = smallG(function (d) { ft(d[0]); ft(d[1]); });
+  add("Two documents in feet and one in metres: both in feet are flagged", "0:feet 1:feet", F2.G.map(function (g) { return g.doc + ":" + g.type; }).join(" "), 0, HAND);
+  add("The same well: TD and KB accepted in metres", "1000.0 / 100.0", F2.info.acc.td.v.toFixed(1) + " / " + F2.info.acc.kb.v.toFixed(1), 0, HAND);
+  const F3 = smallG(function (d) { ft(d[1]); d[1].td = 4280.8; }).G;
+  add("Second document in feet, its TD typed 4280.8 ft for 3280.8 ft: the hint on feet leaves the TD out", "feet, typo: 5 of the 6 values", F3.map(function (g) { return g.type; }).join(", ") + ": " + (/\d+ of the \d+ values/.exec(F3[0].hint) || ["no count"])[0], 0, HAND);
+  add("Third document with a core typed 810–878 for 810–818: the hint gives the interval of the others", "810.0–818.0", (/from (\S+), on which/.exec(smallG(function (d) { d[2].core = [[810, 878]]; }).G[0].hint) || ["", "none"])[1], 0, HAND);
+  add("No TD in two documents, the second in feet with another core: not a core below TD", "1:feet 1:other", small("notd", function (d) { ft(d[1]); d.forEach(function (x) { x.td = null; }); d[1].core = [[2657.5, 2719.8]]; }, 2), 0, HAND);
+  const PT = parseBatch("well;kind;td;top:H1\nW-1;Well file;1,876;1,512.5\n");
+  add("1,876 and 1,512.5 in a table: not read, one message each", "not read / 2", (PT.wells[0].docs[0].td == null && PT.wells[0].docs[0].tops[0] == null ? "not read" : "read") + " / " + PT.msgs.filter(function (x) { return x.indexOf(NO_COMMA) > 0; }).length, 0, HAND);
   // many wells at once, from a table
   const sig = function (G) { return G.map(function (g) { return g.well + ":" + g.doc + ":" + g.type + ":" + g.fields.join("/"); }).sort().join(" "); };
   const PB = parseBatch(exampleCSV());
   add("The six example wells as a table: six wells, eighteen documents read", "6/18", PB.wells.length + "/" + PB.wells.reduce(function (a, w) { return a + w.docs.length; }, 0), 0, HAND);
   add("The six example wells as a table: the same discrepancies, value for value", sig(EX.groups), sig(runBatch(PB, S).groups), 0, KNOWN);
   const P2 = parseBatch("well;document;kind;td;top:H1\nW-07;D1;Well file;1000,0;700,0\nw 07;D2;Drilling report;1 003,0;700,0\n");
-  add("Semicolons, decimal commas, and W-07 against w 07: one well, the well file flagged", "1/0:other/yes", P2.wells.length + "/" + runBatch(P2, S).groups.map(function (g) { return g.doc + ":" + g.type; }).join(" ") + "/" + (P2.msgs.some(function (m) { return /read as one well/.test(m); }) ? "yes" : "no"), 0, HAND);
+  add("Semicolons, decimal commas and W-07 against w 07: one well, the well file flagged", "1/0:other/yes", P2.wells.length + "/" + runBatch(P2, S).groups.map(function (g) { return g.doc + ":" + g.type; }).join(" ") + "/" + (P2.msgs.some(function (m) { return /read as one well/.test(m); }) ? "yes" : "no"), 0, HAND);
   const P3 = parseBatch("well,document,kind,td,top:H1\nС-12,D1,Well file,1000.0,700.0\nC-12,D2,Drilling report,1000.0,700.0\nC-12b,D3,Drilling report,1040.0,715.0\n");
   add("Cyrillic С-12 and Latin C-12 are one well; the sidetrack C-12b stays apart", "2/2,1", P3.wells.length + "/" + P3.wells.map(function (w) { return w.docs.length; }).join(","), 0, HAND);
   add("A one-document check: core below TD is flagged", "yes", oneDocFlags({ kb: 100, gl: 94, td: 1000, survey: null, tops: [700], core: [[995, 1003]] }, 1).core0 ? "yes" : "no", 0, HAND);
@@ -2095,7 +2148,7 @@ function runChecks() {
   const xs = smallX(function (d) { d[0].kb = null; d[1].kb = 102.3; d[1].td = 1040; d[1].tops = [715, 822, 931]; d[1].core = [[832, 840]]; d[1].survey[2] = [920, 18, 70]; });
   add("Export, small well: the second bore's KB is not taken where another document gives one", 100, xs.head.kb, 1e-9, HAND);
   const xe = smallX(function (d) { d[0].tops[0] = -600; }, 2);
-  add("Export, small well: a top written as an elevation is never taken; the other document's MD is, and named as the source", "700.00 " + lab(xe.docs[1], 1), f2(xe.tops[0].md) + " " + xe.tops[0].source, 0, HAND);
+  add("Export, small well: a top written as an elevation is never taken; the other document's MD is taken and named as the source", "700.00 " + lab(xe.docs[1], 1), f2(xe.tops[0].md) + " " + xe.tops[0].source, 0, HAND);
   const xk = smallX(function (d) { d[2].kb = 125.3; });
   add("Export, small well: while the KB waits for a decision, every top waits too (TVDSS uses it)", "yes yes yes", xk.tops.map(function (t) { return yn(t.S.pending); }).join(" "), 0, HAND);
   const x0 = smallX(function (d) { d.forEach(function (x) { x.survey.unshift([0, 0, 0]); }); });
@@ -2127,7 +2180,7 @@ function runChecks() {
   add("Export: status of each trajectory row and whether it is pending, as the independent code", "all 36 the same", same(rS, sS), 0, IND);
   const pendRows = XE.W.reduce(function (a, x) { return a + (x.head.pend.length ? 1 : 0) + x.tops.concat(x.traj).filter(function (t) { return t.S.pending; }).length; }, 0);
   add("Export: rows with a decision pending", XR.pending_rows, pendRows, 0, IND);
-  const nk = "ex|W-05|2|typo", old = NOTES[nk];
+  const nk = "ex|W-05|2|typo|1952.0/1952.4/1652.0", old = NOTES[nk];
   NOTES[nk] = { text: "keep D1 1952.0, page 3", date: "2026-01-01" };
   const w5 = exportOf("ex").W.filter(function (x) { return x.head.name === "W-05"; })[0].head;
   if (old) NOTES[nk] = old; else delete NOTES[nk];
