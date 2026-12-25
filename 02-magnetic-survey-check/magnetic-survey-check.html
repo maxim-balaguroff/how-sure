@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- how-sure 02 v1.8 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/02 · github.com/maxim-balaguroff/how-sure -->
+<!-- how-sure 02 v1.9 · © 2026 Maxim Balagurov · licence: see LICENSE and README · DOI 10.5281/zenodo.24242389 (the whole set) · balaguroff.com/02 · github.com/maxim-balaguroff/how-sure -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Maxim Balagurov">
 <script>/* how-sure-theme: dark by default, light on request */(function(){var t=null;try{t=localStorage.getItem("how-sure-theme")}catch(e){}var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")t=q;document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
-<title>Magnetic survey check</title>
-<meta name="description" content="Before a magnetic survey is flown: will the body you need stand above the noise, will two bodies show as two, and how far apart can the lines be. A planning check for one geological question.">
+<title>What must the magnetic survey detect?</title>
+<meta name="description" content="Before a magnetic survey is flown: will the body you need stand above the noise, will two bodies show as two and how far apart can the lines be. A planning check for one geological question.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What must the survey resolve?">
-<meta property="og:description" content="Before a magnetic survey is flown: will the body you need stand above the noise, will two bodies show as two, and how far apart can the lines be. A planning check for one geological question.">
+<meta property="og:title" content="What must the magnetic survey detect?">
+<meta property="og:description" content="Before a magnetic survey is flown: will the body you need stand above the noise, will two bodies show as two and how far apart can the lines be. A planning check for one geological question.">
 <meta property="og:url" content="https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html">
 <meta property="og:image" content="https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/cover.png">
 <meta property="og:image:width" content="2400">
@@ -139,6 +139,8 @@
   footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   footer .ai { color: var(--ink-2); }
   a { color: var(--accent); }
+  .use { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; }
+  .use b { color: var(--ink); }
   .warnline { color: var(--warn); font-size: 13.5px; margin: 6px 0 0; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
@@ -176,10 +178,10 @@
 <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch colour theme"></button>
 <script>(function(){var b=document.getElementById("theme-btn"),r=document.documentElement,keep=null;function lab(){b.textContent=r.getAttribute("data-theme")==="light"?"Dark":"Light";}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("how-sure-theme",n)}catch(e){}lab();window.dispatchEvent(new Event("resize"));});window.addEventListener("beforeprint",function(){keep=r.getAttribute("data-theme");r.setAttribute("data-theme","light");});window.addEventListener("afterprint",function(){if(keep)r.setAttribute("data-theme",keep);});lab();})();</script>
 <div class="wrap">
-  <p class="kicker">how-sure · tool 02 · magnetic survey check · v1.8</p>
-  <h1>What must the survey resolve?</h1>
-  <p class="lead">A magnetic survey should be specified by the geological question, not by habit. Describe the body you need to see and the survey you have in mind. The page tells you whether the body will stand above the noise, whether two bodies will show as two, and how far apart the lines can be.</p>
-  <p class="why">Why it matters in petroleum work: where igneous intrusions cut a sedimentary basin, dolerite sills and dykes blur the seismic image, can break up reservoirs and seals, and cause trouble while drilling. Magnetic data map them cheaply, before the wells are placed.</p>
+  <p class="kicker">how-sure · tool 02 · magnetic survey check · v1.9</p>
+  <h1>What must the magnetic survey detect?</h1>
+  <p class="lead">For geologists who ask for a magnetic survey and work with its map. Describe the body you need to see and the survey you have in mind. The page tells you whether the body will stand above the noise, whether two bodies will show as two and how far apart the lines can be.</p>
+  <p class="why">Why it matters in petroleum work: where igneous intrusions cut a sedimentary basin, dolerite sills and dykes blur the seismic image, cause trouble while drilling and can break up reservoirs and seals. Magnetic data map them cheaply, before the wells are placed.</p>
 
   <div class="grid">
     <form class="card inputs" id="form" autocomplete="off" onsubmit="return false">
@@ -195,7 +197,7 @@
         <div class="field"><label for="k">Susceptibility contrast, SI</label><input type="number" id="k" min="0" step="0.001" value="0.02">
           <div class="hint">Dolerite in a sedimentary section is often 0.01 to 0.05 SI; altered dolerite can be ten times weaker. Core or outcrop measurements beat any table.</div></div>
         <div class="field"><label for="F">Earth's field at the site, nT</label><input type="number" id="F" min="20000" max="70000" step="500" value="55000">
-          <div class="hint">Take the site value from the IGRF model: roughly 25,000 to 65,000 nT around the world.</div></div>
+          <div class="hint">Take the site value from the <a href="https://geomag.bgs.ac.uk/data_service/models_compass/igrf_calc.html" rel="noopener noreferrer">IGRF model</a>: roughly 25,000 to 65,000 nT around the world.</div></div>
         <div class="field" id="sep-row"><label for="sep">Second body at, m, centre to centre, horizontal (0 = none)</label><input type="number" id="sep" min="0" step="10" value="300"></div>
       </fieldset>
       <fieldset>
@@ -220,6 +222,7 @@
         <div class="stat"><div class="n" id="s-h"></div><div class="l">sensor to top of body, m</div></div>
         <div class="stat"><div class="n" id="s-max"></div><div class="l">highest sensor height for a clear signal, m</div></div>
       </div>
+      <p class="use"><b>Try this:</b> on the built-in example, change the contrast from 0.02 to 0.002, as for an altered dolerite. The dyke falls from 18 to 1.8 times the noise: not visible. The first idea is to fly lower, but even with the sensor on the ground it is only marginal. So measure the rock on core or outcrop before you ask for the survey.</p>
       <figure>
         <svg id="chart" viewBox="0 0 680 470" role="img" aria-labelledby="chart-title chart-desc">
           <title id="chart-title">Anomaly profile across the body, with a cross-section below</title>
@@ -236,9 +239,11 @@
           <thead><tr><th>Sensor height above ground</th><th>Sensor to top</th><th>Peak, nT</th><th>÷ noise</th><th>Verdict</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p class="tablenote">Noise is held at your value in every row; ground and UAV data are often noisier, and in rugged terrain fixed-wing clearance over valleys is well above nominal.</p>
+        <p class="tablenote">Noise is held at your value in every row; ground and UAV data are often noisier. In rugged terrain fixed-wing clearance over valleys is well above nominal.</p>
         <p class="warnline" id="depth-note"></p>
       </div>
+      <p class="use" style="margin-top:16px"><b>With your own numbers.</b> For the body: depth to the top, size and contrast, best from core or outcrop. For the site: the Earth's field. From the operator's offer: sensor height, line spacing and noise of the final data. You leave with the body, the height and the spacing that work, or with the reason why they do not. The numbers stay on your computer.</p>
+      <p class="use"><b>Next:</b> if the body can be seen, open <a href="https://maxim-balaguroff.github.io/how-sure/09-uav-survey-brief/">tool 09, the brief for the survey operator</a>. Its first line is the question this survey can answer; the body, the peak and the peak ÷ noise go into section 2, the height and the line spacing into section 3. This page does not tell how thick a sill is or which data to choose: see <a href="https://maxim-balaguroff.github.io/how-sure/11-gravity-or-magnetics/gravity-or-magnetics.html">tool 11, Gravity data, magnetic data or both?</a></p>
     </main>
   </div>
 
@@ -263,26 +268,26 @@
     <section>
       <h2>Limits</h2>
       <ul>
-        <li>Vertical field and induced magnetisation only. Outside high latitudes the raw anomaly of a long body is smaller by about sin²I + cos²I·sin²β (I inclination, β strike from magnetic north): 0.4 for a north-striking dyke at I = 40°, 0.03 at I = 10°. Reduction to the pole restores the shape but amplifies the noise by the same factor, so read the verdict as optimistic by that factor. No remanence; dolerites often carry it, and it can change the sign.</li>
+        <li>Vertical field and induced magnetisation only. Outside high latitudes the raw anomaly of a long body, from its high to its low, is only about sin²I + cos²I·sin²β of the value shown (I inclination, β strike from magnetic north): 0.4 for a north-striking dyke at I = 40°, 0.03 at I = 10°. The high of a plug keeps about half at I = 40°. To see it on this page, multiply the contrast by this share and set the field of the site. Over the UAE (I about 34° to 41°, field 43,000 to 45,000 nT; Ali et al., 2017; IGRF-14, December 2026) the example dyke, if it runs north, stands at about 4.5 to 6.5 times the noise, not 18. Reduction to the pole restores the shape but amplifies the noise in the same proportion, so the verdict stays optimistic. No remanence; dolerites often carry it and it can change the sign. For an inclined field or remanence, see the open calculator <a href="https://detectability.mukreminnergiz.com/" rel="noopener noreferrer">Detectability</a> (<a href="https://doi.org/10.5281/zenodo.23931815" rel="noopener noreferrer">Nergiz, 2026</a>). It sends the survey location and your numbers to its server.</li>
         <li>Idealised bodies running to infinite depth: a dyke infinitely long, a straight sill edge, a plug as a vertical cylinder. A thin dyke whose base is b below the sensor gives about (1 − h/b) of the value shown, a thin plug about (1 − h²/b²); bodies wider than they are deep are overstated. Flat ground, constant sensor height.</li>
-        <li>Noise is one number: diurnal, heading and levelling errors and the geological and cultural background are assumed to be inside it. Ground readings are treated as continuous along the line; the station spacing is not checked. The page frames the question for a survey design; it does not replace the contractor's design.</li>
+        <li>Noise is one number: diurnal, heading and levelling errors and the geological and cultural background are assumed to be inside it. Ground readings are treated as continuous along the line; the station spacing is not checked. The page frames the question for a survey design; it does not replace the contractor's design. The page is checked against hand calculations and independent dipole sums, not against a real survey.</li>
       </ul>
     </section>
   </div>
 
   <details id="checks-box">
     <summary>Checks against known answers: <span id="checks-sum"></span></summary>
-    <p>Each check compares the page with an answer worked out another way: by hand from textbook relations, or by an independent sum of elementary dipoles over the body (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/02-magnetic-survey-check/physics_ref.py"><code>physics_ref.py</code></a> in the repository). Change the code and break a formula, and a row turns FAIL.</p>
+    <p>Each check compares the page with an answer worked out another way: by hand from textbook relations, or by an independent sum of elementary dipoles over the body (<a href="https://github.com/maxim-balaguroff/how-sure/blob/main/02-magnetic-survey-check/physics_ref.py"><code>physics_ref.py</code></a> in the repository). Change the code and break a formula: a row turns FAIL.</p>
     <div class="tablewrap"><table id="checks"><thead><tr><th>Check</th><th>Expected</th><th>Page</th><th class="tol">Tolerance</th><th class="src">Source</th><th></th></tr></thead><tbody></tbody></table></div>
   </details>
 
   <footer>
-    <span class="send">Send me the result, without confidential or client data. If brief feedback can help, I reply with one page: what the result shows, what it does not show, and which data would change it. <a href="https://balaguroff.com/contact?topic=result&amp;from=02" rel="noopener noreferrer">balaguroff.com/contact</a></span>
+    <span class="send">Send me a short summary of your result. Please do not send confidential or client data. If I can help, I may offer brief feedback. <a href="https://balaguroff.com/contact?topic=result&amp;from=02" rel="noopener noreferrer">balaguroff.com/contact</a></span>
     <span>Nothing you enter leaves this page unless you send it yourself.</span>
     <span>Example: synthetic numbers; no survey data.</span>
     <span class="ai">Built with AI assistance; the geology and the checks are mine.</span>
-    <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Reid (1980), Aeromagnetic survey design, Geophysics 45, 973–976; Saltus (2026), Evaluation of aliasing in aeromagnetic surveys, Earth and Space Science, doi:10.1029/2025EA004336.</span>
-    <span>© 2026 Maxim Balagurov, senior petroleum geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
+    <span>References: Blakely (1995), <i>Potential Theory in Gravity and Magnetic Applications</i>; Reid (1980), Aeromagnetic survey design, Geophysics 45, 973–976; Saltus (2026), Evaluation of aliasing in aeromagnetic surveys, Earth and Space Science, doi:10.1029/2025EA004336. Contrast of dolerite: Polteau et al. (2008), doi:10.1029/2008JB005620, a fresh sill, for example 0.013 and 0.025 SI at two sites; Williams-Thorpe et al. (2006), doi:10.1111/j.1468-0092.2006.00247.x, spotted dolerite of South Wales, 0.0004 to 0.0008 SI in 15 outcrops. Field over the UAE: Ali et al. (2017), doi:10.1016/j.tecto.2017.06.006.</span>
+    <span>© 2026 Maxim Balagurov, Senior Geologist · CC BY 4.0 · <a href="https://doi.org/10.5281/zenodo.24242389">How to cite&nbsp;→</a></span>
     <span><a href="https://github.com/maxim-balaguroff/how-sure">github.com/maxim-balaguroff/how-sure</a> · DOI <a href="https://doi.org/10.5281/zenodo.24242389">10.5281/zenodo.24242389</a></span>
   </footer>
 </div>
@@ -367,7 +372,7 @@ function maxClearHeight(m) {
   for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (peakOne(m, mid) >= need) lo = mid; else hi = mid; }
   return (lo + hi) / 2;
 }
-// Two identical bodies: is there a dip between them, and how deep?
+// Two identical bodies: is there a dip between them and how deep?
 function twoBodies(m, height) {
   if (!hasSecond(m)) return null;
   // the profile is symmetric about the midpoint, so search the half from the first body to the midpoint
@@ -401,21 +406,24 @@ function nT(v) { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10
 function metres(v) { return Math.round(v).toLocaleString("en-GB"); }
 // "about" figures: two significant digits, so 1,101 m reads as 1,100 m
 function about(v) { if (!(v > 0)) return metres(v); const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return metres(Math.round(v / p) * p); }
-function times(v) { return v >= 10 ? v.toFixed(0) : v.toFixed(1); }
+// just under a threshold the number is cut, not rounded: "marginal" never stands next to 5.0
+function times(v) { return v >= 10 ? v.toFixed(0) : (v < CLEAR && v >= CLEAR - 0.05 ? CLEAR - 0.1 : v < MARGINAL && v >= MARGINAL - 0.05 ? MARGINAL - 0.1 : v).toFixed(1); }
 const NAMES = { dyke: "dyke", sill: "sill edge", plug: "plug" };
 
 /* ---------- reading the form ---------- */
 const $ = id => document.getElementById(id);
-const MINS = { depth: 0, size: 0, k: 0, F: 1000, sep: 0, height: 0, noise: 0.01, lines: 1 };
-let adjusted = [];
+const MINS = { depth: 0, size: 0, k: 0, F: 20000, sep: 0, height: 0, noise: 0.01, lines: 1 }, MAXS = { F: 70000 };
+let adjusted = [], comma = [];
 function readModel() {
-  adjusted = [];
+  adjusted = []; comma = [];
   const num = id => {
-    const raw = $(id).value, v = parseFloat(raw), min = MINS[id];
-    const ok = raw.trim() !== "" && isFinite(v) && v >= min;
-    $(id).setAttribute("aria-invalid", ok ? "false" : "true");
-    if (!ok) adjusted.push(id);
-    return ok ? v : min;
+    const raw = $(id).value, v = parseFloat(raw), min = MINS[id], max = MAXS[id] || Infinity;
+    const ok = raw.trim() !== "" && isFinite(v) && v >= min && v <= max;
+    // a comma never reaches the page: depending on the browser language 1,900 arrives as 1.900 and 0,02 as 002
+    const odd = /^0\d/.test(raw) || (id !== "k" && id !== "noise" && /^[1-9]\d{0,2}\.\d{3}$/.test(raw));
+    if (odd) comma.push(id); else if (!ok) adjusted.push(id);
+    $(id).setAttribute("aria-invalid", ok && !odd ? "false" : "true");
+    return ok ? v : v > max ? max : min;
   };
   const m = { type: document.querySelector("input[name=type]:checked").value };
   for (const id of Object.keys(MINS)) m[id] = num(id);
@@ -542,23 +550,23 @@ function render() {
   document.querySelectorAll(".presets button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.h === m.height ? "true" : "false"));
   const h = hOf(m), pk = peakOne(m), name = NAMES[m.type], two = hasSecond(m);
   const box = $("verdict");
-  const fixNote = adjusted.length ? ` Check the field${adjusted.length > 1 ? "s" : ""} marked in red (${adjusted.map(i => FIELD_NAMES[i]).join(", ")}): the page used the lowest allowed value instead.` : "";
-  if (!(pk > 0) || !isFinite(pk)) {
+  const fixNote = adjusted.length ? ` Check the field${adjusted.length > 1 ? "s" : ""} marked in red (${adjusted.map(i => FIELD_NAMES[i]).join(", ")}): the page used the nearest allowed value instead. ` : "";
+  if (comma.length || !(pk > 0) || !isFinite(pk)) {
     box.className = "verdict below";
-    $("v-main").textContent = "Give the body a size and a susceptibility contrast above zero.";
-    $("v-sub").textContent = fixNote.trim();
+    $("v-main").textContent = comma.length ? `Check the ${comma.map(i => FIELD_NAMES[i]).join(", ")}: the page read ${comma.map(i => parseFloat($(i).value)).join(", ")}.` : "Give the body a size and a susceptibility contrast above zero.";
+    $("v-sub").textContent = ((comma.length ? "Type 1900 without a comma and 0.02 with a point. " : "") + fixNote).trim();
     for (const id of ["s-peak", "s-ratio", "s-h", "s-max"]) $(id).textContent = "–";
     $("a-two").innerHTML = ""; $("a-lines").innerHTML = ""; $("heights").querySelector("tbody").innerHTML = ""; $("depth-note").textContent = "";
     [...$("chart").querySelectorAll("g, defs")].forEach(n => n.remove());
-    setMini("below", "Set the body first");
+    setMini("below", comma.length ? "Check the number in red" : "Set the body first");
     return;
   }
   const ratio = pk / m.noise, v = verdictOf(ratio);
   box.className = "verdict " + v;
   const mh = maxClearHeight(m);
   let main;
-  if (v === "clear") main = `Visible: the ${name} stands at ${nT(pk)} nT, ${times(ratio)} times the noise.`;
-  else if (v === "marginal") main = `Marginal: ${nT(pk)} nT is only ${times(ratio)} times the noise.`;
+  if (v === "clear") main = `Visible${m.type === "plug" ? " on a line over it" : ""}: the ${name} stands at ${nT(pk)} nT, ${times(ratio)} times the noise.${m.type === "plug" ? ` Halfway between the lines: ${times(pk * lineShare(m, m.lines) / m.noise)} times.` : ""}`;
+  else if (v === "marginal") main = `Marginal${m.type === "plug" ? " on a line over it" : ""}: ${nT(pk)} nT is only ${times(ratio)} times the noise.`;
   else main = `Not visible: ${nT(pk)} nT is lost in ${nT(m.noise)} nT of noise.`;
   $("v-main").textContent = main;
   let sub;
@@ -566,13 +574,13 @@ function render() {
   else if (mh === Infinity) sub = `It stays clear at any practical height.`;
   else if (mh >= m.height) sub = `It stays clear up to about ${about(mh)} m above ground.`;
   else sub = `To make it clear, bring the sensor down to about ${about(mh)} m above ground, or lower the noise.`;
-  $("v-sub").textContent = sub + " Vertical field assumed: at lower magnetic latitudes the raw anomaly is smaller (see Limits); remanence is not included." + fixNote;
+  $("v-sub").textContent = fixNote.trimStart() + sub + " Vertical field assumed: " + (m.type === "plug" ? "at lower magnetic latitudes the raw anomaly is smaller" : `where the field dips about 40°, as over the UAE, a ${name} that runs north gives about 0.4 of this value`) + " (see Limits). No remanence.";
   $("s-peak").textContent = nT(pk);
   $("s-peak-l").textContent = two ? `peak of one ${name}, nT` : "peak anomaly, nT";
   $("s-ratio").textContent = times(ratio) + " ×";
   $("s-h").textContent = metres(h);
   $("s-max").textContent = mh === null ? "none" : mh === Infinity ? "any" : about(mh);
-  setMini(v, `${v === "clear" ? "Visible" : v === "marginal" ? "Marginal" : "Not visible"}: ${nT(pk)} nT, ${times(ratio)} × noise`);
+  setMini(adjusted.length ? "below" : v, adjusted.length ? "Check the number in red" : `${v === "clear" ? (m.type === "plug" ? "Visible on a line over it" : "Visible") : v === "marginal" ? (m.type === "plug" ? "Marginal on a line over it" : "Marginal") : "Not visible"}: ${nT(pk)} nT, ${times(ratio)} × noise`);
 
   // two bodies
   const tb = twoBodies(m), a2 = $("a-two");
@@ -604,7 +612,7 @@ function render() {
     al.innerHTML = `<p><b>Lines.</b> A plug midway between lines ${metres(m.lines)} m apart keeps <b>${Math.round(share * 100)} %</b> of its peak on the nearest line (${nT(pk * share)} nT, ${times(pk * share / m.noise)} × noise).</p><p class="rule">To keep at least 70 % in the worst case, space lines no more than about ${about(Lmax)} m apart.</p>`;
   } else {
     const beads = m.lines > 2 * h ? ` At more than 2 h (${about(2 * h)} m) the gridded ${name} will break into beads.` : "";
-    al.innerHTML = `<p><b>Lines.</b> Lines within about 45° of perpendicular to strike cross a long ${name} on every line, so the spacing of ${metres(m.lines)} m decides how well the map follows it along strike, not whether you see it.${beads}</p><p class="rule">Switch to Plug to check a short body that can fall between lines.</p>`;
+    al.innerHTML = `<p><b>Lines.</b> Lines within about 45° of perpendicular to strike cross a long ${name} on every line, so the spacing of ${metres(m.lines)} m decides how well the map follows it along strike, not whether you see it.${beads}</p><p class="rule">For a short body that can fall between lines choose Plug and give it its own depth and diameter.</p>`;
   }
   // heights table
   const tbody = $("heights").querySelector("tbody"); tbody.innerHTML = "";
@@ -617,7 +625,7 @@ function render() {
     tbody.appendChild(tr);
   }
   const p2 = peakOne(m, 2), p150 = peakOne(m, 150);
-  $("depth-note").textContent = p150 > 0 ? `From 150 m down to 2 m above ground the peak grows ${(p2 / p150).toFixed(p2 / p150 < 10 ? 2 : 0)} times.` + (p2 / p150 < 1.5 ? " At this depth the depth sets the limit, not the height." : "") : "";
+  $("depth-note").textContent = p150 > 0 ? `From 150 m down to 2 m above ground the peak grows ${(p2 / p150).toFixed(p2 / p150 < 10 ? 2 : 0)} times.` + (p2 / p150 < 1.5 ? " At this depth the depth sets the limit, not the height." : "") + (m.type === "plug" ? " Every row is for a line right over the plug." : "") : "";
   draw(m);
 }
 
@@ -707,9 +715,17 @@ try { if (new URLSearchParams(location.search).has("probe")) document.documentEl
   b.addEventListener("click", function () {
     var u = location.href.split("#")[0] + "#in=" + encodeURIComponent(JSON.stringify(els().map(function (e) { return e.type === "radio" || e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value; })));
     try { history.replaceState(null, "", u); } catch (x) {}
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { note.textContent = "Link copied."; }, function () { note.textContent = "The link is in the address bar."; });
+    var live = location.protocol === "file:" ? "https://maxim-balaguroff.github.io/how-sure/02-magnetic-survey-check/magnetic-survey-check.html" + u.slice(u.indexOf("#")) : "";   // a saved file: its own address opens on this computer only and shows its folders
+    (navigator.clipboard ? navigator.clipboard.writeText(live || u) : Promise.reject()).then(function () { note.textContent = "Link copied." + (live ? " It opens this page online." : ""); }, function () { note.textContent = "The link is in the address bar." + (live ? " It works on this computer only." : ""); });
   });
   var p = document.createElement("p"); p.appendChild(b); p.appendChild(note); f.appendChild(p);
+  var hold = document.createElement("p"); hold.className = "tablenote"; hold.textContent = "It holds your numbers: do not share it if they are confidential."; f.appendChild(hold);
+  /* once a number changes, the note and the address no longer describe the form */
+  function stale() { note.textContent = ""; if (/^#in=/.test(location.hash)) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (x) {} } }
+  f.addEventListener("input", stale);
+  f.addEventListener("click", function (ev) { var t = ev.target.closest("button"); if (t && t !== b) stale(); });
+  /* a link pasted into a tab where the page is already open */
+  window.addEventListener("hashchange", function () { if (/^#in=/.test(location.hash)) location.reload(); });
 })();
 </script>
 </body>
